@@ -1,0 +1,667 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.9",
+    "type": "randomization_reconciliation",
+    "date": "2026-11-22",
+    "protocol_version": "Protocol Version 2.0 (Modular Independent Superblock Seeding)",
+    "status": "VERIFIED \u2014 EXISTING ALLOCATION PRESERVED WITHOUT REGENERATION"
+  },
+  "reconciliation_findings": {
+    "formula": "seed(workload_index, superblock_index) = 5000 + (workload_index * 10) + superblock_index, where workload_index in {0..11} and superblock_index in {0..4}.",
+    "seed_range": "5000 to 5114 (exactly 60 unique deterministic seeds, zero overlap between workloads).",
+    "prng_engine": "NumPy RandomState (Mersenne Twister MT19937, NumPy 1.x / 2.x standard).",
+    "exact_sequence_generation": "Every generated sequence order is a strict permutation of {0, 1, 2, 3, 4, 5}, guaranteeing all 6 Williams sequences appear exactly once per superblock.",
+    "protocol_difference_context": "Protocol V1.0 (Phase 5B.3.3.6) drew 5 sequential permutations from RandomState(5000 + widx). Protocol V2.0 assigns an independent deterministic seed per superblock. This is a deliberate engineering revision to decouple superblocks and allow clean restarts, NOT a claim of statistical superiority.",
+    "immutability_assertion": "The existing allocation was inspected and verified; NO seeds or sequence orders were regenerated or replaced during this audit."
+  },
+  "workload_allocations": [
+    {
+      "workload_index": 0,
+      "workload_id": "WL00",
+      "protocol_v2_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004
+      ],
+      "protocol_v2_orders": [
+        [
+          0,
+          4,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          5,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          3,
+          4,
+          0,
+          1
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          4,
+          2
+        ],
+        [
+          5,
+          2,
+          1,
+          4,
+          3,
+          0
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 1,
+      "workload_id": "WL01",
+      "protocol_v2_seeds": [
+        5010,
+        5011,
+        5012,
+        5013,
+        5014
+      ],
+      "protocol_v2_orders": [
+        [
+          0,
+          5,
+          3,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          2,
+          1,
+          3,
+          0,
+          5
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          5,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          1,
+          5,
+          2,
+          0,
+          3
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 2,
+      "workload_id": "WL02",
+      "protocol_v2_seeds": [
+        5020,
+        5021,
+        5022,
+        5023,
+        5024
+      ],
+      "protocol_v2_orders": [
+        [
+          0,
+          2,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          3,
+          5,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          5,
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          5,
+          1,
+          3,
+          2,
+          0
+        ],
+        [
+          1,
+          5,
+          3,
+          2,
+          0,
+          4
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 3,
+      "workload_id": "WL03",
+      "protocol_v2_seeds": [
+        5030,
+        5031,
+        5032,
+        5033,
+        5034
+      ],
+      "protocol_v2_orders": [
+        [
+          1,
+          5,
+          0,
+          2,
+          4,
+          3
+        ],
+        [
+          5,
+          3,
+          0,
+          2,
+          1,
+          4
+        ],
+        [
+          0,
+          5,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          5,
+          0,
+          2,
+          3,
+          1,
+          4
+        ],
+        [
+          1,
+          5,
+          3,
+          0,
+          2,
+          4
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 4,
+      "workload_id": "WL04",
+      "protocol_v2_seeds": [
+        5040,
+        5041,
+        5042,
+        5043,
+        5044
+      ],
+      "protocol_v2_orders": [
+        [
+          0,
+          5,
+          4,
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          4,
+          1,
+          5,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          2,
+          5,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          5,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          4,
+          0,
+          5,
+          2
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 5,
+      "workload_id": "WL05",
+      "protocol_v2_seeds": [
+        5050,
+        5051,
+        5052,
+        5053,
+        5054
+      ],
+      "protocol_v2_orders": [
+        [
+          0,
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          5,
+          3
+        ],
+        [
+          1,
+          5,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          1,
+          3,
+          2,
+          0,
+          5,
+          4
+        ],
+        [
+          3,
+          5,
+          1,
+          4,
+          2,
+          0
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 6,
+      "workload_id": "WL06",
+      "protocol_v2_seeds": [
+        5060,
+        5061,
+        5062,
+        5063,
+        5064
+      ],
+      "protocol_v2_orders": [
+        [
+          1,
+          3,
+          0,
+          5,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          1,
+          2,
+          0,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          5,
+          3,
+          1,
+          0
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 7,
+      "workload_id": "WL07",
+      "protocol_v2_seeds": [
+        5070,
+        5071,
+        5072,
+        5073,
+        5074
+      ],
+      "protocol_v2_orders": [
+        [
+          1,
+          0,
+          4,
+          5,
+          2,
+          3
+        ],
+        [
+          0,
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          2,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          1,
+          5,
+          3,
+          0,
+          2,
+          4
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 8,
+      "workload_id": "WL08",
+      "protocol_v2_seeds": [
+        5080,
+        5081,
+        5082,
+        5083,
+        5084
+      ],
+      "protocol_v2_orders": [
+        [
+          2,
+          1,
+          4,
+          3,
+          5,
+          0
+        ],
+        [
+          5,
+          3,
+          1,
+          0,
+          2,
+          4
+        ],
+        [
+          3,
+          5,
+          2,
+          4,
+          0,
+          1
+        ],
+        [
+          2,
+          4,
+          5,
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          3,
+          0,
+          5,
+          2,
+          1
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 9,
+      "workload_id": "WL09",
+      "protocol_v2_seeds": [
+        5090,
+        5091,
+        5092,
+        5093,
+        5094
+      ],
+      "protocol_v2_orders": [
+        [
+          3,
+          4,
+          1,
+          2,
+          5,
+          0
+        ],
+        [
+          2,
+          0,
+          4,
+          3,
+          1,
+          5
+        ],
+        [
+          5,
+          1,
+          0,
+          2,
+          4,
+          3
+        ],
+        [
+          2,
+          5,
+          0,
+          3,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1,
+          3,
+          2,
+          4
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 10,
+      "workload_id": "WL10",
+      "protocol_v2_seeds": [
+        5100,
+        5101,
+        5102,
+        5103,
+        5104
+      ],
+      "protocol_v2_orders": [
+        [
+          3,
+          0,
+          1,
+          5,
+          2,
+          4
+        ],
+        [
+          3,
+          5,
+          0,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          5,
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          5,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          5,
+          1,
+          3,
+          0,
+          2,
+          4
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    },
+    {
+      "workload_index": 11,
+      "workload_id": "WL11",
+      "protocol_v2_seeds": [
+        5110,
+        5111,
+        5112,
+        5113,
+        5114
+      ],
+      "protocol_v2_orders": [
+        [
+          4,
+          0,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          0,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          5,
+          2,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          2,
+          3,
+          1,
+          5
+        ],
+        [
+          0,
+          4,
+          5,
+          1,
+          2,
+          3
+        ]
+      ],
+      "all_permutations_contain_6_sequences": true
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "phase": "Phase 5B.3.3.5",
+  "description": "Exhaustive Audit of Paired Sign-Flip Test Implementation, Assumptions & Inferential Limits",
+  "exact_implementation_verification": {
+    "test_statistic": "Sample mean of paired differences: T_obs = (1/n) * sum(P_i - S_i)",
+    "two_sided_rejection_rule": "Two-sided rejection: count iterations where |T_perm| >= |T_obs|",
+    "random_number_generator": "NumPy RandomState(9999), initialized once before sequential workload loop",
+    "draw_count_N": 100000,
+    "exact_enumeration_status": "NOT exact enumeration. Total sample space is 2^30 = 1,073,741,824 sign configurations. The test evaluates a uniform Monte Carlo random sample of 100,000 configurations.",
+    "plus_one_p_value_comparison": {
+      "description": "Comparison between K/N (raw code) and (K+1)/(N+1) (standard unbiased Monte Carlo permutation test)",
+      "wl11_raw_K_over_N": 0.00029,
+      "wl11_unbiased_plus_one": 0.0003,
+      "conclusion": "The difference between K/N and (K+1)/(N+1) is negligible (0.00001) and does not alter any Holm-Bonferroni decision threshold."
+    }
+  },
+  "justification_of_sign_flip_assumptions": {
+    "null_hypothesis_and_symmetry": "The sign-flip test tests H0: differences D_i = P_i - S_i are symmetrically distributed around zero under the assumption that treatments are exchangeable within pairs.",
+    "experimental_design_reality": "In Phase 5B.3.2, strategy execution order was drawn from unconstrained pseudo-random permutations without Latin Square counterbalancing. This produced position imbalances (e.g. Host-Backed in Pos 0 only 108 times vs. 130 times in Pos 2) and permitted 109 back-to-back executions of the same strategy across block boundaries.",
+    "exchangeability_verdict": "Exchangeability of P_i and S_i within blocks is COMPROMISED if execution position or residual carryover affects latency. Therefore, the sign-flip permutation test cannot be justified as an unconditional randomized test."
+  },
+  "inferential_classification": {
+    "unconditional_inference_supported": false,
+    "conditional_inference_supported": true,
+    "classification_statement": "The existing primary p-values support only CONDITIONAL INFERENCE, conditioned on the model assumption that within-block position-by-strategy interactions are negligible relative to treatment differences. Because Phase 5B.3.2 did not counterbalance position, the primary test must be interpreted with this explicit qualification.",
+    "governance_rule": "The declared primary test (Monte Carlo Paired Permutation Test with Holm-Bonferroni correction, m=12) is maintained as the primary confirmatory framework, but its findings are explicitly classified as conditional."
+  },
+  "workload_records": [
+    {
+      "workload_id": "WL00",
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "observed_mean_diff_ms": 0.06519666666666668,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 6983,
+      "nominal_p_mc_K_over_N": 0.06983,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.06983930160698393,
+      "holm_adjusted_p": 0.5587144128558714,
+      "holm_rank": 5
+    },
+    {
+      "workload_id": "WL01",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "observed_mean_diff_ms": -0.023950000000000006,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 71787,
+      "nominal_p_mc_K_over_N": 0.71787,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.7178728212717873,
+      "holm_adjusted_p": 1.0,
+      "holm_rank": 10
+    },
+    {
+      "workload_id": "WL02",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "observed_mean_diff_ms": 0.24933333333333335,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 146,
+      "nominal_p_mc_K_over_N": 0.00146,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.0014699853001469984,
+      "holm_adjusted_p": 0.016169838301616984,
+      "holm_rank": 2
+    },
+    {
+      "workload_id": "WL03",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "observed_mean_diff_ms": -0.08076333333333333,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 25471,
+      "nominal_p_mc_K_over_N": 0.25471,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.25471745282547176,
+      "holm_adjusted_p": 1.0,
+      "holm_rank": 8
+    },
+    {
+      "workload_id": "WL04",
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "observed_mean_diff_ms": -0.24296666666666666,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 165,
+      "nominal_p_mc_K_over_N": 0.00165,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.0016599834001659983,
+      "holm_adjusted_p": 0.016599834001659982,
+      "holm_rank": 3
+    },
+    {
+      "workload_id": "WL05",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "observed_mean_diff_ms": 0.6642166666666667,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 99342,
+      "nominal_p_mc_K_over_N": 0.99342,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.9934200657993421,
+      "holm_adjusted_p": 1.0,
+      "holm_rank": 12
+    },
+    {
+      "workload_id": "WL06",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "observed_mean_diff_ms": -0.39038,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 883,
+      "nominal_p_mc_K_over_N": 0.00883,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.00883991160088399,
+      "holm_adjusted_p": 0.07955920440795591,
+      "holm_rank": 4
+    },
+    {
+      "workload_id": "WL07",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "observed_mean_diff_ms": -0.3234933333333333,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 7672,
+      "nominal_p_mc_K_over_N": 0.07672,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.07672923270767293,
+      "holm_adjusted_p": 0.5587144128558714,
+      "holm_rank": 6
+    },
+    {
+      "workload_id": "WL08",
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "observed_mean_diff_ms": -0.5745433333333333,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 17930,
+      "nominal_p_mc_K_over_N": 0.1793,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.1793082069179308,
+      "holm_adjusted_p": 1.0,
+      "holm_rank": 7
+    },
+    {
+      "workload_id": "WL09",
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "observed_mean_diff_ms": 0.22922666666666672,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 30688,
+      "nominal_p_mc_K_over_N": 0.30688,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.3068869311306887,
+      "holm_adjusted_p": 1.0,
+      "holm_rank": 9
+    },
+    {
+      "workload_id": "WL10",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "observed_mean_diff_ms": 0.0044900000000000755,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 99292,
+      "nominal_p_mc_K_over_N": 0.99292,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.992920070799292,
+      "holm_adjusted_p": 1.0,
+      "holm_rank": 11
+    },
+    {
+      "workload_id": "WL11",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "observed_mean_diff_ms": 0.72931,
+      "n_pairs": 30,
+      "monte_carlo_draws": 100000,
+      "extreme_draws_count_K": 29,
+      "nominal_p_mc_K_over_N": 0.00029,
+      "nominal_p_unbiased_K_plus_one_over_N_plus_one": 0.0002999970000299997,
+      "holm_adjusted_p": 0.0035999640003599965,
+      "holm_rank": 1
+    }
+  ]
+}

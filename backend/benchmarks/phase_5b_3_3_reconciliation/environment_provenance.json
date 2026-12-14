@@ -1,0 +1,108 @@
+{
+  "reconciliation_phase": "Phase 5B.3.3",
+  "status": "RECONCILED",
+  "provenance_resolution_category": "INCORRECT_HISTORICAL_ATTRIBUTION_IN_REPORT_TEXT",
+  "authoritative_target_machine": {
+    "cpu": "Intel(R) Core(TM) 12th Gen (Family 6 Model 154 Stepping 4 / Alder Lake-P architecture)",
+    "gpu": "Intel(R) UHD Graphics",
+    "opencl_platform": "Intel(R) OpenCL Graphics",
+    "opencl_version": "OpenCL 3.0 NEO",
+    "opencl_c_version": "OpenCL C 1.2",
+    "driver_version": "32.0.101.5542",
+    "os": "Windows 11 (NT 10.0.26300 / win32 / x86_64)",
+    "python_version": "3.14.2",
+    "pyopencl_version": "2026.1.4",
+    "numpy_version": "2.5.4",
+    "svm_capabilities_mask": 1,
+    "svm_capabilities_supported": [
+      "CL_DEVICE_SVM_COARSE_GRAIN_BUFFER"
+    ]
+  },
+  "provenance_table": [
+    {
+      "phase": "Phase 4A",
+      "cpu": "Intel Core CPU (AVX2)",
+      "gpu": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.5542",
+      "os": "Windows x86_64",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1",
+      "numpy": "2.2.x",
+      "evidence_source": "docs/PHASE_4A_INTEL_OPENCL_REPORT.md",
+      "confidence": "HIGH"
+    },
+    {
+      "phase": "Phase 4B",
+      "cpu": "Intel Core CPU (AVX2)",
+      "gpu": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.5542",
+      "os": "Windows x86_64",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1",
+      "numpy": "2.2.x",
+      "evidence_source": "docs/PHASE_4B_REAL_DATASET_CROSSOVER_REPORT.md",
+      "confidence": "HIGH"
+    },
+    {
+      "phase": "Phase 4C",
+      "cpu": "Intel Core CPU (AVX2)",
+      "gpu": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.5542",
+      "os": "Windows x86_64",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1",
+      "numpy": "2.2.x",
+      "evidence_source": "docs/PHASE_4C_2_REVISED_REPORT.md",
+      "confidence": "HIGH"
+    },
+    {
+      "phase": "Phase 5B.1",
+      "cpu": "Intel Core CPU (AVX2)",
+      "gpu": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.5542",
+      "os": "Windows x86_64",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1",
+      "numpy": "2.2.x",
+      "evidence_source": "backend/benchmarks/phase_5b_1/environment.json (historical)",
+      "confidence": "HIGH"
+    },
+    {
+      "phase": "Phase 5B.2",
+      "cpu": "Intel Core CPU (AVX2)",
+      "gpu": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.5542",
+      "os": "Windows x86_64",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1",
+      "numpy": "2.2.x",
+      "evidence_source": "docs/PHASE_5B_2_HOST_BACKED_MEMORY_REPORT.md",
+      "confidence": "HIGH"
+    },
+    {
+      "phase": "Phase 5B.3.2",
+      "cpu": "Intel(R) Core(TM) 12th Gen (Family 6 Model 154 Stepping 4)",
+      "gpu": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.5542",
+      "os": "Windows 11 (NT 10.0.26300)",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1.4",
+      "numpy": "2.5.4",
+      "evidence_source": "backend/benchmarks/phase_5b_3_2/environment.json",
+      "confidence": "VERIFIED_DEFINITIVE"
+    },
+    {
+      "phase": "Phase 5B.3.2.1 Audit Narrative Error",
+      "cpu": "Intel(R) Core(TM) i7-7700HQ (ERRONEOUS TEXT)",
+      "gpu": "Intel(R) HD Graphics 630 (ERRONEOUS TEXT)",
+      "driver": "21.49.21786 (ERRONEOUS TEXT)",
+      "os": "Windows 10.0.26100",
+      "opencl_runtime": "OpenCL 3.0 NEO",
+      "pyopencl": "2026.1",
+      "numpy": "2.2.6",
+      "evidence_source": "backend/benchmarks/phase_5b_3_2_1_audit/PHASE_5B_3_2_1_AUDIT_REPORT.md:293",
+      "confidence": "REFUTED_TEXT_ERROR"
+    }
+  ],
+  "reconciliation_explanation": "All physical benchmarks across Phase 4A through Phase 5B.3.2 executed on a single physical machine containing an Intel 12th Gen Core CPU (Alder Lake-P, Model 154) and integrated Intel(R) UHD Graphics with Windows DCH driver 32.0.101.5542. The reference in Phase 5B.3.2.1 audit narrative to i7-7700HQ / HD Graphics 630 / driver 21.49.21786 was an erroneous text transcription in the report narrative that directly contradicted the benchmark's own environment.json, reproducibility_audit.json, and the live hardware interrogation."
+}

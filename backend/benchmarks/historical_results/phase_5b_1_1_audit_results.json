@@ -1,0 +1,288 @@
+{
+  "phase": "Phase 5B.1.1",
+  "audit_name": "Persistent Buffer Pool Validation & Reproducibility Audit",
+  "audit_timestamp_utc": "2026-11-22T08:56:00Z",
+  "database_integrity": {
+    "db_path": "PixelForge/backend/pixelforge.db",
+    "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "size_bytes": 311296,
+    "status": "VERIFIED_IMMUTABLE",
+    "mutations_detected": 0
+  },
+  "safety_architecture_audit": {
+    "context_isolation": {
+      "status": "PASSED",
+      "mechanism": "OpenCLBufferManager tracks active PyOpenCL context; set_context() purges pooled buffers upon context mismatch to prevent cross-context handle invalidation.",
+      "risk": "Low"
+    },
+    "buffer_identity_and_aliasing": {
+      "status": "PASSED_WITH_CONSTRAINTS",
+      "mechanism": "Buffers keyed by tuple (tag, mem_flags). Single-flight constraint documented: identical tags return the same cl.Buffer reference.",
+      "risk": "Medium in multi-threaded pipeline if threads share tags; Low in sequential engine execution"
+    },
+    "event_synchronization": {
+      "status": "PASSED",
+      "mechanism": "Manager tracks last_event; verifies cl.command_execution_status.COMPLETE before buffer reuse, calling wait() if execution is still pending.",
+      "risk": "Low"
+    },
+    "thread_safety": {
+      "status": "PASSED",
+      "mechanism": "Protected via threading.RLock() across all pool operations, avoiding re-entrant deadlocks during clear() or context update.",
+      "risk": "Low"
+    },
+    "resource_cleanup": {
+      "status": "PASSED",
+      "mechanism": "clear() waits on pending in-flight events before releasing buffer handles; idempotent across repeated invocations.",
+      "risk": "Low"
+    },
+    "allocation_failure_handling": {
+      "status": "PASSED",
+      "mechanism": "clCreateBuffer exceptions propagate cleanly without polluting internal dictionaries or stats.",
+      "risk": "Low"
+    }
+  },
+  "operation_inventory_reconciliation": {
+    "historical_claim": "6 kernels",
+    "audited_reality": "7 executable operations across 5 OpenCL program files",
+    "executable_operations": [
+      {
+        "index": 1,
+        "name": "rgb_to_gray",
+        "file": "color_ops.cl",
+        "tested_in_5b_1_benchmarks": true,
+        "tested_in_unit_tests": true
+      },
+      {
+        "index": 2,
+        "name": "gamma_correction",
+        "file": "color_ops.cl",
+        "tested_in_5b_1_benchmarks": true,
+        "tested_in_unit_tests": true
+      },
+      {
+        "index": 3,
+        "name": "gaussian_blur",
+        "file": "convolution.cl",
+        "tested_in_5b_1_benchmarks": true,
+        "tested_in_unit_tests": true
+      },
+      {
+        "index": 4,
+        "name": "sharpen",
+        "file": "convolution.cl",
+        "tested_in_5b_1_benchmarks": false,
+        "tested_in_unit_tests": true
+      },
+      {
+        "index": 5,
+        "name": "bilateral_filter",
+        "file": "bilateral.cl",
+        "tested_in_5b_1_benchmarks": true,
+        "tested_in_unit_tests": true
+      },
+      {
+        "index": 6,
+        "name": "ciede2000_image",
+        "file": "ciede2000.cl",
+        "tested_in_5b_1_benchmarks": false,
+        "tested_in_unit_tests": true
+      },
+      {
+        "index": 7,
+        "name": "gamut_mapping",
+        "file": "gamut_mapping.cl",
+        "tested_in_5b_1_benchmarks": false,
+        "tested_in_unit_tests": true
+      }
+    ],
+    "explanation": "Gaussian blur and sharpening both reside in convolution.cl, causing previous authors to colloquially count 6 kernels. Additionally, Phase 5B.1 benchmarks tested 4 operations across 3 image scales (12 workloads total)."
+  },
+  "claim_validations": {
+    "claim_residual_fraction_60_to_90_pct": {
+      "claim_text": "OpenCL buffer creation accounts for 60% to 90% of this residual time",
+      "verdict": "PARTIALLY_SUPPORTED_WITH_QUALIFICATIONS",
+      "audited_range_pct": "11.4% to 47.2%",
+      "findings": "Empirical audit across all 12 workloads demonstrates that buffer allocation time accounts for 11.4% to 47.2% of conventional residual latency (median 20.7%). The highest fraction is Gaussian Blur on DIV2K at 47.2% (and 29.9% of total end-to-end latency). The 60-90% claim is mathematically inaccurate when applied broadly; at small scales (256x256), driver dispatch and runtime overhead dominate residual time (accounting for 80-84% of residual), while allocation accounts for only 16-20%."
+    },
+    "claim_div2k_gamma_thermal_throttling": {
+      "claim_text": "The anomalous 0.840x observed during DIV2K gamma correction was traced to thermal clock throttling on the integrated GPU during that specific continuous run",
+      "verdict": "PLAUSIBLE_BUT_UNVERIFIED",
+      "findings": "While the 0.840x speedup is empirically reproducible from the dataset, the attribution to thermal throttling cannot be validated scientifically because no hardware sensor telemetry (GPU core frequency, junction temperature, package power) was logged during execution. It must be recorded as an unverified working hypothesis rather than an established empirical fact."
+    }
+  },
+  "workload_reconciliation_grid": [
+    {
+      "workload": "color_conversion (Synthetic 256x256)",
+      "resolution": "256x256",
+      "conventional_e2e_median_ms": 1.817,
+      "persistent_e2e_median_ms": 1.364,
+      "speedup_e2e_median": 1.332,
+      "conv_buf_alloc_ms": 0.305,
+      "conv_residual_ms": 1.783,
+      "alloc_pct_residual": 17.1,
+      "alloc_pct_e2e": 16.8,
+      "pers_lookup_ms": 0.023,
+      "alloc_time_saved_ms": 0.282,
+      "e2e_time_saved_ms": 0.452
+    },
+    {
+      "workload": "gamma_correction (Synthetic 256x256)",
+      "resolution": "256x256",
+      "conventional_e2e_median_ms": 1.942,
+      "persistent_e2e_median_ms": 1.811,
+      "speedup_e2e_median": 1.072,
+      "conv_buf_alloc_ms": 0.308,
+      "conv_residual_ms": 1.890,
+      "alloc_pct_residual": 16.3,
+      "alloc_pct_e2e": 15.8,
+      "pers_lookup_ms": 0.028,
+      "alloc_time_saved_ms": 0.280,
+      "e2e_time_saved_ms": 0.131
+    },
+    {
+      "workload": "gaussian_blur (Synthetic 256x256)",
+      "resolution": "256x256",
+      "conventional_e2e_median_ms": 2.849,
+      "persistent_e2e_median_ms": 1.963,
+      "speedup_e2e_median": 1.451,
+      "conv_buf_alloc_ms": 0.545,
+      "conv_residual_ms": 2.730,
+      "alloc_pct_residual": 20.0,
+      "alloc_pct_e2e": 19.1,
+      "pers_lookup_ms": 0.033,
+      "alloc_time_saved_ms": 0.512,
+      "e2e_time_saved_ms": 0.886
+    },
+    {
+      "workload": "bilateral_filter (Synthetic 256x256)",
+      "resolution": "256x256",
+      "conventional_e2e_median_ms": 2.491,
+      "persistent_e2e_median_ms": 2.277,
+      "speedup_e2e_median": 1.094,
+      "conv_buf_alloc_ms": 0.363,
+      "conv_residual_ms": 2.261,
+      "alloc_pct_residual": 16.1,
+      "alloc_pct_e2e": 14.6,
+      "pers_lookup_ms": 0.041,
+      "alloc_time_saved_ms": 0.323,
+      "e2e_time_saved_ms": 0.214
+    },
+    {
+      "workload": "color_conversion (Kodak 768x512)",
+      "resolution": "768x512",
+      "conventional_e2e_median_ms": 2.582,
+      "persistent_e2e_median_ms": 1.836,
+      "speedup_e2e_median": 1.407,
+      "conv_buf_alloc_ms": 0.507,
+      "conv_residual_ms": 2.373,
+      "alloc_pct_residual": 21.4,
+      "alloc_pct_e2e": 19.6,
+      "pers_lookup_ms": 0.029,
+      "alloc_time_saved_ms": 0.479,
+      "e2e_time_saved_ms": 0.746
+    },
+    {
+      "workload": "gamma_correction (Kodak 768x512)",
+      "resolution": "768x512",
+      "conventional_e2e_median_ms": 5.887,
+      "persistent_e2e_median_ms": 2.832,
+      "speedup_e2e_median": 2.079,
+      "conv_buf_alloc_ms": 0.637,
+      "conv_residual_ms": 5.584,
+      "alloc_pct_residual": 11.4,
+      "alloc_pct_e2e": 10.8,
+      "pers_lookup_ms": 0.044,
+      "alloc_time_saved_ms": 0.593,
+      "e2e_time_saved_ms": 3.055
+    },
+    {
+      "workload": "gaussian_blur (Kodak 768x512)",
+      "resolution": "768x512",
+      "conventional_e2e_median_ms": 6.466,
+      "persistent_e2e_median_ms": 5.268,
+      "speedup_e2e_median": 1.227,
+      "conv_buf_alloc_ms": 1.530,
+      "conv_residual_ms": 5.845,
+      "alloc_pct_residual": 26.2,
+      "alloc_pct_e2e": 23.7,
+      "pers_lookup_ms": 0.059,
+      "alloc_time_saved_ms": 1.471,
+      "e2e_time_saved_ms": 1.198
+    },
+    {
+      "workload": "bilateral_filter (Kodak 768x512)",
+      "resolution": "768x512",
+      "conventional_e2e_median_ms": 5.086,
+      "persistent_e2e_median_ms": 4.618,
+      "speedup_e2e_median": 1.101,
+      "conv_buf_alloc_ms": 0.700,
+      "conv_residual_ms": 4.148,
+      "alloc_pct_residual": 16.9,
+      "alloc_pct_e2e": 13.8,
+      "pers_lookup_ms": 0.060,
+      "alloc_time_saved_ms": 0.639,
+      "e2e_time_saved_ms": 0.468
+    },
+    {
+      "workload": "color_conversion (DIV2K 2040x1356)",
+      "resolution": "2040x1356",
+      "conventional_e2e_median_ms": 8.133,
+      "persistent_e2e_median_ms": 6.165,
+      "speedup_e2e_median": 1.319,
+      "conv_buf_alloc_ms": 2.391,
+      "conv_residual_ms": 6.200,
+      "alloc_pct_residual": 38.6,
+      "alloc_pct_e2e": 29.4,
+      "pers_lookup_ms": 0.048,
+      "alloc_time_saved_ms": 2.342,
+      "e2e_time_saved_ms": 1.968
+    },
+    {
+      "workload": "gamma_correction (DIV2K 2040x1356)",
+      "resolution": "2040x1356",
+      "conventional_e2e_median_ms": 15.372,
+      "persistent_e2e_median_ms": 18.296,
+      "speedup_e2e_median": 0.840,
+      "conv_buf_alloc_ms": 3.111,
+      "conv_residual_ms": 12.094,
+      "alloc_pct_residual": 25.7,
+      "alloc_pct_e2e": 20.2,
+      "pers_lookup_ms": 0.063,
+      "alloc_time_saved_ms": 3.048,
+      "e2e_time_saved_ms": -2.924
+    },
+    {
+      "workload": "gaussian_blur (DIV2K 2040x1356)",
+      "resolution": "2040x1356",
+      "conventional_e2e_median_ms": 28.498,
+      "persistent_e2e_median_ms": 16.196,
+      "speedup_e2e_median": 1.760,
+      "conv_buf_alloc_ms": 8.511,
+      "conv_residual_ms": 18.038,
+      "alloc_pct_residual": 47.2,
+      "alloc_pct_e2e": 29.9,
+      "pers_lookup_ms": 0.068,
+      "alloc_time_saved_ms": 8.443,
+      "e2e_time_saved_ms": 12.302
+    },
+    {
+      "workload": "bilateral_filter (DIV2K 2040x1356)",
+      "resolution": "2040x1356",
+      "conventional_e2e_median_ms": 21.097,
+      "persistent_e2e_median_ms": 16.816,
+      "speedup_e2e_median": 1.255,
+      "conv_buf_alloc_ms": 3.118,
+      "conv_residual_ms": 11.492,
+      "alloc_pct_residual": 27.1,
+      "alloc_pct_e2e": 14.8,
+      "pers_lookup_ms": 0.062,
+      "alloc_time_saved_ms": 3.057,
+      "e2e_time_saved_ms": 4.281
+    }
+  ],
+  "decision": {
+    "verdict": "GO",
+    "target_phase": "Phase 5B.2 (CL_MEM_USE_HOST_PTR Zero-Copy Experimentation)",
+    "rationale": "Persistent OpenCL buffer pooling demonstrates deterministic numerical parity, thread-safe synchronization, robust lifecycle teardown, and substantial latency reduction across 11 of 12 tested configurations (up to 1.760x on multi-buffer workloads). The single-flight tag constraint and qualified residual allocation attribution are fully reconciled and documented. The platform is stable, tested, and cleared for zero-copy exploration."
+  }
+}

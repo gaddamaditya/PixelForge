@@ -1,0 +1,3263 @@
+{
+  "phase": "Phase 5B.3.2",
+  "description": "Controlled Three-Way Memory Benchmark (Persistent vs Host-Backed vs Coarse-Grain SVM)",
+  "timestamp_utc": "2026-11-22T12:38:07Z",
+  "hardware": {
+    "timestamp_utc": "2026-11-22T12:38:07Z",
+    "os": "win32",
+    "python_version": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "numpy_version": "2.5.4",
+    "pyopencl_version": "2026.1.4",
+    "opencl_device": "Intel(R) UHD Graphics",
+    "opencl_platform": "Intel(R) OpenCL Graphics",
+    "opencl_driver_version": "32.0.101.5542",
+    "opencl_version": "OpenCL 3.0 NEO",
+    "opencl_c_version": "OpenCL C 1.2",
+    "svm_capabilities_mask": 1,
+    "coarse_grain_svm_supported": true,
+    "warmup_iterations": 5,
+    "measured_repetitions": 30
+  },
+  "workload_summaries": [
+    {
+      "workload_idx": 0,
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.9815,
+        "host_backed_vs_svm": 1.256,
+        "host_backed_vs_persistent": 1.2328
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 1.0429,
+        "host_backed_vs_svm": 1.1888
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 0.6905,
+          "mean_ms": 0.7225,
+          "stddev_ms": 0.199,
+          "min_ms": 0.4783,
+          "max_ms": 1.225,
+          "p95_ms": 1.1609,
+          "mad_ms": 0.107
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0096,
+          "mean_ms": 0.014,
+          "stddev_ms": 0.0149,
+          "min_ms": 0.0092,
+          "max_ms": 0.082,
+          "p95_ms": 0.0401,
+          "mad_ms": 0.0002
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.0096,
+          "mean_ms": 0.014,
+          "stddev_ms": 0.0149,
+          "min_ms": 0.0092,
+          "max_ms": 0.082,
+          "p95_ms": 0.0401,
+          "mad_ms": 0.0002
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0063,
+          "mean_ms": 0.0089,
+          "stddev_ms": 0.0101,
+          "min_ms": 0.0054,
+          "max_ms": 0.0594,
+          "p95_ms": 0.0187,
+          "mad_ms": 0.0004
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0039,
+          "mean_ms": 0.0061,
+          "stddev_ms": 0.0069,
+          "min_ms": 0.0035,
+          "max_ms": 0.0341,
+          "p95_ms": 0.0219,
+          "mad_ms": 0.0001
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.6141,
+          "mean_ms": 0.624,
+          "stddev_ms": 0.185,
+          "min_ms": 0.3611,
+          "max_ms": 1.1166,
+          "p95_ms": 0.9642,
+          "mad_ms": 0.1163
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 0.5601,
+          "mean_ms": 0.5645,
+          "stddev_ms": 0.1298,
+          "min_ms": 0.3058,
+          "max_ms": 0.836,
+          "p95_ms": 0.7905,
+          "mad_ms": 0.049
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0147,
+          "mean_ms": 0.0203,
+          "stddev_ms": 0.0168,
+          "min_ms": 0.0101,
+          "max_ms": 0.0899,
+          "p95_ms": 0.0461,
+          "mad_ms": 0.0045
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.2696,
+          "mean_ms": 0.2594,
+          "stddev_ms": 0.1037,
+          "min_ms": 0.0778,
+          "max_ms": 0.5333,
+          "p95_ms": 0.4325,
+          "mad_ms": 0.0367
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.0108,
+          "mean_ms": 0.0149,
+          "stddev_ms": 0.0152,
+          "min_ms": 0.0087,
+          "max_ms": 0.0892,
+          "p95_ms": 0.0321,
+          "mad_ms": 0.0007
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.0444,
+          "mean_ms": 0.0531,
+          "stddev_ms": 0.0329,
+          "min_ms": 0.0332,
+          "max_ms": 0.217,
+          "p95_ms": 0.0769,
+          "mad_ms": 0.0088
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0056,
+          "mean_ms": 0.008,
+          "stddev_ms": 0.005,
+          "min_ms": 0.0039,
+          "max_ms": 0.0186,
+          "p95_ms": 0.0176,
+          "mad_ms": 0.0011
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.032,
+          "mean_ms": 0.0348,
+          "stddev_ms": 0.0083,
+          "min_ms": 0.0282,
+          "max_ms": 0.0709,
+          "p95_ms": 0.0438,
+          "mad_ms": 0.0025
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.1497,
+          "mean_ms": 0.1576,
+          "stddev_ms": 0.0332,
+          "min_ms": 0.1028,
+          "max_ms": 0.2878,
+          "p95_ms": 0.2075,
+          "mad_ms": 0.0119
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 0.7035,
+          "mean_ms": 0.6573,
+          "stddev_ms": 0.1546,
+          "min_ms": 0.3474,
+          "max_ms": 0.9537,
+          "p95_ms": 0.9005,
+          "mad_ms": 0.0921
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0112,
+          "mean_ms": 0.018,
+          "stddev_ms": 0.014,
+          "min_ms": 0.0104,
+          "max_ms": 0.0564,
+          "p95_ms": 0.0512,
+          "mad_ms": 0.0004
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.2719,
+          "mean_ms": 0.3261,
+          "stddev_ms": 0.1276,
+          "min_ms": 0.1637,
+          "max_ms": 0.6579,
+          "p95_ms": 0.5075,
+          "mad_ms": 0.0927
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0042,
+          "mean_ms": 0.0043,
+          "stddev_ms": 0.0009,
+          "min_ms": 0.0029,
+          "max_ms": 0.0073,
+          "p95_ms": 0.0055,
+          "mad_ms": 0.0005
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.0895,
+          "mean_ms": 0.1866,
+          "stddev_ms": 0.1447,
+          "min_ms": 0.0319,
+          "max_ms": 0.5182,
+          "p95_ms": 0.4139,
+          "mad_ms": 0.0461
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.0106,
+          "mean_ms": 0.0113,
+          "stddev_ms": 0.0019,
+          "min_ms": 0.0087,
+          "max_ms": 0.0169,
+          "p95_ms": 0.0155,
+          "mad_ms": 0.0008
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.0377,
+          "mean_ms": 0.0462,
+          "stddev_ms": 0.0231,
+          "min_ms": 0.0269,
+          "max_ms": 0.0994,
+          "p95_ms": 0.0976,
+          "mad_ms": 0.0063
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.0348,
+          "mean_ms": 0.0364,
+          "stddev_ms": 0.006,
+          "min_ms": 0.0282,
+          "max_ms": 0.0534,
+          "p95_ms": 0.0486,
+          "mad_ms": 0.0032
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0072,
+          "mean_ms": 0.0085,
+          "stddev_ms": 0.004,
+          "min_ms": 0.0049,
+          "max_ms": 0.0203,
+          "p95_ms": 0.0198,
+          "mad_ms": 0.0008
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.029,
+          "mean_ms": 0.0302,
+          "stddev_ms": 0.0034,
+          "min_ms": 0.0262,
+          "max_ms": 0.0408,
+          "p95_ms": 0.0369,
+          "mad_ms": 0.0015
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0074,
+          "mean_ms": 0.0078,
+          "stddev_ms": 0.002,
+          "min_ms": 0.0052,
+          "max_ms": 0.0135,
+          "p95_ms": 0.012,
+          "mad_ms": 0.0013
+        }
+      }
+    },
+    {
+      "workload_idx": 1,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.9766,
+        "host_backed_vs_svm": 1.2254,
+        "host_backed_vs_persistent": 1.1967
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 0.9672,
+        "host_backed_vs_svm": 1.2216
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.2224,
+          "mean_ms": 1.267,
+          "stddev_ms": 0.2712,
+          "min_ms": 0.8248,
+          "max_ms": 1.8854,
+          "p95_ms": 1.7331,
+          "mad_ms": 0.1919
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0181,
+          "mean_ms": 0.037,
+          "stddev_ms": 0.0433,
+          "min_ms": 0.0174,
+          "max_ms": 0.1853,
+          "p95_ms": 0.1412,
+          "mad_ms": 0.0004
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.0181,
+          "mean_ms": 0.037,
+          "stddev_ms": 0.0433,
+          "min_ms": 0.0174,
+          "max_ms": 0.1853,
+          "p95_ms": 0.1412,
+          "mad_ms": 0.0004
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0126,
+          "mean_ms": 0.0195,
+          "stddev_ms": 0.0161,
+          "min_ms": 0.0089,
+          "max_ms": 0.0605,
+          "p95_ms": 0.0594,
+          "mad_ms": 0.0026
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0065,
+          "mean_ms": 0.0085,
+          "stddev_ms": 0.0061,
+          "min_ms": 0.0036,
+          "max_ms": 0.03,
+          "p95_ms": 0.0244,
+          "mad_ms": 0.0004
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.0422,
+          "mean_ms": 1.0889,
+          "stddev_ms": 0.2292,
+          "min_ms": 0.6974,
+          "max_ms": 1.5227,
+          "p95_ms": 1.4895,
+          "mad_ms": 0.1583
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.0215,
+          "mean_ms": 1.1146,
+          "stddev_ms": 0.2754,
+          "min_ms": 0.7591,
+          "max_ms": 1.9208,
+          "p95_ms": 1.5241,
+          "mad_ms": 0.1919
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0513,
+          "mean_ms": 0.0747,
+          "stddev_ms": 0.0559,
+          "min_ms": 0.0204,
+          "max_ms": 0.1956,
+          "p95_ms": 0.1938,
+          "mad_ms": 0.0302
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.4106,
+          "mean_ms": 0.4734,
+          "stddev_ms": 0.1782,
+          "min_ms": 0.2833,
+          "max_ms": 1.1067,
+          "p95_ms": 0.7258,
+          "mad_ms": 0.089
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.0256,
+          "mean_ms": 0.0283,
+          "stddev_ms": 0.0107,
+          "min_ms": 0.0145,
+          "max_ms": 0.0638,
+          "p95_ms": 0.0446,
+          "mad_ms": 0.006
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.057,
+          "mean_ms": 0.082,
+          "stddev_ms": 0.049,
+          "min_ms": 0.0432,
+          "max_ms": 0.2704,
+          "p95_ms": 0.1487,
+          "mad_ms": 0.0125
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0169,
+          "mean_ms": 0.031,
+          "stddev_ms": 0.0254,
+          "min_ms": 0.0102,
+          "max_ms": 0.115,
+          "p95_ms": 0.0758,
+          "mad_ms": 0.0047
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.1084,
+          "mean_ms": 0.1269,
+          "stddev_ms": 0.062,
+          "min_ms": 0.0316,
+          "max_ms": 0.2786,
+          "p95_ms": 0.2353,
+          "mad_ms": 0.0198
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.295,
+          "mean_ms": 0.3051,
+          "stddev_ms": 0.0745,
+          "min_ms": 0.2129,
+          "max_ms": 0.5121,
+          "p95_ms": 0.4402,
+          "mad_ms": 0.0469
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.2517,
+          "mean_ms": 1.2909,
+          "stddev_ms": 0.2397,
+          "min_ms": 0.6808,
+          "max_ms": 1.7334,
+          "p95_ms": 1.6296,
+          "mad_ms": 0.173
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0209,
+          "mean_ms": 0.0446,
+          "stddev_ms": 0.0362,
+          "min_ms": 0.0196,
+          "max_ms": 0.1453,
+          "p95_ms": 0.1208,
+          "mad_ms": 0.0013
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.5862,
+          "mean_ms": 0.6001,
+          "stddev_ms": 0.1013,
+          "min_ms": 0.3571,
+          "max_ms": 0.7959,
+          "p95_ms": 0.7643,
+          "mad_ms": 0.0596
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0078,
+          "mean_ms": 0.0099,
+          "stddev_ms": 0.0054,
+          "min_ms": 0.0032,
+          "max_ms": 0.0307,
+          "p95_ms": 0.0193,
+          "mad_ms": 0.0013
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.2807,
+          "mean_ms": 0.3144,
+          "stddev_ms": 0.1536,
+          "min_ms": 0.1164,
+          "max_ms": 0.576,
+          "p95_ms": 0.5662,
+          "mad_ms": 0.1365
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.0253,
+          "mean_ms": 0.0272,
+          "stddev_ms": 0.0083,
+          "min_ms": 0.0102,
+          "max_ms": 0.0456,
+          "p95_ms": 0.0443,
+          "mad_ms": 0.0046
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.108,
+          "mean_ms": 0.0951,
+          "stddev_ms": 0.0554,
+          "min_ms": 0.0283,
+          "max_ms": 0.2602,
+          "p95_ms": 0.1849,
+          "mad_ms": 0.0496
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.042,
+          "mean_ms": 0.0604,
+          "stddev_ms": 0.0503,
+          "min_ms": 0.0317,
+          "max_ms": 0.2456,
+          "p95_ms": 0.1808,
+          "mad_ms": 0.0048
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0266,
+          "mean_ms": 0.0368,
+          "stddev_ms": 0.0212,
+          "min_ms": 0.0147,
+          "max_ms": 0.0774,
+          "p95_ms": 0.0713,
+          "mad_ms": 0.0087
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1185,
+          "mean_ms": 0.131,
+          "stddev_ms": 0.043,
+          "min_ms": 0.0309,
+          "max_ms": 0.2127,
+          "p95_ms": 0.2086,
+          "mad_ms": 0.0281
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0138,
+          "mean_ms": 0.0161,
+          "stddev_ms": 0.0062,
+          "min_ms": 0.0076,
+          "max_ms": 0.0303,
+          "p95_ms": 0.0294,
+          "mad_ms": 0.0031
+        }
+      }
+    },
+    {
+      "workload_idx": 2,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 1.1921,
+        "host_backed_vs_svm": 1.1761,
+        "host_backed_vs_persistent": 1.4021
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 1.2047,
+        "host_backed_vs_svm": 1.2273
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.6358,
+          "mean_ms": 1.6479,
+          "stddev_ms": 0.3359,
+          "min_ms": 0.9405,
+          "max_ms": 2.2803,
+          "p95_ms": 2.1805,
+          "mad_ms": 0.2716
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0735,
+          "mean_ms": 0.097,
+          "stddev_ms": 0.0611,
+          "min_ms": 0.0689,
+          "max_ms": 0.2971,
+          "p95_ms": 0.2626,
+          "mad_ms": 0.0028
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.0735,
+          "mean_ms": 0.097,
+          "stddev_ms": 0.0611,
+          "min_ms": 0.0689,
+          "max_ms": 0.2971,
+          "p95_ms": 0.2626,
+          "mad_ms": 0.0028
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0142,
+          "mean_ms": 0.0203,
+          "stddev_ms": 0.0131,
+          "min_ms": 0.0115,
+          "max_ms": 0.0576,
+          "p95_ms": 0.0562,
+          "mad_ms": 0.0016
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0069,
+          "mean_ms": 0.0079,
+          "stddev_ms": 0.0034,
+          "min_ms": 0.006,
+          "max_ms": 0.025,
+          "p95_ms": 0.0111,
+          "mad_ms": 0.0004
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.3443,
+          "mean_ms": 1.3527,
+          "stddev_ms": 0.2813,
+          "min_ms": 0.7276,
+          "max_ms": 1.9226,
+          "p95_ms": 1.7837,
+          "mad_ms": 0.2105
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.1667,
+          "mean_ms": 1.2239,
+          "stddev_ms": 0.2883,
+          "min_ms": 0.8704,
+          "max_ms": 1.9692,
+          "p95_ms": 1.8395,
+          "mad_ms": 0.1558
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0743,
+          "mean_ms": 0.1393,
+          "stddev_ms": 0.1188,
+          "min_ms": 0.0658,
+          "max_ms": 0.5304,
+          "p95_ms": 0.3741,
+          "mad_ms": 0.0063
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.4338,
+          "mean_ms": 0.4835,
+          "stddev_ms": 0.1884,
+          "min_ms": 0.2265,
+          "max_ms": 1.0752,
+          "p95_ms": 0.7991,
+          "mad_ms": 0.1134
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.0278,
+          "mean_ms": 0.0299,
+          "stddev_ms": 0.0094,
+          "min_ms": 0.0154,
+          "max_ms": 0.0551,
+          "p95_ms": 0.0469,
+          "mad_ms": 0.0043
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.0531,
+          "mean_ms": 0.0661,
+          "stddev_ms": 0.0337,
+          "min_ms": 0.0388,
+          "max_ms": 0.1688,
+          "p95_ms": 0.147,
+          "mad_ms": 0.0047
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0219,
+          "mean_ms": 0.0312,
+          "stddev_ms": 0.022,
+          "min_ms": 0.0117,
+          "max_ms": 0.0949,
+          "p95_ms": 0.0815,
+          "mad_ms": 0.0062
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.044,
+          "mean_ms": 0.0658,
+          "stddev_ms": 0.0364,
+          "min_ms": 0.0304,
+          "max_ms": 0.1497,
+          "p95_ms": 0.1323,
+          "mad_ms": 0.0132
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.4034,
+          "mean_ms": 0.4281,
+          "stddev_ms": 0.0863,
+          "min_ms": 0.3139,
+          "max_ms": 0.6254,
+          "p95_ms": 0.5944,
+          "mad_ms": 0.0557
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.3722,
+          "mean_ms": 1.3985,
+          "stddev_ms": 0.2399,
+          "min_ms": 0.995,
+          "max_ms": 1.9689,
+          "p95_ms": 1.8392,
+          "mad_ms": 0.1574
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0752,
+          "mean_ms": 0.1076,
+          "stddev_ms": 0.0703,
+          "min_ms": 0.0693,
+          "max_ms": 0.3464,
+          "p95_ms": 0.2458,
+          "mad_ms": 0.0028
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.6371,
+          "mean_ms": 0.7077,
+          "stddev_ms": 0.1578,
+          "min_ms": 0.4825,
+          "max_ms": 1.0598,
+          "p95_ms": 1.0046,
+          "mad_ms": 0.0942
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0393,
+          "mean_ms": 0.0417,
+          "stddev_ms": 0.0141,
+          "min_ms": 0.0249,
+          "max_ms": 0.0841,
+          "p95_ms": 0.077,
+          "mad_ms": 0.0049
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.2924,
+          "mean_ms": 0.3376,
+          "stddev_ms": 0.1934,
+          "min_ms": 0.1164,
+          "max_ms": 0.7329,
+          "p95_ms": 0.6442,
+          "mad_ms": 0.1379
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.0293,
+          "mean_ms": 0.0306,
+          "stddev_ms": 0.0098,
+          "min_ms": 0.0145,
+          "max_ms": 0.0625,
+          "p95_ms": 0.0459,
+          "mad_ms": 0.0065
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.1176,
+          "mean_ms": 0.1181,
+          "stddev_ms": 0.037,
+          "min_ms": 0.0568,
+          "max_ms": 0.2259,
+          "p95_ms": 0.179,
+          "mad_ms": 0.0205
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.042,
+          "mean_ms": 0.049,
+          "stddev_ms": 0.0244,
+          "min_ms": 0.033,
+          "max_ms": 0.1598,
+          "p95_ms": 0.0896,
+          "mad_ms": 0.0036
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0253,
+          "mean_ms": 0.0315,
+          "stddev_ms": 0.0213,
+          "min_ms": 0.0156,
+          "max_ms": 0.0965,
+          "p95_ms": 0.0826,
+          "mad_ms": 0.0042
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.038,
+          "mean_ms": 0.0641,
+          "stddev_ms": 0.0386,
+          "min_ms": 0.0276,
+          "max_ms": 0.1504,
+          "p95_ms": 0.1253,
+          "mad_ms": 0.0082
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0178,
+          "mean_ms": 0.0183,
+          "stddev_ms": 0.0045,
+          "min_ms": 0.0119,
+          "max_ms": 0.0289,
+          "p95_ms": 0.0266,
+          "mad_ms": 0.0029
+        }
+      }
+    },
+    {
+      "workload_idx": 3,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.8876,
+        "host_backed_vs_svm": 1.3683,
+        "host_backed_vs_persistent": 1.2145
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 1.0117,
+        "host_backed_vs_svm": 1.3563
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.4845,
+          "mean_ms": 1.5564,
+          "stddev_ms": 0.3,
+          "min_ms": 0.9861,
+          "max_ms": 2.468,
+          "p95_ms": 2.112,
+          "mad_ms": 0.1324
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.1346,
+          "mean_ms": 0.1552,
+          "stddev_ms": 0.0661,
+          "min_ms": 0.1335,
+          "max_ms": 0.4788,
+          "p95_ms": 0.2351,
+          "mad_ms": 0.0005
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.1346,
+          "mean_ms": 0.1552,
+          "stddev_ms": 0.0661,
+          "min_ms": 0.1335,
+          "max_ms": 0.4788,
+          "p95_ms": 0.2351,
+          "mad_ms": 0.0005
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0123,
+          "mean_ms": 0.0223,
+          "stddev_ms": 0.0177,
+          "min_ms": 0.0101,
+          "max_ms": 0.0598,
+          "p95_ms": 0.0576,
+          "mad_ms": 0.0016
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0066,
+          "mean_ms": 0.0066,
+          "stddev_ms": 0.0003,
+          "min_ms": 0.0061,
+          "max_ms": 0.0074,
+          "p95_ms": 0.0072,
+          "mad_ms": 0.0002
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.1751,
+          "mean_ms": 1.2068,
+          "stddev_ms": 0.2821,
+          "min_ms": 0.6634,
+          "max_ms": 2.1143,
+          "p95_ms": 1.7434,
+          "mad_ms": 0.1339
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.2223,
+          "mean_ms": 1.2032,
+          "stddev_ms": 0.1884,
+          "min_ms": 0.8043,
+          "max_ms": 1.5366,
+          "p95_ms": 1.4732,
+          "mad_ms": 0.1227
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.1778,
+          "mean_ms": 0.2245,
+          "stddev_ms": 0.1014,
+          "min_ms": 0.1326,
+          "max_ms": 0.4541,
+          "p95_ms": 0.4098,
+          "mad_ms": 0.0442
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.4924,
+          "mean_ms": 0.5535,
+          "stddev_ms": 0.1597,
+          "min_ms": 0.3137,
+          "max_ms": 0.8228,
+          "p95_ms": 0.8024,
+          "mad_ms": 0.1075
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.0215,
+          "mean_ms": 0.0218,
+          "stddev_ms": 0.0033,
+          "min_ms": 0.0145,
+          "max_ms": 0.0278,
+          "p95_ms": 0.027,
+          "mad_ms": 0.0018
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.054,
+          "mean_ms": 0.0689,
+          "stddev_ms": 0.0321,
+          "min_ms": 0.0436,
+          "max_ms": 0.1518,
+          "p95_ms": 0.1444,
+          "mad_ms": 0.0029
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0174,
+          "mean_ms": 0.0331,
+          "stddev_ms": 0.0305,
+          "min_ms": 0.0112,
+          "max_ms": 0.1036,
+          "p95_ms": 0.0924,
+          "mad_ms": 0.0048
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.0968,
+          "mean_ms": 0.1085,
+          "stddev_ms": 0.0608,
+          "min_ms": 0.0314,
+          "max_ms": 0.2901,
+          "p95_ms": 0.2107,
+          "mad_ms": 0.0359
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.2852,
+          "mean_ms": 0.2864,
+          "stddev_ms": 0.0443,
+          "min_ms": 0.224,
+          "max_ms": 0.4082,
+          "p95_ms": 0.3654,
+          "mad_ms": 0.0308
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.6725,
+          "mean_ms": 1.6371,
+          "stddev_ms": 0.3919,
+          "min_ms": 0.9652,
+          "max_ms": 2.3845,
+          "p95_ms": 2.2594,
+          "mad_ms": 0.3541
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.1371,
+          "mean_ms": 0.1961,
+          "stddev_ms": 0.1132,
+          "min_ms": 0.1352,
+          "max_ms": 0.522,
+          "p95_ms": 0.4854,
+          "mad_ms": 0.0011
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.7273,
+          "mean_ms": 0.7657,
+          "stddev_ms": 0.2036,
+          "min_ms": 0.381,
+          "max_ms": 1.2407,
+          "p95_ms": 1.1473,
+          "mad_ms": 0.0805
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0755,
+          "mean_ms": 0.0837,
+          "stddev_ms": 0.0264,
+          "min_ms": 0.0548,
+          "max_ms": 0.1574,
+          "p95_ms": 0.1497,
+          "mad_ms": 0.0101
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.3217,
+          "mean_ms": 0.3927,
+          "stddev_ms": 0.2257,
+          "min_ms": 0.1316,
+          "max_ms": 1.1216,
+          "p95_ms": 0.7663,
+          "mad_ms": 0.1415
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.0273,
+          "mean_ms": 0.0289,
+          "stddev_ms": 0.0082,
+          "min_ms": 0.0168,
+          "max_ms": 0.0493,
+          "p95_ms": 0.0447,
+          "mad_ms": 0.0052
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.123,
+          "mean_ms": 0.1482,
+          "stddev_ms": 0.0928,
+          "min_ms": 0.0616,
+          "max_ms": 0.5425,
+          "p95_ms": 0.2703,
+          "mad_ms": 0.0306
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.0427,
+          "mean_ms": 0.0609,
+          "stddev_ms": 0.0447,
+          "min_ms": 0.0326,
+          "max_ms": 0.2428,
+          "p95_ms": 0.1438,
+          "mad_ms": 0.0034
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0239,
+          "mean_ms": 0.0421,
+          "stddev_ms": 0.0325,
+          "min_ms": 0.0158,
+          "max_ms": 0.1065,
+          "p95_ms": 0.0999,
+          "mad_ms": 0.0063
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.097,
+          "mean_ms": 0.0994,
+          "stddev_ms": 0.0509,
+          "min_ms": 0.0277,
+          "max_ms": 0.1872,
+          "p95_ms": 0.1798,
+          "mad_ms": 0.0413
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0148,
+          "mean_ms": 0.0156,
+          "stddev_ms": 0.0038,
+          "min_ms": 0.0099,
+          "max_ms": 0.0226,
+          "p95_ms": 0.0216,
+          "mad_ms": 0.0029
+        }
+      }
+    },
+    {
+      "workload_idx": 4,
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.8355,
+        "host_backed_vs_svm": 1.3844,
+        "host_backed_vs_persistent": 1.1566
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 0.8486,
+        "host_backed_vs_svm": 1.2797
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.412,
+          "mean_ms": 1.4584,
+          "stddev_ms": 0.236,
+          "min_ms": 1.0692,
+          "max_ms": 1.9661,
+          "p95_ms": 1.9173,
+          "mad_ms": 0.1415
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.048,
+          "mean_ms": 0.0573,
+          "stddev_ms": 0.0285,
+          "min_ms": 0.047,
+          "max_ms": 0.1737,
+          "p95_ms": 0.1156,
+          "mad_ms": 0.0005
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.048,
+          "mean_ms": 0.0573,
+          "stddev_ms": 0.0285,
+          "min_ms": 0.047,
+          "max_ms": 0.1737,
+          "p95_ms": 0.1156,
+          "mad_ms": 0.0005
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0633,
+          "mean_ms": 0.0704,
+          "stddev_ms": 0.0216,
+          "min_ms": 0.0572,
+          "max_ms": 0.1655,
+          "p95_ms": 0.1098,
+          "mad_ms": 0.0029
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0173,
+          "mean_ms": 0.0184,
+          "stddev_ms": 0.0037,
+          "min_ms": 0.0167,
+          "max_ms": 0.0362,
+          "p95_ms": 0.0226,
+          "mad_ms": 0.0005
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.1904,
+          "mean_ms": 1.2002,
+          "stddev_ms": 0.2029,
+          "min_ms": 0.8283,
+          "max_ms": 1.6021,
+          "p95_ms": 1.5744,
+          "mad_ms": 0.1484
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.2208,
+          "mean_ms": 1.3298,
+          "stddev_ms": 0.249,
+          "min_ms": 1.0017,
+          "max_ms": 1.9933,
+          "p95_ms": 1.8445,
+          "mad_ms": 0.129
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0766,
+          "mean_ms": 0.1108,
+          "stddev_ms": 0.0824,
+          "min_ms": 0.0501,
+          "max_ms": 0.3476,
+          "p95_ms": 0.2797,
+          "mad_ms": 0.0198
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.4143,
+          "mean_ms": 0.468,
+          "stddev_ms": 0.1515,
+          "min_ms": 0.2678,
+          "max_ms": 0.8685,
+          "p95_ms": 0.7365,
+          "mad_ms": 0.0815
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.1593,
+          "mean_ms": 0.179,
+          "stddev_ms": 0.0468,
+          "min_ms": 0.1158,
+          "max_ms": 0.2907,
+          "p95_ms": 0.2824,
+          "mad_ms": 0.0054
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.0592,
+          "mean_ms": 0.0826,
+          "stddev_ms": 0.0513,
+          "min_ms": 0.0397,
+          "max_ms": 0.2711,
+          "p95_ms": 0.1888,
+          "mad_ms": 0.0116
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0403,
+          "mean_ms": 0.0465,
+          "stddev_ms": 0.0352,
+          "min_ms": 0.0223,
+          "max_ms": 0.2322,
+          "p95_ms": 0.0547,
+          "mad_ms": 0.0028
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.1682,
+          "mean_ms": 0.1482,
+          "stddev_ms": 0.0621,
+          "min_ms": 0.0435,
+          "max_ms": 0.2808,
+          "p95_ms": 0.2322,
+          "mad_ms": 0.0495
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.3022,
+          "mean_ms": 0.3295,
+          "stddev_ms": 0.0704,
+          "min_ms": 0.2435,
+          "max_ms": 0.5219,
+          "p95_ms": 0.5019,
+          "mad_ms": 0.0208
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.6901,
+          "mean_ms": 1.7013,
+          "stddev_ms": 0.2948,
+          "min_ms": 1.3143,
+          "max_ms": 2.3972,
+          "p95_ms": 2.1947,
+          "mad_ms": 0.2028
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0574,
+          "mean_ms": 0.0888,
+          "stddev_ms": 0.0589,
+          "min_ms": 0.0508,
+          "max_ms": 0.2816,
+          "p95_ms": 0.2068,
+          "mad_ms": 0.0059
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.6576,
+          "mean_ms": 0.6902,
+          "stddev_ms": 0.139,
+          "min_ms": 0.5359,
+          "max_ms": 1.0768,
+          "p95_ms": 0.9857,
+          "mad_ms": 0.0778
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0089,
+          "mean_ms": 0.0094,
+          "stddev_ms": 0.003,
+          "min_ms": 0.0072,
+          "max_ms": 0.0243,
+          "p95_ms": 0.0112,
+          "mad_ms": 0.0006
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.3478,
+          "mean_ms": 0.344,
+          "stddev_ms": 0.1688,
+          "min_ms": 0.1107,
+          "max_ms": 0.5848,
+          "p95_ms": 0.5661,
+          "mad_ms": 0.173
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.1935,
+          "mean_ms": 0.1984,
+          "stddev_ms": 0.0265,
+          "min_ms": 0.1523,
+          "max_ms": 0.2569,
+          "p95_ms": 0.2354,
+          "mad_ms": 0.0219
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.1496,
+          "mean_ms": 0.1675,
+          "stddev_ms": 0.053,
+          "min_ms": 0.118,
+          "max_ms": 0.3472,
+          "p95_ms": 0.2893,
+          "mad_ms": 0.0085
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.0519,
+          "mean_ms": 0.084,
+          "stddev_ms": 0.053,
+          "min_ms": 0.0404,
+          "max_ms": 0.2644,
+          "p95_ms": 0.1724,
+          "mad_ms": 0.01
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.0428,
+          "mean_ms": 0.0438,
+          "stddev_ms": 0.006,
+          "min_ms": 0.0358,
+          "max_ms": 0.0619,
+          "p95_ms": 0.0553,
+          "mad_ms": 0.0031
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1638,
+          "mean_ms": 0.1441,
+          "stddev_ms": 0.0664,
+          "min_ms": 0.0335,
+          "max_ms": 0.3578,
+          "p95_ms": 0.2223,
+          "mad_ms": 0.0414
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0177,
+          "mean_ms": 0.0198,
+          "stddev_ms": 0.0069,
+          "min_ms": 0.0147,
+          "max_ms": 0.0535,
+          "p95_ms": 0.0261,
+          "mad_ms": 0.0016
+        }
+      }
+    },
+    {
+      "workload_idx": 5,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.8579,
+        "host_backed_vs_svm": 1.317,
+        "host_backed_vs_persistent": 1.1299
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 0.8687,
+        "host_backed_vs_svm": 1.3866
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 2.0838,
+          "mean_ms": 3.1693,
+          "stddev_ms": 5.0279,
+          "min_ms": 1.4074,
+          "max_ms": 30.1298,
+          "p95_ms": 3.3671,
+          "mad_ms": 0.2511
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.0885,
+          "mean_ms": 0.1376,
+          "stddev_ms": 0.0932,
+          "min_ms": 0.0865,
+          "max_ms": 0.3783,
+          "p95_ms": 0.3598,
+          "mad_ms": 0.0014
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.0885,
+          "mean_ms": 0.1376,
+          "stddev_ms": 0.0932,
+          "min_ms": 0.0865,
+          "max_ms": 0.3783,
+          "p95_ms": 0.3598,
+          "mad_ms": 0.0014
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0703,
+          "mean_ms": 0.0878,
+          "stddev_ms": 0.0407,
+          "min_ms": 0.0553,
+          "max_ms": 0.2038,
+          "p95_ms": 0.1839,
+          "mad_ms": 0.0126
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0189,
+          "mean_ms": 0.0234,
+          "stddev_ms": 0.0138,
+          "min_ms": 0.0173,
+          "max_ms": 0.0816,
+          "p95_ms": 0.0472,
+          "mad_ms": 0.0015
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.6487,
+          "mean_ms": 2.6804,
+          "stddev_ms": 5.0363,
+          "min_ms": 1.0557,
+          "max_ms": 29.7287,
+          "p95_ms": 2.5109,
+          "mad_ms": 0.2082
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 1.8443,
+          "mean_ms": 1.9532,
+          "stddev_ms": 0.3777,
+          "min_ms": 1.3695,
+          "max_ms": 2.8653,
+          "p95_ms": 2.6312,
+          "mad_ms": 0.2777
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.1146,
+          "mean_ms": 0.1708,
+          "stddev_ms": 0.1015,
+          "min_ms": 0.0965,
+          "max_ms": 0.4944,
+          "p95_ms": 0.333,
+          "mad_ms": 0.0176
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.4886,
+          "mean_ms": 0.5537,
+          "stddev_ms": 0.1906,
+          "min_ms": 0.2467,
+          "max_ms": 1.0762,
+          "p95_ms": 0.82,
+          "mad_ms": 0.1153
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.1832,
+          "mean_ms": 0.2072,
+          "stddev_ms": 0.0708,
+          "min_ms": 0.1456,
+          "max_ms": 0.428,
+          "p95_ms": 0.3695,
+          "mad_ms": 0.0282
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.0621,
+          "mean_ms": 0.0955,
+          "stddev_ms": 0.0751,
+          "min_ms": 0.047,
+          "max_ms": 0.346,
+          "p95_ms": 0.2679,
+          "mad_ms": 0.0109
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.4069,
+          "mean_ms": 0.4379,
+          "stddev_ms": 0.1124,
+          "min_ms": 0.3302,
+          "max_ms": 0.8959,
+          "p95_ms": 0.629,
+          "mad_ms": 0.0382
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.1615,
+          "mean_ms": 0.1727,
+          "stddev_ms": 0.0583,
+          "min_ms": 0.0994,
+          "max_ms": 0.3889,
+          "p95_ms": 0.2756,
+          "mad_ms": 0.0226
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.3601,
+          "mean_ms": 0.381,
+          "stddev_ms": 0.0714,
+          "min_ms": 0.266,
+          "max_ms": 0.5865,
+          "p95_ms": 0.5014,
+          "mad_ms": 0.0454
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 2.429,
+          "mean_ms": 2.5051,
+          "stddev_ms": 0.5817,
+          "min_ms": 1.2642,
+          "max_ms": 3.6225,
+          "p95_ms": 3.4206,
+          "mad_ms": 0.4222
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.1069,
+          "mean_ms": 0.1761,
+          "stddev_ms": 0.1232,
+          "min_ms": 0.0953,
+          "max_ms": 0.5756,
+          "p95_ms": 0.4148,
+          "mad_ms": 0.0091
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.7965,
+          "mean_ms": 0.8375,
+          "stddev_ms": 0.2358,
+          "min_ms": 0.4216,
+          "max_ms": 1.3083,
+          "p95_ms": 1.2893,
+          "mad_ms": 0.1544
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0114,
+          "mean_ms": 0.0127,
+          "stddev_ms": 0.005,
+          "min_ms": 0.0054,
+          "max_ms": 0.028,
+          "p95_ms": 0.0228,
+          "mad_ms": 0.0029
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.3785,
+          "mean_ms": 0.441,
+          "stddev_ms": 0.2383,
+          "min_ms": 0.1056,
+          "max_ms": 1.0136,
+          "p95_ms": 0.7901,
+          "mad_ms": 0.1918
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.2047,
+          "mean_ms": 0.2164,
+          "stddev_ms": 0.0594,
+          "min_ms": 0.1129,
+          "max_ms": 0.3862,
+          "p95_ms": 0.3257,
+          "mad_ms": 0.0292
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.1643,
+          "mean_ms": 0.1659,
+          "stddev_ms": 0.065,
+          "min_ms": 0.057,
+          "max_ms": 0.3491,
+          "p95_ms": 0.2783,
+          "mad_ms": 0.0282
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.1182,
+          "mean_ms": 0.119,
+          "stddev_ms": 0.0648,
+          "min_ms": 0.0394,
+          "max_ms": 0.2444,
+          "p95_ms": 0.2364,
+          "mad_ms": 0.0481
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.4435,
+          "mean_ms": 0.4988,
+          "stddev_ms": 0.1309,
+          "min_ms": 0.354,
+          "max_ms": 0.8684,
+          "p95_ms": 0.7629,
+          "mad_ms": 0.0706
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1698,
+          "mean_ms": 0.1784,
+          "stddev_ms": 0.0545,
+          "min_ms": 0.0859,
+          "max_ms": 0.2915,
+          "p95_ms": 0.2685,
+          "mad_ms": 0.0356
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0281,
+          "mean_ms": 0.0354,
+          "stddev_ms": 0.0269,
+          "min_ms": 0.0133,
+          "max_ms": 0.1604,
+          "p95_ms": 0.069,
+          "mad_ms": 0.0081
+        }
+      }
+    },
+    {
+      "workload_idx": 6,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.8337,
+        "host_backed_vs_svm": 1.2092,
+        "host_backed_vs_persistent": 1.0081
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 0.8644,
+        "host_backed_vs_svm": 1.2143
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 2.6639,
+          "mean_ms": 2.9014,
+          "stddev_ms": 0.6043,
+          "min_ms": 2.1884,
+          "max_ms": 4.6711,
+          "p95_ms": 4.3215,
+          "mad_ms": 0.231
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.3682,
+          "mean_ms": 0.4019,
+          "stddev_ms": 0.0759,
+          "min_ms": 0.3517,
+          "max_ms": 0.655,
+          "p95_ms": 0.5551,
+          "mad_ms": 0.0121
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.3682,
+          "mean_ms": 0.4019,
+          "stddev_ms": 0.0759,
+          "min_ms": 0.3517,
+          "max_ms": 0.655,
+          "p95_ms": 0.5551,
+          "mad_ms": 0.0121
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0794,
+          "mean_ms": 0.0811,
+          "stddev_ms": 0.0234,
+          "min_ms": 0.0579,
+          "max_ms": 0.161,
+          "p95_ms": 0.1248,
+          "mad_ms": 0.0154
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0226,
+          "mean_ms": 0.023,
+          "stddev_ms": 0.004,
+          "min_ms": 0.0179,
+          "max_ms": 0.0347,
+          "p95_ms": 0.0296,
+          "mad_ms": 0.0028
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.9175,
+          "mean_ms": 2.0876,
+          "stddev_ms": 0.5518,
+          "min_ms": 1.4338,
+          "max_ms": 3.9008,
+          "p95_ms": 3.3701,
+          "mad_ms": 0.2153
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 2.6424,
+          "mean_ms": 2.6667,
+          "stddev_ms": 0.5032,
+          "min_ms": 1.9417,
+          "max_ms": 3.9688,
+          "p95_ms": 3.7031,
+          "mad_ms": 0.3255
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.4011,
+          "mean_ms": 0.4607,
+          "stddev_ms": 0.1176,
+          "min_ms": 0.3609,
+          "max_ms": 0.8108,
+          "p95_ms": 0.6851,
+          "mad_ms": 0.0382
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.8531,
+          "mean_ms": 0.853,
+          "stddev_ms": 0.1501,
+          "min_ms": 0.6217,
+          "max_ms": 1.1787,
+          "p95_ms": 1.1023,
+          "mad_ms": 0.1205
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.1686,
+          "mean_ms": 0.1836,
+          "stddev_ms": 0.0385,
+          "min_ms": 0.1434,
+          "max_ms": 0.2985,
+          "p95_ms": 0.2629,
+          "mad_ms": 0.0155
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.0908,
+          "mean_ms": 0.1322,
+          "stddev_ms": 0.0918,
+          "min_ms": 0.0467,
+          "max_ms": 0.387,
+          "p95_ms": 0.2842,
+          "mad_ms": 0.036
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.4302,
+          "mean_ms": 0.5205,
+          "stddev_ms": 0.182,
+          "min_ms": 0.3601,
+          "max_ms": 0.9605,
+          "p95_ms": 0.9279,
+          "mad_ms": 0.0506
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.1776,
+          "mean_ms": 0.181,
+          "stddev_ms": 0.0445,
+          "min_ms": 0.0951,
+          "max_ms": 0.2806,
+          "p95_ms": 0.2521,
+          "mad_ms": 0.0279
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.5821,
+          "mean_ms": 0.6211,
+          "stddev_ms": 0.1392,
+          "min_ms": 0.4604,
+          "max_ms": 1.0409,
+          "p95_ms": 0.9252,
+          "mad_ms": 0.0744
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 3.1951,
+          "mean_ms": 3.2918,
+          "stddev_ms": 0.5902,
+          "min_ms": 2.4936,
+          "max_ms": 4.8293,
+          "p95_ms": 4.3333,
+          "mad_ms": 0.4308
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.4433,
+          "mean_ms": 0.4881,
+          "stddev_ms": 0.1232,
+          "min_ms": 0.3968,
+          "max_ms": 0.924,
+          "p95_ms": 0.7274,
+          "mad_ms": 0.0361
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.3156,
+          "mean_ms": 1.3986,
+          "stddev_ms": 0.2426,
+          "min_ms": 0.9265,
+          "max_ms": 1.9263,
+          "p95_ms": 1.8,
+          "mad_ms": 0.136
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0571,
+          "mean_ms": 0.0642,
+          "stddev_ms": 0.0178,
+          "min_ms": 0.0468,
+          "max_ms": 0.1353,
+          "p95_ms": 0.0874,
+          "mad_ms": 0.0055
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.3931,
+          "mean_ms": 0.4876,
+          "stddev_ms": 0.2403,
+          "min_ms": 0.2224,
+          "max_ms": 1.2424,
+          "p95_ms": 0.8536,
+          "mad_ms": 0.1666
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.1966,
+          "mean_ms": 0.2082,
+          "stddev_ms": 0.0424,
+          "min_ms": 0.158,
+          "max_ms": 0.3479,
+          "p95_ms": 0.2924,
+          "mad_ms": 0.0174
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.2207,
+          "mean_ms": 0.2367,
+          "stddev_ms": 0.0944,
+          "min_ms": 0.0792,
+          "max_ms": 0.4853,
+          "p95_ms": 0.4057,
+          "mad_ms": 0.0486
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.1124,
+          "mean_ms": 0.1298,
+          "stddev_ms": 0.0795,
+          "min_ms": 0.0487,
+          "max_ms": 0.3059,
+          "p95_ms": 0.2877,
+          "mad_ms": 0.0522
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.4736,
+          "mean_ms": 0.5401,
+          "stddev_ms": 0.1637,
+          "min_ms": 0.3701,
+          "max_ms": 0.8955,
+          "p95_ms": 0.878,
+          "mad_ms": 0.0861
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1901,
+          "mean_ms": 0.1882,
+          "stddev_ms": 0.0421,
+          "min_ms": 0.1168,
+          "max_ms": 0.2579,
+          "p95_ms": 0.2476,
+          "mad_ms": 0.0349
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.029,
+          "mean_ms": 0.0383,
+          "stddev_ms": 0.0212,
+          "min_ms": 0.021,
+          "max_ms": 0.1136,
+          "p95_ms": 0.0778,
+          "mad_ms": 0.0065
+        }
+      }
+    },
+    {
+      "workload_idx": 7,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 0.9143,
+        "host_backed_vs_svm": 1.1995,
+        "host_backed_vs_persistent": 1.0967
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 0.9536,
+        "host_backed_vs_svm": 1.1408
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 3.2352,
+          "mean_ms": 3.4865,
+          "stddev_ms": 0.7308,
+          "min_ms": 2.5262,
+          "max_ms": 5.7122,
+          "p95_ms": 4.8923,
+          "mad_ms": 0.3815
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.7763,
+          "mean_ms": 0.8016,
+          "stddev_ms": 0.0742,
+          "min_ms": 0.7734,
+          "max_ms": 1.1082,
+          "p95_ms": 0.9678,
+          "mad_ms": 0.0021
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.7763,
+          "mean_ms": 0.8016,
+          "stddev_ms": 0.0742,
+          "min_ms": 0.7734,
+          "max_ms": 1.1082,
+          "p95_ms": 0.9678,
+          "mad_ms": 0.0021
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.0739,
+          "mean_ms": 0.0954,
+          "stddev_ms": 0.0451,
+          "min_ms": 0.0554,
+          "max_ms": 0.2,
+          "p95_ms": 0.1905,
+          "mad_ms": 0.0162
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.0148,
+          "mean_ms": 0.0153,
+          "stddev_ms": 0.0011,
+          "min_ms": 0.0142,
+          "max_ms": 0.0184,
+          "p95_ms": 0.0178,
+          "mad_ms": 0.0004
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 1.9722,
+          "mean_ms": 2.1264,
+          "stddev_ms": 0.5733,
+          "min_ms": 1.3774,
+          "max_ms": 3.993,
+          "p95_ms": 3.1869,
+          "mad_ms": 0.2741
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 2.9499,
+          "mean_ms": 4.4203,
+          "stddev_ms": 6.8393,
+          "min_ms": 2.3355,
+          "max_ms": 41.0819,
+          "p95_ms": 4.4215,
+          "mad_ms": 0.4717
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.7997,
+          "mean_ms": 0.8573,
+          "stddev_ms": 0.1128,
+          "min_ms": 0.7593,
+          "max_ms": 1.1922,
+          "p95_ms": 1.0678,
+          "mad_ms": 0.0386
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.2366,
+          "mean_ms": 1.3459,
+          "stddev_ms": 0.2669,
+          "min_ms": 0.9655,
+          "max_ms": 2.163,
+          "p95_ms": 1.9103,
+          "mad_ms": 0.1292
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 0.2074,
+          "mean_ms": 0.2225,
+          "stddev_ms": 0.0817,
+          "min_ms": 0.1445,
+          "max_ms": 0.4677,
+          "p95_ms": 0.4238,
+          "mad_ms": 0.0376
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.1499,
+          "mean_ms": 0.1678,
+          "stddev_ms": 0.1129,
+          "min_ms": 0.0473,
+          "max_ms": 0.382,
+          "p95_ms": 0.3617,
+          "mad_ms": 0.0946
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.4159,
+          "mean_ms": 0.4738,
+          "stddev_ms": 0.1651,
+          "min_ms": 0.2606,
+          "max_ms": 0.9687,
+          "p95_ms": 0.8119,
+          "mad_ms": 0.0492
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.1729,
+          "mean_ms": 0.2519,
+          "stddev_ms": 0.2267,
+          "min_ms": 0.1009,
+          "max_ms": 1.3638,
+          "p95_ms": 0.4921,
+          "mad_ms": 0.0195
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.4297,
+          "mean_ms": 1.6791,
+          "stddev_ms": 6.4295,
+          "min_ms": 0.2698,
+          "max_ms": 36.2901,
+          "p95_ms": 0.9329,
+          "mad_ms": 0.0807
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 3.5385,
+          "mean_ms": 3.81,
+          "stddev_ms": 1.1974,
+          "min_ms": 2.606,
+          "max_ms": 8.8652,
+          "p95_ms": 5.4087,
+          "mad_ms": 0.5444
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.7861,
+          "mean_ms": 0.8038,
+          "stddev_ms": 0.0551,
+          "min_ms": 0.7651,
+          "max_ms": 1.0117,
+          "p95_ms": 0.9023,
+          "mad_ms": 0.0181
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.5625,
+          "mean_ms": 1.6855,
+          "stddev_ms": 0.5917,
+          "min_ms": 1.2786,
+          "max_ms": 4.6861,
+          "p95_ms": 2.0136,
+          "mad_ms": 0.1728
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.1512,
+          "mean_ms": 0.1698,
+          "stddev_ms": 0.0861,
+          "min_ms": 0.0854,
+          "max_ms": 0.4732,
+          "p95_ms": 0.3187,
+          "mad_ms": 0.0525
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.581,
+          "mean_ms": 0.5746,
+          "stddev_ms": 0.2815,
+          "min_ms": 0.2017,
+          "max_ms": 1.4412,
+          "p95_ms": 0.9594,
+          "mad_ms": 0.2409
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 0.1994,
+          "mean_ms": 0.2635,
+          "stddev_ms": 0.1233,
+          "min_ms": 0.1481,
+          "max_ms": 0.6232,
+          "p95_ms": 0.5207,
+          "mad_ms": 0.0402
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.2349,
+          "mean_ms": 0.2787,
+          "stddev_ms": 0.2049,
+          "min_ms": 0.0774,
+          "max_ms": 1.1437,
+          "p95_ms": 0.5972,
+          "mad_ms": 0.0592
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.1036,
+          "mean_ms": 0.1348,
+          "stddev_ms": 0.0918,
+          "min_ms": 0.0382,
+          "max_ms": 0.3049,
+          "p95_ms": 0.2754,
+          "mad_ms": 0.0614
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.4486,
+          "mean_ms": 0.4846,
+          "stddev_ms": 0.135,
+          "min_ms": 0.2607,
+          "max_ms": 0.7526,
+          "p95_ms": 0.7162,
+          "mad_ms": 0.0806
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1657,
+          "mean_ms": 0.1833,
+          "stddev_ms": 0.0543,
+          "min_ms": 0.1277,
+          "max_ms": 0.3284,
+          "p95_ms": 0.2976,
+          "mad_ms": 0.0275
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0298,
+          "mean_ms": 0.0352,
+          "stddev_ms": 0.0171,
+          "min_ms": 0.0171,
+          "max_ms": 0.0943,
+          "p95_ms": 0.0612,
+          "mad_ms": 0.0114
+        }
+      }
+    },
+    {
+      "workload_idx": 8,
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 1.0312,
+        "host_backed_vs_svm": 0.9483,
+        "host_backed_vs_persistent": 0.9779
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 0.9724,
+        "host_backed_vs_svm": 0.9426
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 4.7614,
+          "mean_ms": 4.8235,
+          "stddev_ms": 0.8334,
+          "min_ms": 3.5147,
+          "max_ms": 6.4693,
+          "p95_ms": 6.1655,
+          "mad_ms": 0.6175
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.7087,
+          "mean_ms": 0.7284,
+          "stddev_ms": 0.1767,
+          "min_ms": 0.4869,
+          "max_ms": 1.113,
+          "p95_ms": 1.0089,
+          "mad_ms": 0.1426
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.7087,
+          "mean_ms": 0.7284,
+          "stddev_ms": 0.1767,
+          "min_ms": 0.4869,
+          "max_ms": 1.113,
+          "p95_ms": 1.0089,
+          "mad_ms": 0.1426
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.586,
+          "mean_ms": 0.6079,
+          "stddev_ms": 0.0872,
+          "min_ms": 0.4972,
+          "max_ms": 0.7744,
+          "p95_ms": 0.7684,
+          "mad_ms": 0.0709
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.1299,
+          "mean_ms": 0.1335,
+          "stddev_ms": 0.0233,
+          "min_ms": 0.1027,
+          "max_ms": 0.2137,
+          "p95_ms": 0.1765,
+          "mad_ms": 0.0135
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 2.8599,
+          "mean_ms": 2.9115,
+          "stddev_ms": 0.5981,
+          "min_ms": 1.9902,
+          "max_ms": 4.0451,
+          "p95_ms": 3.932,
+          "mad_ms": 0.4452
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 4.869,
+          "mean_ms": 5.195,
+          "stddev_ms": 1.245,
+          "min_ms": 3.5478,
+          "max_ms": 8.858,
+          "p95_ms": 7.6732,
+          "mad_ms": 0.6915
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.7514,
+          "mean_ms": 0.8032,
+          "stddev_ms": 0.1649,
+          "min_ms": 0.5644,
+          "max_ms": 1.3215,
+          "p95_ms": 1.0752,
+          "mad_ms": 0.0871
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.1704,
+          "mean_ms": 1.2524,
+          "stddev_ms": 0.3445,
+          "min_ms": 0.8691,
+          "max_ms": 2.7674,
+          "p95_ms": 1.6722,
+          "mad_ms": 0.1336
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 1.3474,
+          "mean_ms": 1.5448,
+          "stddev_ms": 0.485,
+          "min_ms": 0.8429,
+          "max_ms": 2.6584,
+          "p95_ms": 2.4074,
+          "mad_ms": 0.2822
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 0.4426,
+          "mean_ms": 0.5379,
+          "stddev_ms": 0.2581,
+          "min_ms": 0.2389,
+          "max_ms": 1.1314,
+          "p95_ms": 1.0109,
+          "mad_ms": 0.1737
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.7456,
+          "mean_ms": 0.8869,
+          "stddev_ms": 0.3014,
+          "min_ms": 0.5111,
+          "max_ms": 1.4755,
+          "p95_ms": 1.4438,
+          "mad_ms": 0.1742
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.2127,
+          "mean_ms": 0.2311,
+          "stddev_ms": 0.0806,
+          "min_ms": 0.1501,
+          "max_ms": 0.4863,
+          "p95_ms": 0.3803,
+          "mad_ms": 0.0481
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.5439,
+          "mean_ms": 0.5593,
+          "stddev_ms": 0.1838,
+          "min_ms": 0.3148,
+          "max_ms": 1.1227,
+          "p95_ms": 0.895,
+          "mad_ms": 0.112
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 4.6174,
+          "mean_ms": 5.398,
+          "stddev_ms": 2.5161,
+          "min_ms": 3.2877,
+          "max_ms": 17.3688,
+          "p95_ms": 7.688,
+          "mad_ms": 0.7907
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.8179,
+          "mean_ms": 0.7939,
+          "stddev_ms": 0.1518,
+          "min_ms": 0.5751,
+          "max_ms": 1.1828,
+          "p95_ms": 1.0324,
+          "mad_ms": 0.1037
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.4757,
+          "mean_ms": 1.8549,
+          "stddev_ms": 1.813,
+          "min_ms": 1.1151,
+          "max_ms": 11.4399,
+          "p95_ms": 2.4679,
+          "mad_ms": 0.1952
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0255,
+          "mean_ms": 0.0316,
+          "stddev_ms": 0.0161,
+          "min_ms": 0.0117,
+          "max_ms": 0.0643,
+          "p95_ms": 0.0592,
+          "mad_ms": 0.0119
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.5802,
+          "mean_ms": 0.6142,
+          "stddev_ms": 0.3723,
+          "min_ms": 0.1802,
+          "max_ms": 1.9656,
+          "p95_ms": 1.0908,
+          "mad_ms": 0.2791
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 1.2454,
+          "mean_ms": 1.3402,
+          "stddev_ms": 0.3692,
+          "min_ms": 0.8926,
+          "max_ms": 2.2814,
+          "p95_ms": 2.0906,
+          "mad_ms": 0.2168
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.2359,
+          "mean_ms": 0.2392,
+          "stddev_ms": 0.0789,
+          "min_ms": 0.0877,
+          "max_ms": 0.4914,
+          "p95_ms": 0.3781,
+          "mad_ms": 0.0291
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.1309,
+          "mean_ms": 0.1812,
+          "stddev_ms": 0.0957,
+          "min_ms": 0.0621,
+          "max_ms": 0.393,
+          "p95_ms": 0.3462,
+          "mad_ms": 0.0477
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 0.7309,
+          "mean_ms": 0.8767,
+          "stddev_ms": 0.3502,
+          "min_ms": 0.4574,
+          "max_ms": 1.7752,
+          "p95_ms": 1.4561,
+          "mad_ms": 0.2132
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.2043,
+          "mean_ms": 0.2126,
+          "stddev_ms": 0.0649,
+          "min_ms": 0.1227,
+          "max_ms": 0.3518,
+          "p95_ms": 0.3422,
+          "mad_ms": 0.0479
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0482,
+          "mean_ms": 0.0475,
+          "stddev_ms": 0.0167,
+          "min_ms": 0.0212,
+          "max_ms": 0.0982,
+          "p95_ms": 0.0742,
+          "mad_ms": 0.0095
+        }
+      }
+    },
+    {
+      "workload_idx": 9,
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 1.0195,
+        "host_backed_vs_svm": 0.9773,
+        "host_backed_vs_persistent": 0.9964
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 1.0061,
+        "host_backed_vs_svm": 0.9628
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 6.9464,
+          "mean_ms": 7.0063,
+          "stddev_ms": 0.7544,
+          "min_ms": 5.7097,
+          "max_ms": 8.3172,
+          "p95_ms": 8.1971,
+          "mad_ms": 0.642
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.9865,
+          "mean_ms": 1.0241,
+          "stddev_ms": 0.1503,
+          "min_ms": 0.8115,
+          "max_ms": 1.3744,
+          "p95_ms": 1.2837,
+          "mad_ms": 0.0924
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 0.9865,
+          "mean_ms": 1.0241,
+          "stddev_ms": 0.1503,
+          "min_ms": 0.8115,
+          "max_ms": 1.3744,
+          "p95_ms": 1.2837,
+          "mad_ms": 0.0924
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.621,
+          "mean_ms": 0.651,
+          "stddev_ms": 0.1074,
+          "min_ms": 0.5348,
+          "max_ms": 1.0077,
+          "p95_ms": 0.8588,
+          "mad_ms": 0.057
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.7574,
+          "mean_ms": 0.7661,
+          "stddev_ms": 0.0671,
+          "min_ms": 0.6751,
+          "max_ms": 0.9389,
+          "p95_ms": 0.899,
+          "mad_ms": 0.0403
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 3.7218,
+          "mean_ms": 3.8242,
+          "stddev_ms": 0.52,
+          "min_ms": 3.0058,
+          "max_ms": 5.0016,
+          "p95_ms": 4.5796,
+          "mad_ms": 0.4275
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 6.9718,
+          "mean_ms": 7.4358,
+          "stddev_ms": 1.7461,
+          "min_ms": 5.2795,
+          "max_ms": 10.8949,
+          "p95_ms": 10.6028,
+          "mad_ms": 1.3026
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 0.9525,
+          "mean_ms": 1.0011,
+          "stddev_ms": 0.1823,
+          "min_ms": 0.7556,
+          "max_ms": 1.5009,
+          "p95_ms": 1.2868,
+          "mad_ms": 0.1525
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.4219,
+          "mean_ms": 1.4742,
+          "stddev_ms": 0.2374,
+          "min_ms": 1.166,
+          "max_ms": 2.0566,
+          "p95_ms": 1.9825,
+          "mad_ms": 0.1758
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 1.3561,
+          "mean_ms": 1.5138,
+          "stddev_ms": 0.5854,
+          "min_ms": 0.9165,
+          "max_ms": 3.1796,
+          "p95_ms": 2.6994,
+          "mad_ms": 0.2965
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 1.121,
+          "mean_ms": 1.4264,
+          "stddev_ms": 0.5883,
+          "min_ms": 0.8049,
+          "max_ms": 2.8299,
+          "p95_ms": 2.5934,
+          "mad_ms": 0.2963
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 2.0262,
+          "mean_ms": 2.0369,
+          "stddev_ms": 0.6078,
+          "min_ms": 1.3465,
+          "max_ms": 3.5077,
+          "p95_ms": 3.2969,
+          "mad_ms": 0.4795
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.2056,
+          "mean_ms": 0.226,
+          "stddev_ms": 0.079,
+          "min_ms": 0.1078,
+          "max_ms": 0.4076,
+          "p95_ms": 0.3577,
+          "mad_ms": 0.0546
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.5226,
+          "mean_ms": 0.5468,
+          "stddev_ms": 0.1217,
+          "min_ms": 0.3718,
+          "max_ms": 0.7966,
+          "p95_ms": 0.7686,
+          "mad_ms": 0.0836
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 6.8138,
+          "mean_ms": 6.7771,
+          "stddev_ms": 1.1415,
+          "min_ms": 4.3842,
+          "max_ms": 10.3923,
+          "p95_ms": 8.3317,
+          "mad_ms": 0.6768
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 1.0662,
+          "mean_ms": 1.108,
+          "stddev_ms": 0.2274,
+          "min_ms": 0.7916,
+          "max_ms": 1.8694,
+          "p95_ms": 1.4887,
+          "mad_ms": 0.1271
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 1.8452,
+          "mean_ms": 1.9064,
+          "stddev_ms": 0.3565,
+          "min_ms": 1.2436,
+          "max_ms": 2.6691,
+          "p95_ms": 2.5943,
+          "mad_ms": 0.2402
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.0245,
+          "mean_ms": 0.0307,
+          "stddev_ms": 0.0266,
+          "min_ms": 0.0105,
+          "max_ms": 0.1577,
+          "p95_ms": 0.055,
+          "mad_ms": 0.0091
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.548,
+          "mean_ms": 0.5666,
+          "stddev_ms": 0.2457,
+          "min_ms": 0.217,
+          "max_ms": 1.0743,
+          "p95_ms": 0.8944,
+          "mad_ms": 0.2236
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 1.3815,
+          "mean_ms": 1.4676,
+          "stddev_ms": 0.4335,
+          "min_ms": 0.8483,
+          "max_ms": 2.7394,
+          "p95_ms": 2.1969,
+          "mad_ms": 0.3206
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.2279,
+          "mean_ms": 0.2353,
+          "stddev_ms": 0.0754,
+          "min_ms": 0.1322,
+          "max_ms": 0.4233,
+          "p95_ms": 0.3814,
+          "mad_ms": 0.0578
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.2102,
+          "mean_ms": 0.1926,
+          "stddev_ms": 0.0843,
+          "min_ms": 0.0613,
+          "max_ms": 0.433,
+          "p95_ms": 0.292,
+          "mad_ms": 0.0549
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 1.9713,
+          "mean_ms": 2.1125,
+          "stddev_ms": 0.5637,
+          "min_ms": 1.3987,
+          "max_ms": 3.7572,
+          "p95_ms": 3.0183,
+          "mad_ms": 0.2777
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1975,
+          "mean_ms": 0.2149,
+          "stddev_ms": 0.0644,
+          "min_ms": 0.1379,
+          "max_ms": 0.3822,
+          "p95_ms": 0.3299,
+          "mad_ms": 0.0498
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0453,
+          "mean_ms": 0.0505,
+          "stddev_ms": 0.0216,
+          "min_ms": 0.0271,
+          "max_ms": 0.1192,
+          "p95_ms": 0.0942,
+          "mad_ms": 0.0122
+        }
+      }
+    },
+    {
+      "workload_idx": 10,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 1.0399,
+        "host_backed_vs_svm": 0.9108,
+        "host_backed_vs_persistent": 0.9471
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 1.0256,
+        "host_backed_vs_svm": 0.9566
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 11.9305,
+          "mean_ms": 11.9971,
+          "stddev_ms": 0.9054,
+          "min_ms": 10.0616,
+          "max_ms": 13.4531,
+          "p95_ms": 13.3422,
+          "mad_ms": 0.6944
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 5.7446,
+          "mean_ms": 5.8611,
+          "stddev_ms": 0.3564,
+          "min_ms": 5.3766,
+          "max_ms": 6.7766,
+          "p95_ms": 6.5037,
+          "mad_ms": 0.1988
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 5.7446,
+          "mean_ms": 5.8611,
+          "stddev_ms": 0.3564,
+          "min_ms": 5.3766,
+          "max_ms": 6.7766,
+          "p95_ms": 6.5037,
+          "mad_ms": 0.1988
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.5752,
+          "mean_ms": 0.6071,
+          "stddev_ms": 0.0909,
+          "min_ms": 0.4974,
+          "max_ms": 0.9359,
+          "p95_ms": 0.7692,
+          "mad_ms": 0.0507
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.6102,
+          "mean_ms": 0.6376,
+          "stddev_ms": 0.0789,
+          "min_ms": 0.5324,
+          "max_ms": 0.8332,
+          "p95_ms": 0.7972,
+          "mad_ms": 0.0463
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 4.0091,
+          "mean_ms": 4.0279,
+          "stddev_ms": 0.5553,
+          "min_ms": 3.1372,
+          "max_ms": 5.0392,
+          "p95_ms": 4.8615,
+          "mad_ms": 0.4005
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 12.5965,
+          "mean_ms": 12.2109,
+          "stddev_ms": 1.4143,
+          "min_ms": 9.9731,
+          "max_ms": 15.1273,
+          "p95_ms": 14.6383,
+          "mad_ms": 1.2823
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 5.694,
+          "mean_ms": 5.801,
+          "stddev_ms": 0.5274,
+          "min_ms": 5.091,
+          "max_ms": 7.2887,
+          "p95_ms": 6.6784,
+          "mad_ms": 0.339
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 6.2315,
+          "mean_ms": 6.2658,
+          "stddev_ms": 0.5568,
+          "min_ms": 5.4383,
+          "max_ms": 7.6657,
+          "p95_ms": 7.0726,
+          "mad_ms": 0.4316
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 1.638,
+          "mean_ms": 1.5542,
+          "stddev_ms": 0.457,
+          "min_ms": 0.9079,
+          "max_ms": 2.7172,
+          "p95_ms": 2.3359,
+          "mad_ms": 0.2999
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 1.146,
+          "mean_ms": 1.3299,
+          "stddev_ms": 0.4552,
+          "min_ms": 0.7938,
+          "max_ms": 2.3933,
+          "p95_ms": 2.213,
+          "mad_ms": 0.2814
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 1.733,
+          "mean_ms": 1.7366,
+          "stddev_ms": 0.3075,
+          "min_ms": 1.3172,
+          "max_ms": 2.4489,
+          "p95_ms": 2.2556,
+          "mad_ms": 0.2549
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.172,
+          "mean_ms": 0.19,
+          "stddev_ms": 0.046,
+          "min_ms": 0.1113,
+          "max_ms": 0.3258,
+          "p95_ms": 0.2772,
+          "mad_ms": 0.0201
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.7816,
+          "mean_ms": 0.8038,
+          "stddev_ms": 0.2049,
+          "min_ms": 0.497,
+          "max_ms": 1.2127,
+          "p95_ms": 1.0956,
+          "mad_ms": 0.1893
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 11.4723,
+          "mean_ms": 11.9926,
+          "stddev_ms": 1.9979,
+          "min_ms": 9.0268,
+          "max_ms": 20.487,
+          "p95_ms": 14.9201,
+          "mad_ms": 0.7087
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 5.8124,
+          "mean_ms": 5.9785,
+          "stddev_ms": 0.5982,
+          "min_ms": 5.1973,
+          "max_ms": 8.1154,
+          "p95_ms": 6.8675,
+          "mad_ms": 0.2718
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 6.8418,
+          "mean_ms": 7.0285,
+          "stddev_ms": 0.9382,
+          "min_ms": 5.8998,
+          "max_ms": 10.9297,
+          "p95_ms": 8.2224,
+          "mad_ms": 0.4634
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.1548,
+          "mean_ms": 0.1542,
+          "stddev_ms": 0.0475,
+          "min_ms": 0.055,
+          "max_ms": 0.2563,
+          "p95_ms": 0.2207,
+          "mad_ms": 0.0353
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.5746,
+          "mean_ms": 0.7661,
+          "stddev_ms": 0.7144,
+          "min_ms": 0.2323,
+          "max_ms": 4.3159,
+          "p95_ms": 1.2504,
+          "mad_ms": 0.1461
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 1.2683,
+          "mean_ms": 1.358,
+          "stddev_ms": 0.4113,
+          "min_ms": 0.8507,
+          "max_ms": 2.5813,
+          "p95_ms": 1.9232,
+          "mad_ms": 0.3155
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.2581,
+          "mean_ms": 0.2964,
+          "stddev_ms": 0.1158,
+          "min_ms": 0.1584,
+          "max_ms": 0.5259,
+          "p95_ms": 0.4729,
+          "mad_ms": 0.082
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.1673,
+          "mean_ms": 0.1725,
+          "stddev_ms": 0.0765,
+          "min_ms": 0.0699,
+          "max_ms": 0.3296,
+          "p95_ms": 0.296,
+          "mad_ms": 0.0649
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 1.8811,
+          "mean_ms": 1.9583,
+          "stddev_ms": 0.4828,
+          "min_ms": 1.3345,
+          "max_ms": 3.267,
+          "p95_ms": 2.9159,
+          "mad_ms": 0.3108
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1778,
+          "mean_ms": 0.1975,
+          "stddev_ms": 0.0778,
+          "min_ms": 0.0756,
+          "max_ms": 0.4698,
+          "p95_ms": 0.3317,
+          "mad_ms": 0.0385
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0492,
+          "mean_ms": 0.0613,
+          "stddev_ms": 0.0389,
+          "min_ms": 0.0318,
+          "max_ms": 0.2235,
+          "p95_ms": 0.1297,
+          "mad_ms": 0.0075
+        }
+      }
+    },
+    {
+      "workload_idx": 11,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedup_ratio_of_medians": {
+        "svm_vs_persistent": 1.0435,
+        "host_backed_vs_svm": 1.0517,
+        "host_backed_vs_persistent": 1.0974
+      },
+      "speedup_median_of_pairwise_ratios": {
+        "svm_vs_persistent": 1.0423,
+        "host_backed_vs_svm": 1.0531
+      },
+      "persistent": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 14.0971,
+          "mean_ms": 14.2379,
+          "stddev_ms": 0.9397,
+          "min_ms": 13.1184,
+          "max_ms": 18.1138,
+          "p95_ms": 15.2347,
+          "mad_ms": 0.5068
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 8.0594,
+          "mean_ms": 8.1583,
+          "stddev_ms": 0.2158,
+          "min_ms": 7.9588,
+          "max_ms": 8.7231,
+          "p95_ms": 8.6061,
+          "mad_ms": 0.0707
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 8.0594,
+          "mean_ms": 8.1583,
+          "stddev_ms": 0.2158,
+          "min_ms": 7.9588,
+          "max_ms": 8.7231,
+          "p95_ms": 8.6061,
+          "mad_ms": 0.0707
+        },
+        "input_transfer_h2d": {
+          "count": 30,
+          "median_ms": 0.5263,
+          "mean_ms": 0.5711,
+          "stddev_ms": 0.1165,
+          "min_ms": 0.4949,
+          "max_ms": 1.0417,
+          "p95_ms": 0.799,
+          "mad_ms": 0.0188
+        },
+        "output_transfer_d2h": {
+          "count": 30,
+          "median_ms": 0.5848,
+          "mean_ms": 0.597,
+          "stddev_ms": 0.0526,
+          "min_ms": 0.5035,
+          "max_ms": 0.7493,
+          "p95_ms": 0.6735,
+          "mad_ms": 0.035
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 3.8724,
+          "mean_ms": 3.9398,
+          "stddev_ms": 0.7931,
+          "min_ms": 2.893,
+          "max_ms": 7.4169,
+          "p95_ms": 4.5736,
+          "mad_ms": 0.3819
+        }
+      },
+      "host_backed": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 12.8456,
+          "mean_ms": 13.1859,
+          "stddev_ms": 0.9923,
+          "min_ms": 11.7182,
+          "max_ms": 16.1738,
+          "p95_ms": 14.7394,
+          "mad_ms": 0.5295
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 7.3145,
+          "mean_ms": 7.4075,
+          "stddev_ms": 0.2274,
+          "min_ms": 7.2004,
+          "max_ms": 8.2803,
+          "p95_ms": 7.7118,
+          "mad_ms": 0.0947
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 7.7769,
+          "mean_ms": 7.8327,
+          "stddev_ms": 0.2656,
+          "min_ms": 7.4146,
+          "max_ms": 8.6306,
+          "p95_ms": 8.3008,
+          "mad_ms": 0.1539
+        },
+        "host_input_staging": {
+          "count": 30,
+          "median_ms": 1.3806,
+          "mean_ms": 1.4672,
+          "stddev_ms": 0.5267,
+          "min_ms": 0.8883,
+          "max_ms": 3.5647,
+          "p95_ms": 1.9895,
+          "mad_ms": 0.3242
+        },
+        "buffer_map": {
+          "count": 30,
+          "median_ms": 1.0221,
+          "mean_ms": 1.0639,
+          "stddev_ms": 0.203,
+          "min_ms": 0.7079,
+          "max_ms": 1.6079,
+          "p95_ms": 1.3201,
+          "mad_ms": 0.1331
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 1.6199,
+          "mean_ms": 1.7395,
+          "stddev_ms": 0.2917,
+          "min_ms": 1.3515,
+          "max_ms": 2.4305,
+          "p95_ms": 2.2096,
+          "mad_ms": 0.1909
+        },
+        "buffer_unmap": {
+          "count": 30,
+          "median_ms": 0.1721,
+          "mean_ms": 0.1757,
+          "stddev_ms": 0.0268,
+          "min_ms": 0.0843,
+          "max_ms": 0.2378,
+          "p95_ms": 0.2215,
+          "mad_ms": 0.0117
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.4523,
+          "mean_ms": 0.5011,
+          "stddev_ms": 0.1464,
+          "min_ms": 0.36,
+          "max_ms": 0.909,
+          "p95_ms": 0.834,
+          "mad_ms": 0.075
+        }
+      },
+      "coarse_grain_svm": {
+        "end_to_end": {
+          "count": 30,
+          "median_ms": 13.5091,
+          "mean_ms": 13.5086,
+          "stddev_ms": 0.824,
+          "min_ms": 11.7661,
+          "max_ms": 15.6994,
+          "p95_ms": 15.0606,
+          "mad_ms": 0.4494
+        },
+        "kernel_execution": {
+          "count": 30,
+          "median_ms": 8.0427,
+          "mean_ms": 8.1539,
+          "stddev_ms": 0.2753,
+          "min_ms": 7.9133,
+          "max_ms": 9.2134,
+          "p95_ms": 8.5573,
+          "mad_ms": 0.0988
+        },
+        "host_kernel_wait": {
+          "count": 30,
+          "median_ms": 8.7959,
+          "mean_ms": 8.9098,
+          "stddev_ms": 0.4105,
+          "min_ms": 8.3901,
+          "max_ms": 10.124,
+          "p95_ms": 9.5888,
+          "mad_ms": 0.2381
+        },
+        "input_prep": {
+          "count": 30,
+          "median_ms": 0.2253,
+          "mean_ms": 0.2467,
+          "stddev_ms": 0.0989,
+          "min_ms": 0.1034,
+          "max_ms": 0.5016,
+          "p95_ms": 0.4583,
+          "mad_ms": 0.0602
+        },
+        "input_map": {
+          "count": 30,
+          "median_ms": 0.5222,
+          "mean_ms": 0.58,
+          "stddev_ms": 0.2772,
+          "min_ms": 0.2146,
+          "max_ms": 1.2822,
+          "p95_ms": 1.0614,
+          "mad_ms": 0.2108
+        },
+        "host_input_copy": {
+          "count": 30,
+          "median_ms": 1.2274,
+          "mean_ms": 1.3468,
+          "stddev_ms": 0.4171,
+          "min_ms": 0.8287,
+          "max_ms": 2.2706,
+          "p95_ms": 1.9653,
+          "mad_ms": 0.3309
+        },
+        "input_unmap": {
+          "count": 30,
+          "median_ms": 0.2072,
+          "mean_ms": 0.2668,
+          "stddev_ms": 0.1305,
+          "min_ms": 0.1608,
+          "max_ms": 0.6452,
+          "p95_ms": 0.5777,
+          "mad_ms": 0.0368
+        },
+        "output_map": {
+          "count": 30,
+          "median_ms": 0.1461,
+          "mean_ms": 0.1653,
+          "stddev_ms": 0.0835,
+          "min_ms": 0.0692,
+          "max_ms": 0.4665,
+          "p95_ms": 0.2534,
+          "mad_ms": 0.0605
+        },
+        "host_output_copy": {
+          "count": 30,
+          "median_ms": 1.6436,
+          "mean_ms": 1.7729,
+          "stddev_ms": 0.3716,
+          "min_ms": 1.3142,
+          "max_ms": 2.9006,
+          "p95_ms": 2.4084,
+          "mad_ms": 0.1966
+        },
+        "output_unmap": {
+          "count": 30,
+          "median_ms": 0.1558,
+          "mean_ms": 0.1701,
+          "stddev_ms": 0.04,
+          "min_ms": 0.119,
+          "max_ms": 0.3012,
+          "p95_ms": 0.2559,
+          "mad_ms": 0.0127
+        },
+        "residual_latency": {
+          "count": 30,
+          "median_ms": 0.0432,
+          "mean_ms": 0.05,
+          "stddev_ms": 0.0291,
+          "min_ms": 0.0264,
+          "max_ms": 0.1595,
+          "p95_ms": 0.1106,
+          "mad_ms": 0.0069
+        }
+      }
+    }
+  ]
+}

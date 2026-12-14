@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.9",
+    "type": "phase_5b_4_inference_specification",
+    "date": "2026-11-22",
+    "status": "OPERATIONALLY SPECIFIED \u2014 PENDING USER RATIFICATION"
+  },
+  "experimental_hierarchy_mapping": {
+    "level_1_workload": "Independent image processing kernel (12 distinct workloads). Separate analysis conducted per workload.",
+    "level_2_superblock": "5 temporal execution blocks per workload (Superblock 1 to 5). Each superblock executes 6 Williams sequences (18 runs).",
+    "level_3_sequence": "6 Williams Latin square sequences per superblock (Sequence 1 to 6). Total 30 sequences per workload.",
+    "level_4_period": "3 sequential execution slots per sequence (Period 0, Period 1, Period 2). Total 90 runs per workload."
+  },
+  "time_dependent_hardware_effects": {
+    "within_sequence_effects": "The 3 runs within each sequence execute within < 1 second. High risk of positive residual correlation due to warm L2/L3 caches and active GPU execution unit pipelines.",
+    "within_superblock_effects": "The 6 sequences within a superblock execute over 5-15 seconds separated by 100 ms pauses. Continuous GPU activity causes junction temperature to rise, risking Dynamic Voltage and Frequency Scaling (DVFS) clock adjustments.",
+    "across_superblock_effects": "The 5 superblocks execute over several minutes. Ambient thermal equilibrium and system memory bus load may drift across superblocks."
+  },
+  "evaluation_of_cluster_robust_inference": {
+    "sequences_as_independent_clusters_eval": {
+      "verdict": "NOT DEFENSIVE TO ASSUME MUTUAL INDEPENDENCE.",
+      "reason": "Sequences are nested within 5 superblocks (6 sequences per superblock). Sequences within the same superblock share that superblock's thermal regime, power throttling state, and driver session. Treating the 30 sequences as independent clusters violates the core assumption of zero between-cluster covariance."
+    },
+    "superblocks_as_clusters_eval": {
+      "verdict": "INSUFFICIENT CLUSTERS FOR ASYMPTOTIC CRVE.",
+      "reason": "There are only G = 5 superblocks. Standard cluster-robust variance estimators (CRVE / Liang-Zeger / HC1-cluster) suffer from severe finite-sample downward bias when G < 20-30. With G = 5, asymptotic cluster tests produce severe over-rejection (type I error rates of 20-40% at nominal 5%)."
+    }
+  },
+  "inference_scope_and_estimand": {
+    "target_estimand": "Fixed-cohort Average Treatment Effects (pairwise latency differences in microseconds): Delta_HP = tau_Host - tau_Persistent, Delta_SP = tau_SVM - tau_Persistent, Delta_SH = tau_SVM - tau_Host.",
+    "inference_scope": "Internal validity strictly for this specific machine, driver version, and these 5 executed superblocks. Cannot be generalized to an arbitrary population of hardware sessions without multi-session replication."
+  },
+  "proposed_primary_analysis_protocol": {
+    "primary_model": "Fixed Superblock OLS on the 90 x 11 Senn Parameterization: y_sjpk = mu + Strategy_s + Period_p + Lag1_c + Superblock_k + epsilon_sjpk.",
+    "covariance_estimator": "Heteroscedasticity-Consistent Covariance Estimator HC3 (MacKinnon & White 1985). HC3 provides excellent finite-sample protection against heteroscedasticity across strategies and periods for N=90 without relying on cluster asymptotics.",
+    "degrees_of_freedom": "Residual degrees of freedom df_res = 79. Contrast test statistics evaluated against Student's t distribution with 79 df.",
+    "multiplicity_control": "Holm-Bonferroni step-down procedure applied across the 3 planned pairwise contrasts (Delta_HP, Delta_SP, Delta_SH).",
+    "cluster_diagnostic_protocol": [
+      "Compute empirical Intra-Class Correlation (ICC) of residuals within sequences (rho_seq).",
+      "Compute Sequence-Clustered (G=30) and Superblock-Clustered (G=5) standard errors alongside HC3 standard errors.",
+      "If Sequence-Clustered SEs exceed HC3 SEs by > 20%, explicitly flag in benchmark reports that unmodeled cluster dependence is present and standard OLS inference is potentially anti-conservative."
+    ],
+    "f_test_exactness_ruling": "OLS F-tests CANNOT be called 'exact'. They are nominal tests whose exactness depends strictly on the Gauss-Markov spherical error assumption (epsilon ~ i.i.d. N(0, sigma^2 I)), which is an idealization on physical GPU hardware."
+  },
+  "design_change_recommendation_for_future_phases": {
+    "recommendation": "If confirmatory inference robust to arbitrary cluster and temporal dependence is required, future benchmark phases must expand the design to K >= 15-20 superblocks across multiple distinct GPU sessions, or introduce 2.0-second randomized washout intervals between sequences to physically break within-superblock serial dependence."
+  }
+}

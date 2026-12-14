@@ -1,0 +1,339 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-11-22T12:38:07Z",
+    "os": "win32",
+    "python_version": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "numpy_version": "2.5.4",
+    "pyopencl_version": "2026.1.4",
+    "opencl_device": "Intel(R) UHD Graphics",
+    "opencl_platform": "Intel(R) OpenCL Graphics",
+    "opencl_driver_version": "32.0.101.5542",
+    "opencl_version": "OpenCL 3.0 NEO",
+    "opencl_c_version": "OpenCL C 1.2",
+    "svm_capabilities_mask": 1,
+    "coarse_grain_svm_supported": true,
+    "warmup_iterations": 5,
+    "measured_repetitions": 30
+  },
+  "workload_manifest": [
+    {
+      "workload_idx": 0,
+      "name": "color_conversion",
+      "target_label": "Synthetic 256x256",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 196608,
+      "strides": [
+        768,
+        3,
+        1
+      ],
+      "input_array_sha256": "aa235f58ac41f293622991c7d179fdd953ae8c099efee81c9920984e2e6266ac",
+      "kernel_file": "color_conversion.cl",
+      "kernel_sha256": "998ceb7990907ba7e7b20a7b9a4eee25330a1e7cc7faad00c9fbf17022554fd9",
+      "params": {}
+    },
+    {
+      "workload_idx": 1,
+      "name": "gamma_correction",
+      "target_label": "Synthetic 256x256",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 196608,
+      "strides": [
+        768,
+        3,
+        1
+      ],
+      "input_array_sha256": "aa235f58ac41f293622991c7d179fdd953ae8c099efee81c9920984e2e6266ac",
+      "kernel_file": "gamma_correction.cl",
+      "kernel_sha256": "e5abbe373daf94763f73926d8f81de4b6e004f1a9c33c06eaa539fd6e96ed689",
+      "params": {
+        "gamma": 2.2
+      }
+    },
+    {
+      "workload_idx": 2,
+      "name": "gaussian_blur",
+      "target_label": "Synthetic 256x256",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 196608,
+      "strides": [
+        768,
+        3,
+        1
+      ],
+      "input_array_sha256": "aa235f58ac41f293622991c7d179fdd953ae8c099efee81c9920984e2e6266ac",
+      "kernel_file": "convolution.cl",
+      "kernel_sha256": "575164c15ea5a3850e5045f299096608c76295ec75f62b73c674871d21e9037c",
+      "params": {
+        "kernel_size": 5,
+        "sigma": 1.0
+      }
+    },
+    {
+      "workload_idx": 3,
+      "name": "bilateral_filter",
+      "target_label": "Synthetic 256x256",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 196608,
+      "strides": [
+        768,
+        3,
+        1
+      ],
+      "input_array_sha256": "aa235f58ac41f293622991c7d179fdd953ae8c099efee81c9920984e2e6266ac",
+      "kernel_file": "bilateral_filter.cl",
+      "kernel_sha256": "baa3b1b143c120886d3984b0b56bbf0f363d7d7505fe4ac4b5f6f115a1d2826d",
+      "params": {
+        "kernel_size": 5,
+        "sigma_spatial": 3.0,
+        "sigma_range": 0.1
+      }
+    },
+    {
+      "workload_idx": 4,
+      "name": "color_conversion",
+      "target_label": "Kodak 768x512",
+      "shape": [
+        512,
+        768,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 1179648,
+      "strides": [
+        2304,
+        3,
+        1
+      ],
+      "input_array_sha256": "06fecbb5d4a3005138d6128cd798d9d7628336a0b87546f071e4a1de08030fa3",
+      "kernel_file": "color_conversion.cl",
+      "kernel_sha256": "998ceb7990907ba7e7b20a7b9a4eee25330a1e7cc7faad00c9fbf17022554fd9",
+      "params": {}
+    },
+    {
+      "workload_idx": 5,
+      "name": "gamma_correction",
+      "target_label": "Kodak 768x512",
+      "shape": [
+        512,
+        768,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 1179648,
+      "strides": [
+        2304,
+        3,
+        1
+      ],
+      "input_array_sha256": "06fecbb5d4a3005138d6128cd798d9d7628336a0b87546f071e4a1de08030fa3",
+      "kernel_file": "gamma_correction.cl",
+      "kernel_sha256": "e5abbe373daf94763f73926d8f81de4b6e004f1a9c33c06eaa539fd6e96ed689",
+      "params": {
+        "gamma": 2.2
+      }
+    },
+    {
+      "workload_idx": 6,
+      "name": "gaussian_blur",
+      "target_label": "Kodak 768x512",
+      "shape": [
+        512,
+        768,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 1179648,
+      "strides": [
+        2304,
+        3,
+        1
+      ],
+      "input_array_sha256": "06fecbb5d4a3005138d6128cd798d9d7628336a0b87546f071e4a1de08030fa3",
+      "kernel_file": "convolution.cl",
+      "kernel_sha256": "575164c15ea5a3850e5045f299096608c76295ec75f62b73c674871d21e9037c",
+      "params": {
+        "kernel_size": 5,
+        "sigma": 1.0
+      }
+    },
+    {
+      "workload_idx": 7,
+      "name": "bilateral_filter",
+      "target_label": "Kodak 768x512",
+      "shape": [
+        512,
+        768,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 1179648,
+      "strides": [
+        2304,
+        3,
+        1
+      ],
+      "input_array_sha256": "06fecbb5d4a3005138d6128cd798d9d7628336a0b87546f071e4a1de08030fa3",
+      "kernel_file": "bilateral_filter.cl",
+      "kernel_sha256": "baa3b1b143c120886d3984b0b56bbf0f363d7d7505fe4ac4b5f6f115a1d2826d",
+      "params": {
+        "kernel_size": 5,
+        "sigma_spatial": 3.0,
+        "sigma_range": 0.1
+      }
+    },
+    {
+      "workload_idx": 8,
+      "name": "color_conversion",
+      "target_label": "DIV2K 2040x1356",
+      "shape": [
+        1356,
+        2040,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 8298720,
+      "strides": [
+        6120,
+        3,
+        1
+      ],
+      "input_array_sha256": "855e317ad2a38792018c86b1d70a3a96769205cacf3c314829ec9a103301ef80",
+      "kernel_file": "color_conversion.cl",
+      "kernel_sha256": "998ceb7990907ba7e7b20a7b9a4eee25330a1e7cc7faad00c9fbf17022554fd9",
+      "params": {}
+    },
+    {
+      "workload_idx": 9,
+      "name": "gamma_correction",
+      "target_label": "DIV2K 2040x1356",
+      "shape": [
+        1356,
+        2040,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 8298720,
+      "strides": [
+        6120,
+        3,
+        1
+      ],
+      "input_array_sha256": "855e317ad2a38792018c86b1d70a3a96769205cacf3c314829ec9a103301ef80",
+      "kernel_file": "gamma_correction.cl",
+      "kernel_sha256": "e5abbe373daf94763f73926d8f81de4b6e004f1a9c33c06eaa539fd6e96ed689",
+      "params": {
+        "gamma": 2.2
+      }
+    },
+    {
+      "workload_idx": 10,
+      "name": "gaussian_blur",
+      "target_label": "DIV2K 2040x1356",
+      "shape": [
+        1356,
+        2040,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 8298720,
+      "strides": [
+        6120,
+        3,
+        1
+      ],
+      "input_array_sha256": "855e317ad2a38792018c86b1d70a3a96769205cacf3c314829ec9a103301ef80",
+      "kernel_file": "convolution.cl",
+      "kernel_sha256": "575164c15ea5a3850e5045f299096608c76295ec75f62b73c674871d21e9037c",
+      "params": {
+        "kernel_size": 5,
+        "sigma": 1.0
+      }
+    },
+    {
+      "workload_idx": 11,
+      "name": "bilateral_filter",
+      "target_label": "DIV2K 2040x1356",
+      "shape": [
+        1356,
+        2040,
+        3
+      ],
+      "dtype": "uint8",
+      "byte_count": 8298720,
+      "strides": [
+        6120,
+        3,
+        1
+      ],
+      "input_array_sha256": "855e317ad2a38792018c86b1d70a3a96769205cacf3c314829ec9a103301ef80",
+      "kernel_file": "bilateral_filter.cl",
+      "kernel_sha256": "baa3b1b143c120886d3984b0b56bbf0f363d7d7505fe4ac4b5f6f115a1d2826d",
+      "params": {
+        "kernel_size": 5,
+        "sigma_spatial": 3.0,
+        "sigma_range": 0.1
+      }
+    }
+  ],
+  "input_arrays": {
+    "synthetic_256": {
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "byte_count": 196608,
+      "recorded_sha256": "aa235f58ac41f293622991c7d179fdd953ae8c099efee81c9920984e2e6266ac",
+      "verified_match": true
+    },
+    "kodak_768x512": {
+      "shape": [
+        512,
+        768,
+        3
+      ],
+      "byte_count": 1179648,
+      "recorded_sha256": "06fecbb5d4a362bf7870bfb9f939c3e29f3453b3425f190e2fe9d5fa25d306eb",
+      "verified_match": true
+    },
+    "div2k_2040x1356": {
+      "shape": [
+        1356,
+        2040,
+        3
+      ],
+      "byte_count": 8294880,
+      "recorded_sha256": "855e317ad2a39626bb36c34bbcc9ea203b5847e93da00dc898caee789dfbce60",
+      "verified_match": true
+    }
+  },
+  "database_audit": {
+    "path": "C:\\Users\\gadda\\OneDrive\\Pictures\\Documents\\COA\\COA Project\\PixelForge\\backend\\pixelforge.db",
+    "expected_sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "expected_byte_size": 311296,
+    "actual_sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "actual_byte_size": 311296,
+    "database_unaltered": true
+  }
+}

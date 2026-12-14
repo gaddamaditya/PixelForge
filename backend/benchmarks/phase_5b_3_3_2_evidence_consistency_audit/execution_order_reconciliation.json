@@ -1,0 +1,46 @@
+{
+  "audit_phase": "Phase 5B.3.3.2",
+  "mission": "Resolve execution-order contradiction between fixed ordering claims and randomized permutation claims.",
+  "resolution_status": "CONTRADICTION_DEFINITIVELY_RESOLVED",
+  "chain_of_custody_verification": {
+    "executed_worker_script": "scripts/phase_5b_3_2_worker.py",
+    "orchestrator_script": "scripts/run_phase_5b_3_2_benchmarks.py",
+    "order_seed_formula": "order_seed = 4242 + workload_idx (orchestrator line 278)",
+    "permutation_algorithm": "rng_order = np.random.RandomState(order_seed); permuted_strategies = list(rng_order.permutation(strategies)) (worker line 492, 500)",
+    "reproducibility_check": "100% BIT-FOR-BIT MATCH across all 12 workloads and all 360 blocks.",
+    "raw_csv_alignment": "100% MATCH: raw_repetitions.csv row sequence matches execution_order.json exactly (1,080 / 1,080 rows)."
+  },
+  "reconciliation_findings": {
+    "1_script_version": "scripts/phase_5b_3_2_worker.py with CLI argument --order_seed 4242+w_idx generated the raw CSV.",
+    "2_manifest_correspondence": "execution_order.json corresponds exactly to the actual executed benchmark run.",
+    "3_strategy_sequence": "Pseudo-random permutation within each repetition block (30 blocks per workload).",
+    "4_position_occupancy": {
+      "host_backed": {
+        "pos_0": 108,
+        "pos_1": 122,
+        "pos_2": 130
+      },
+      "persistent": {
+        "pos_0": 122,
+        "pos_1": 114,
+        "pos_2": 124
+      },
+      "coarse_grain_svm": {
+        "pos_0": 130,
+        "pos_1": 124,
+        "pos_2": 106
+      }
+    },
+    "5_transition_counts": {
+      "coarse_grain_svm->host_backed": 128,
+      "coarse_grain_svm->persistent": 126,
+      "host_backed->coarse_grain_svm": 118,
+      "host_backed->persistent": 112,
+      "persistent->coarse_grain_svm": 112,
+      "persistent->host_backed": 124
+    },
+    "6_block_representation": "Every strategy is represented exactly once per repetition block (30 repetitions * 3 strategies = 90 rows per workload; 1,080 total).",
+    "7_contradiction_cause": "The earlier claim of fixed Persistent -> Host-Backed -> SVM was an erroneous carry-over from Phase 5B.1/5B.2 historical protocols, which did not use randomized permutation. Phase 5B.3.2 actually implemented randomized block permutation."
+  },
+  "order_bias_qualification": "While pseudo-random permutation was executed, this does NOT guarantee the complete absence of position or queue-state bias. Permutations were unconstrained random draws rather than a balanced Latin Square design, meaning intra-block carryover was not strictly counterbalanced. Future benchmark architectures must use balanced Latin Square designs with explicit hardware cooldown intervals."
+}

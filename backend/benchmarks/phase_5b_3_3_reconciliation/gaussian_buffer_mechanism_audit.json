@@ -1,0 +1,42 @@
+{
+  "reconciliation_phase": "Phase 5B.3.3",
+  "workload": "gaussian_blur (Two-pass separable convolution: horizontal pass knl_h, vertical pass knl_v)",
+  "synthetic_256_measured_result": {
+    "persistent_median_ms": 1.6358,
+    "svm_median_ms": 1.3722,
+    "ratio_of_medians_speedup": 1.1921,
+    "ratio_95_ci": [
+      1.0376,
+      1.3606
+    ],
+    "status": "EMPIRICAL_SPEEDUP_CONFIRMED"
+  },
+  "source_code_trace": {
+    "persistent_buffer_implementation": {
+      "source_file": "backend/app/services/opencl_engine.py:795-867",
+      "intermediate_buffer_type": "cl.Buffer (OpenCL Device Memory, mf.READ_WRITE)",
+      "intermediate_buffer_allocation": "get_or_create('gaussian_inter', inter_nbytes, mf.READ_WRITE)",
+      "pass_1_write": "knl_h writes to inter_buf on GPU",
+      "pass_2_read": "knl_v reads from inter_buf on GPU with wait_for=[evt_k1]",
+      "intermediate_host_transfer": "NONE: inter_buf is never copied or mapped to host memory; it remains 100% on GPU device memory.",
+      "intermediate_buffer_lifetime": "Persists across benchmark iterations in BufferManager cache."
+    },
+    "coarse_grain_svm_implementation": {
+      "source_file": "scripts/phase_5b_3_2_worker.py:209-310",
+      "intermediate_buffer_type": "cl.SVM (Coarse-grain SVM allocation via csvm_empty)",
+      "intermediate_buffer_allocation": "allocate_or_get_svm('gauss_inter', (h, w, 3), np.float32)",
+      "pass_1_write": "knl_h writes to cl.SVM(inter_entry.array) on GPU",
+      "pass_2_read": "knl_v reads from cl.SVM(inter_entry.array) on GPU",
+      "intermediate_host_transfer": "NONE: inter_entry is never mapped to host memory, never unmapped, and never copied; it remains on device.",
+      "intermediate_buffer_lifetime": "Persists across benchmark iterations in CoarseGrainSVMManager."
+    }
+  },
+  "transfer_elimination_hypothesis_verdict": {
+    "claim": "SVM eliminated a staging or transfer operation of the intermediate buffer between passes.",
+    "evidential_classification": "UNSUPPORTED_AND_REFUTED",
+    "detailed_reasoning": "Inspection of opencl_engine.py:802-857 confirms that the Persistent Buffer implementation already kept the intermediate buffer (gaussian_inter) resident in GPU device memory between Pass 1 and Pass 2 without any host staging or device-to-host transfer. In coarse-grain SVM, the intermediate buffer is likewise unmapped and stays resident on the device. Therefore, coarse-grain SVM did NOT eliminate an intermediate buffer transfer."
+  },
+  "reconciled_mechanism_explanation": {
+    "finding": "The 1.192x speedup on Synthetic Gaussian Blur is an established empirical measurement. Because intermediate buffer transfer elimination is refuted by source code inspection, the performance difference must arise from host-device input/output interaction mechanisms (map/unmap + np.copyto vs cl.enqueue_copy) and differences in OpenCL event synchronization overhead during multi-kernel command queue execution on this driver."
+  }
+}

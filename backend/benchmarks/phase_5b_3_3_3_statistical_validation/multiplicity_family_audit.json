@@ -1,0 +1,113 @@
+{
+  "phase": "Phase 5B.3.3.3",
+  "description": "Multiplicity Family Definition, Test Prespecification & FWER Control Audit",
+  "evaluated_families": {
+    "family_1_workload_level_paired_permutation": {
+      "family_size_m": 12,
+      "test_statistic": "Sample mean of paired difference (P_i - S_i)",
+      "procedure": "Step-down Holm-Bonferroni",
+      "discoveries_at_alpha_0_05": [
+        {
+          "workload": "WL11",
+          "nominal_p": 0.00029,
+          "adjusted_p": 0.00348,
+          "favors": "SVM"
+        },
+        {
+          "workload": "WL02",
+          "nominal_p": 0.00146,
+          "adjusted_p": 0.016059999999999998,
+          "favors": "SVM"
+        },
+        {
+          "workload": "WL04",
+          "nominal_p": 0.00165,
+          "adjusted_p": 0.0165,
+          "favors": "Persistent"
+        }
+      ]
+    },
+    "family_2_workload_level_bootstrap_rom": {
+      "family_size_m": 12,
+      "test_statistic": "Sample Ratio-of-Medians (Median(P) / Median(S))",
+      "procedure": "Step-down Holm-Bonferroni",
+      "discoveries_at_alpha_0_05": [
+        {
+          "workload": "WL06",
+          "nominal_p": 0.0008,
+          "adjusted_p": 0.009600000000000001,
+          "favors": "Persistent"
+        },
+        {
+          "workload": "WL11",
+          "nominal_p": 0.0018,
+          "adjusted_p": 0.019799999999999998,
+          "favors": "SVM"
+        },
+        {
+          "workload": "WL04",
+          "nominal_p": 0.004,
+          "adjusted_p": 0.04,
+          "favors": "Persistent"
+        }
+      ]
+    },
+    "family_3_joint_24_test_comprehensive_family": {
+      "family_size_m": 24,
+      "description": "Joint family pooling both test procedures to eliminate post-hoc metric selection bias.",
+      "procedure": "Step-down Holm-Bonferroni across all 24 nominal p-values",
+      "discoveries_at_alpha_0_05": [
+        {
+          "workload": "WL11 (Permutation)",
+          "nominal_p": 0.00029,
+          "rank": 1,
+          "multiplier": 24,
+          "adjusted_p": 0.00696,
+          "significant": true,
+          "favors": "SVM"
+        },
+        {
+          "workload": "WL06 (Bootstrap)",
+          "nominal_p": 0.0008,
+          "rank": 2,
+          "multiplier": 23,
+          "adjusted_p": 0.0184,
+          "significant": true,
+          "favors": "Persistent"
+        },
+        {
+          "workload": "WL02 (Permutation)",
+          "nominal_p": 0.00146,
+          "rank": 3,
+          "multiplier": 22,
+          "adjusted_p": 0.032119999999999996,
+          "significant": true,
+          "favors": "SVM"
+        },
+        {
+          "workload": "WL04 (Permutation)",
+          "nominal_p": 0.00165,
+          "rank": 4,
+          "multiplier": 21,
+          "adjusted_p": 0.03465,
+          "significant": true,
+          "favors": "Persistent"
+        },
+        {
+          "workload": "WL11 (Bootstrap)",
+          "nominal_p": 0.0018,
+          "rank": 5,
+          "multiplier": 20,
+          "adjusted_p": 0.036,
+          "significant": true,
+          "favors": "SVM"
+        }
+      ]
+    }
+  },
+  "critical_findings": {
+    "metric_discordance_on_wl02_and_wl06": "WL02 is significant under paired permutation (p_adj = 0.0161) but not under bootstrap RoM (p_adj = 0.1188). WL06 is significant under bootstrap RoM (p_adj = 0.0096) but not under paired permutation (p_adj = 0.0795). This discordance arises because mean difference is sensitive to skewed differences, while RoM is sensitive to relative median shift.",
+    "robustness_of_wl11": "WL11 is the ONLY workload that demonstrates robust, statistically significant SVM superiority across ALL families (Family 1 p_adj = 0.00348, Family 2 p_adj = 0.0198, Family 3 p_adj = 0.00696).",
+    "post_hoc_recommendation": "For Phase 5B.4, exactly ONE primary test statistic (e.g. Non-parametric Paired Permutation Test on Mean Difference) must be prespecified in the protocol prior to benchmark execution to prevent family-wise multiplicity inflation."
+  }
+}

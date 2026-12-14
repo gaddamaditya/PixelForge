@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-11-22T12:38:07Z",
+  "os": "win32",
+  "python_version": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "numpy_version": "2.5.4",
+  "pyopencl_version": "2026.1.4",
+  "opencl_device": "Intel(R) UHD Graphics",
+  "opencl_platform": "Intel(R) OpenCL Graphics",
+  "opencl_driver_version": "32.0.101.5542",
+  "opencl_version": "OpenCL 3.0 NEO",
+  "opencl_c_version": "OpenCL C 1.2",
+  "svm_capabilities_mask": 1,
+  "coarse_grain_svm_supported": true,
+  "warmup_iterations": 5,
+  "measured_repetitions": 30
+}

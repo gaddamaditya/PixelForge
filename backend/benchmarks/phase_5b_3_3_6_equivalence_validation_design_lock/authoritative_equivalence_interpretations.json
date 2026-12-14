@@ -1,0 +1,239 @@
+{
+  "phase": "Phase 5B.3.3.6",
+  "description": "Authoritative Reconciliation of Equivalence Interpretations & Superiority Inference",
+  "core_principles": {
+    "absence_of_evidence_rule": "Failing to establish equivalence does NOT demonstrate a difference exists; failing to find a significant difference does NOT demonstrate equivalence.",
+    "exploratory_margin_rule": "Both +/- 5% and +/- 10% margins are strictly post-hoc exploratory benchmarks. Confirmatory equivalence cannot be claimed from post-hoc thresholds.",
+    "dual_status_of_wl11": "WL11 exhibits confirmed statistical superiority favoring SVM under the primary test (p_adj = 0.00360), while simultaneously having its effect size bounded below 10% (90% CI [1.0262, 1.0727])."
+  },
+  "workload_table": [
+    {
+      "workload_id": "WL00",
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 0.981380143557672,
+      "bootstrap_90_ci": [
+        0.940444886646294,
+        1.1020153231179215
+      ],
+      "bootstrap_95_ci": [
+        0.9308914007726429,
+        1.1316531255181563
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 0.5587144128558714,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.9404, 1.1020] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL01",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 0.9765518894303747,
+      "bootstrap_90_ci": [
+        0.8416642999147969,
+        1.0575920528713927
+      ],
+      "bootstrap_95_ci": [
+        0.820532157085942,
+        1.0814846983492106
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 1.0,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.8417, 1.0576] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL02",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 1.1920638390905116,
+      "bootstrap_90_ci": [
+        1.0577644145737533,
+        1.329076064990704
+      ],
+      "bootstrap_95_ci": [
+        1.037643703060641,
+        1.3605747642568478
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 0.016169838301616984,
+      "authoritative_status": "STATISTICALLY SIGNIFICANT (SVM FASTER); EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [1.0578, 1.3291] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL03",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 0.8875934230194319,
+      "bootstrap_90_ci": [
+        0.8267981736550365,
+        1.068227082946542
+      ],
+      "bootstrap_95_ci": [
+        0.8049522154648132,
+        1.0921220516933396
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 1.0,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.8268, 1.0682] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL04",
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.8354239394118691,
+      "bootstrap_90_ci": [
+        0.7811963789124903,
+        0.9193810297067534
+      ],
+      "bootstrap_95_ci": [
+        0.769988743785313,
+        0.9399374900914583
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 0.016599834001659982,
+      "authoritative_status": "STATISTICALLY SIGNIFICANT (PERSISTENT FASTER); EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.7812, 0.9194] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL05",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.8578839028406752,
+      "bootstrap_90_ci": [
+        0.7601036836917234,
+        0.943014406088611
+      ],
+      "bootstrap_95_ci": [
+        0.7570507214691736,
+        0.9671800318640468
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 1.0,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.7601, 0.9430] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL06",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.8337610716409501,
+      "bootstrap_90_ci": [
+        0.7764224174699309,
+        0.9048556223824669
+      ],
+      "bootstrap_95_ci": [
+        0.7623004024406076,
+        0.92291280148423
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 0.07955920440795591,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.7764, 0.9049] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL07",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.9142869254355597,
+      "bootstrap_90_ci": [
+        0.8625246180228423,
+        1.0100300189218796
+      ],
+      "bootstrap_95_ci": [
+        0.8493115829351731,
+        1.028026370266569
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 0.5587144128558714,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.8625, 1.0100] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL08",
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.0311860442452003,
+      "bootstrap_90_ci": [
+        0.8898977971415775,
+        1.095242753268773
+      ],
+      "bootstrap_95_ci": [
+        0.8654742048657041,
+        1.1096816144539143
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": false,
+      "primary_permutation_holm_p": 1.0,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EQUIVALENCE NOT ESTABLISHED",
+      "scientific_qualification": "Equivalence not established (90% CI [0.8899, 1.0952] exceeds +/- 10% bounds). Data lack precision to rule out differences outside the margin."
+    },
+    {
+      "workload_id": "WL09",
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.0194605066189204,
+      "bootstrap_90_ci": [
+        0.9779454987481404,
+        1.0920743274421194
+      ],
+      "bootstrap_95_ci": [
+        0.9700436440616527,
+        1.1067663753491306
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": true,
+      "primary_permutation_holm_p": 1.0,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EXPLORATORY BOUNDED WITHIN +/- 10%",
+      "scientific_qualification": "No statistically significant difference detected (Holm p = 1.00000 >= 0.05). The 90% CI [0.9779, 1.0921] falls inside exploratory +/- 10% bounds, but fails +/- 5% and 95% CI. Confirmatory equivalence is not established."
+    },
+    {
+      "workload_id": "WL10",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.0399442132101375,
+      "bootstrap_90_ci": [
+        0.9937611408199644,
+        1.092404610848003
+      ],
+      "bootstrap_95_ci": [
+        0.9820149609566234,
+        1.1024464038552815
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": true,
+      "primary_permutation_holm_p": 1.0,
+      "authoritative_status": "NO STATISTICALLY SIGNIFICANT DIFFERENCE; EXPLORATORY BOUNDED WITHIN +/- 10%",
+      "scientific_qualification": "No statistically significant difference detected (Holm p = 1.00000 >= 0.05). The 90% CI [0.9938, 1.0924] falls inside exploratory +/- 10% bounds, but fails +/- 5% and 95% CI. Confirmatory equivalence is not established."
+    },
+    {
+      "workload_id": "WL11",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.04352991687085,
+      "bootstrap_90_ci": [
+        1.0262100652569586,
+        1.0727473871805715
+      ],
+      "bootstrap_95_ci": [
+        1.0223932689453004,
+        1.0767594283051585
+      ],
+      "meets_5_pct_exploratory": false,
+      "meets_10_pct_exploratory": true,
+      "primary_permutation_holm_p": 0.0035999640003599965,
+      "authoritative_status": "STATISTICALLY SIGNIFICANT DIFFERENCE (SVM FASTER); EXPLORATORY BOUNDED WITHIN +/- 10%",
+      "scientific_qualification": "SVM exhibits statistically significant superiority (Holm p = 0.00360 < 0.05). Its effect size (RoM = 1.0435) is exploratory bounded inside the relaxed +/- 10% interval [0.90, 1.10], indicating the true difference does not exceed 10%."
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "audit_phase": "Phase 5B.3.3.2",
+  "definitions": {
+    "Ratio_of_Medians_RoM": {
+      "formula": "Median(P) / Median(S)",
+      "description": "Ratio of the marginal sample medians. Non-parametric measure of macro throughput speedup."
+    },
+    "Median_of_Paired_Ratios_MoPR": {
+      "formula": "Median({P_i / S_i} for i in 0..N-1)",
+      "description": "Median of the intra-repetition paired ratios. Measures typical run-to-run acceleration."
+    },
+    "Median_Paired_Difference": {
+      "formula": "Median({P_i - S_i} for i in 0..N-1)",
+      "description": "Median of the intra-repetition latency differences in ms. Outlier-resistant physical time delta."
+    },
+    "Mean_Paired_Difference": {
+      "formula": "Mean({P_i - S_i} for i in 0..N-1)",
+      "description": "Sample arithmetic mean of the paired differences in ms. Highly sensitive to tail outliers."
+    },
+    "Bootstrap_Confidence_Interval": {
+      "formula": "Empirical 2.5% and 97.5% quantiles of 10,000 paired resamples drawn with replacement.",
+      "description": "Non-parametric percentile interval preserving intra-block pairing covariance."
+    },
+    "Precision_Standard": {
+      "numerical_equality_at_stored_precision": "Matches within displayed decimal precision (e.g. 4 decimals in CSV/JSON).",
+      "bitwise_equality": "Identical IEEE-754 bit-for-bit floating-point representations (MaxAE == 0.0)."
+    }
+  },
+  "recalculated_metrics_all_12_workloads": [
+    {
+      "workload_idx": 0,
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "persistent_median_ms": 0.69045,
+      "host_backed_median_ms": 0.5601,
+      "svm_median_ms": 0.70355,
+      "ratio_of_medians_pers_vs_svm": 0.98138,
+      "median_of_paired_ratios": 1.042862,
+      "median_paired_diff_ms": 0.0298,
+      "mean_paired_diff_ms": 0.065197
+    },
+    {
+      "workload_idx": 1,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "persistent_median_ms": 1.22235,
+      "host_backed_median_ms": 1.02155,
+      "svm_median_ms": 1.2517,
+      "ratio_of_medians_pers_vs_svm": 0.976552,
+      "median_of_paired_ratios": 0.967154,
+      "median_paired_diff_ms": -0.0471,
+      "mean_paired_diff_ms": -0.02395
+    },
+    {
+      "workload_idx": 2,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "persistent_median_ms": 1.63575,
+      "host_backed_median_ms": 1.16675,
+      "svm_median_ms": 1.3722,
+      "ratio_of_medians_pers_vs_svm": 1.192064,
+      "median_of_paired_ratios": 1.2047,
+      "median_paired_diff_ms": 0.2977,
+      "mean_paired_diff_ms": 0.249333
+    },
+    {
+      "workload_idx": 3,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "persistent_median_ms": 1.4845,
+      "host_backed_median_ms": 1.22225,
+      "svm_median_ms": 1.6725,
+      "ratio_of_medians_pers_vs_svm": 0.887593,
+      "median_of_paired_ratios": 1.011703,
+      "median_paired_diff_ms": 0.0173,
+      "mean_paired_diff_ms": -0.080763
+    },
+    {
+      "workload_idx": 4,
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "persistent_median_ms": 1.41195,
+      "host_backed_median_ms": 1.22085,
+      "svm_median_ms": 1.6901,
+      "ratio_of_medians_pers_vs_svm": 0.835424,
+      "median_of_paired_ratios": 0.848572,
+      "median_paired_diff_ms": -0.25025,
+      "mean_paired_diff_ms": -0.242967
+    },
+    {
+      "workload_idx": 5,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "persistent_median_ms": 2.0838,
+      "host_backed_median_ms": 1.84435,
+      "svm_median_ms": 2.429,
+      "ratio_of_medians_pers_vs_svm": 0.857884,
+      "median_of_paired_ratios": 0.868709,
+      "median_paired_diff_ms": -0.3205,
+      "mean_paired_diff_ms": 0.664217
+    },
+    {
+      "workload_idx": 6,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "persistent_median_ms": 2.66395,
+      "host_backed_median_ms": 2.6424,
+      "svm_median_ms": 3.1951,
+      "ratio_of_medians_pers_vs_svm": 0.833761,
+      "median_of_paired_ratios": 0.864431,
+      "median_paired_diff_ms": -0.48915,
+      "mean_paired_diff_ms": -0.39038
+    },
+    {
+      "workload_idx": 7,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "persistent_median_ms": 3.23525,
+      "host_backed_median_ms": 2.9499,
+      "svm_median_ms": 3.53855,
+      "ratio_of_medians_pers_vs_svm": 0.914287,
+      "median_of_paired_ratios": 0.953567,
+      "median_paired_diff_ms": -0.16925,
+      "mean_paired_diff_ms": -0.323493
+    },
+    {
+      "workload_idx": 8,
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "persistent_median_ms": 4.76145,
+      "host_backed_median_ms": 4.869,
+      "svm_median_ms": 4.61745,
+      "ratio_of_medians_pers_vs_svm": 1.031186,
+      "median_of_paired_ratios": 0.972358,
+      "median_paired_diff_ms": -0.1015,
+      "mean_paired_diff_ms": -0.574543
+    },
+    {
+      "workload_idx": 9,
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "persistent_median_ms": 6.9464,
+      "host_backed_median_ms": 6.97185,
+      "svm_median_ms": 6.8138,
+      "ratio_of_medians_pers_vs_svm": 1.019461,
+      "median_of_paired_ratios": 1.006092,
+      "median_paired_diff_ms": 0.0399,
+      "mean_paired_diff_ms": 0.229227
+    },
+    {
+      "workload_idx": 10,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "persistent_median_ms": 11.9305,
+      "host_backed_median_ms": 12.5965,
+      "svm_median_ms": 11.47225,
+      "ratio_of_medians_pers_vs_svm": 1.039944,
+      "median_of_paired_ratios": 1.025648,
+      "median_paired_diff_ms": 0.29985,
+      "mean_paired_diff_ms": 0.00449
+    },
+    {
+      "workload_idx": 11,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "persistent_median_ms": 14.09715,
+      "host_backed_median_ms": 12.8456,
+      "svm_median_ms": 13.5091,
+      "ratio_of_medians_pers_vs_svm": 1.04353,
+      "median_of_paired_ratios": 1.042258,
+      "median_paired_diff_ms": 0.59995,
+      "mean_paired_diff_ms": 0.72931
+    }
+  ]
+}

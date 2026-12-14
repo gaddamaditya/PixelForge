@@ -1,0 +1,65 @@
+{
+  "audit_phase": "Phase 5A",
+  "audit_title": "Heterogeneous Memory Architecture Audit & Device Capabilities",
+  "timestamp_utc": "2026-11-22T08:12:00Z",
+  "hardware_environment": {
+    "os": "Windows 11 (10.0.26300)",
+    "architecture": "AMD64",
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel (8 cores, AVX2)",
+    "cpu_architecture": "Intel Alder Lake / Raptor Lake Hybrid Architecture",
+    "simd_support": ["AVX2", "FMA", "SSE4.2"]
+  },
+  "opencl_device_capabilities": {
+    "platform_name": "Intel(R) OpenCL Graphics",
+    "platform_vendor": "Intel(R) Corporation",
+    "platform_version": "OpenCL 3.0",
+    "device_name": "Intel(R) UHD Graphics",
+    "device_type": "GPU",
+    "driver_version": "32.0.101.5542",
+    "device_version": "OpenCL 3.0 NEO",
+    "opencl_c_version": "OpenCL C 1.2",
+    "global_mem_size_bytes": 3403501568,
+    "global_mem_size_mb": 3245.83,
+    "max_mem_alloc_size_bytes": 1701750784,
+    "max_mem_alloc_size_mb": 1622.92,
+    "mem_base_addr_align_bits": 1024,
+    "mem_base_addr_align_bytes": 128,
+    "host_unified_memory": true,
+    "queue_profiling_supported": true
+  },
+  "svm_capabilities": {
+    "raw_bitmask": 1,
+    "coarse_grain_buffer": {
+      "supported": true,
+      "notes": "Coarse-grain SVM buffers can be shared, but require explicit map/unmap synchronization boundaries."
+    },
+    "fine_grain_buffer": {
+      "supported": false,
+      "status": "UNSUPPORTED",
+      "notes": "Fine-grained buffer access without map/unmap boundaries is not supported by hardware/driver."
+    },
+    "fine_grain_system": {
+      "supported": false,
+      "status": "UNSUPPORTED",
+      "notes": "Direct access to arbitrary host system malloc pointers without OpenCL registration is not supported."
+    },
+    "svm_atomics": {
+      "supported": false,
+      "status": "UNSUPPORTED",
+      "notes": "Hardware atomic operations across host-device SVM shared regions are not supported."
+    }
+  },
+  "supported_memory_flags": {
+    "CL_MEM_READ_ONLY": true,
+    "CL_MEM_WRITE_ONLY": true,
+    "CL_MEM_READ_WRITE": true,
+    "CL_MEM_ALLOC_HOST_PTR": true,
+    "CL_MEM_USE_HOST_PTR": true,
+    "CL_MEM_COPY_HOST_PTR": true
+  },
+  "audit_verdict": {
+    "physical_architecture": "Integrated GPU sharing unified system physical DRAM with CPU via System Agent / Ring Bus / LLC.",
+    "pcie_transfer_misconception": "Data movement between CPU and Intel UHD Graphics does not traverse an external PCIe discrete bus; it is SoC-internal memory bus traffic and cache coherent / non-coherent fabric access.",
+    "zero_copy_potential": "CL_MEM_USE_HOST_PTR and CL_MEM_ALLOC_HOST_PTR are physically capable of zero-copy on this device, provided memory meets the 128-byte alignment requirement and caching/mapping semantics are respected."
+  }
+}

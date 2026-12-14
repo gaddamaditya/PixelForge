@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.9",
+    "type": "design_matrix_verification",
+    "date": "2026-11-22",
+    "reference_citations": [
+      "Senn, Stephen. Cross-over Trials in Clinical Research. 2nd ed., John Wiley & Sons, 2002. (Chapter 3: Models with Carry-over; Chapter 4: Higher-Order Designs).",
+      "Jones, Byron, and Michael G. Kenward. Design and Analysis of Cross-Over Trials. 3rd ed., CRC Press, 2014. (Chapter 5: Williams Designs and First-Order Residual Effects)."
+    ],
+    "parameter_interpretations": {
+      "Lag1_H": "Estimates differential first-order carryover (lambda_H - lambda_P). It represents the expected increment in latency when preceded by Host-backed memory rather than Persistent memory in periods p >= 1.",
+      "Lag1_S": "Estimates differential first-order carryover (lambda_S - lambda_P). It represents the expected increment in latency when preceded by Coarse-Grain SVM rather than Persistent memory in periods p >= 1.",
+      "Period_0_baseline": "In Period 0, carryover is structurally zero (unperturbed baseline). The absolute carryover of Persistent (lambda_P) is collinear with the general Period level and cannot be separated without pre-treatment baselines."
+    }
+  },
+  "main_effects_model": {
+    "dimensions": {
+      "rows": 90,
+      "columns": 11
+    },
+    "columns": [
+      "Intercept",
+      "strat_H",
+      "strat_S",
+      "per_1",
+      "per_2",
+      "lag_H_vs_P",
+      "lag_S_vs_P",
+      "sb_2",
+      "sb_3",
+      "sb_4",
+      "sb_5"
+    ],
+    "rank": 11,
+    "is_full_column_rank": true,
+    "condition_number": 7.33167399184909,
+    "singular_values": [
+      12.557554358974281,
+      6.015009550075457,
+      5.4772255750516585,
+      4.242640687119287,
+      4.242640687119285,
+      4.242640687119285,
+      4.105469455330627,
+      3.7174803446018427,
+      2.7202029092094815,
+      1.7663027226274668,
+      1.7127813338311288
+    ],
+    "model_df_excluding_intercept": 10,
+    "residual_df": 79,
+    "diagonal_inv_XtX": {
+      "Intercept": 0.1044444444444445,
+      "strat_H": 0.08000000000000002,
+      "strat_S": 0.08000000000000002,
+      "per_1": 0.10666666666666665,
+      "per_2": 0.10666666666666666,
+      "lag_H_vs_P": 0.11999999999999995,
+      "lag_S_vs_P": 0.11999999999999997,
+      "sb_2": 0.11111111111111112,
+      "sb_3": 0.1111111111111111,
+      "sb_4": 0.1111111111111111,
+      "sb_5": 0.1111111111111111
+    },
+    "standard_error_multiplier_strategy": 0.28284271247461906
+  },
+  "interaction_model": {
+    "dimensions": {
+      "rows": 90,
+      "columns": 15
+    },
+    "columns": [
+      "Intercept",
+      "strat_H",
+      "strat_S",
+      "per_1",
+      "per_2",
+      "lag_H_vs_P",
+      "lag_S_vs_P",
+      "sb_2",
+      "sb_3",
+      "sb_4",
+      "sb_5",
+      "strat_H_per_1",
+      "strat_H_per_2",
+      "strat_S_per_1",
+      "strat_S_per_2"
+    ],
+    "rank": 15,
+    "is_full_column_rank": true,
+    "condition_number": 16.309625301107527,
+    "singular_values": [
+      12.78673748357635,
+      6.601523265636489,
+      6.109051323707206,
+      4.242640687119286,
+      4.242640687119285,
+      4.242640687119284,
+      4.108057100038249,
+      3.735384893848528,
+      3.2697029512870706,
+      3.1622776601683817,
+      1.8395533708935712,
+      1.7127878550386717,
+      1.6369153687076274,
+      1.5706018808305187,
+      0.7839994633541979
+    ],
+    "model_df_excluding_intercept": 14,
+    "residual_df": 75,
+    "diagonal_inv_XtX": {
+      "Intercept": 0.1444444444444447,
+      "strat_H": 0.20000000000000015,
+      "strat_S": 0.20000000000000015,
+      "per_1": 0.3000000000000001,
+      "per_2": 0.3000000000000002,
+      "lag_H_vs_P": 0.13333333333333325,
+      "lag_S_vs_P": 0.1333333333333333,
+      "sb_2": 0.11111111111111112,
+      "sb_3": 0.1111111111111111,
+      "sb_4": 0.1111111111111111,
+      "sb_5": 0.1111111111111111,
+      "strat_H_per_1": 0.4333333333333334,
+      "strat_H_per_2": 0.43333333333333346,
+      "strat_S_per_1": 0.43333333333333357,
+      "strat_S_per_2": 0.4333333333333335
+    }
+  },
+  "critical_distinction_full_rank_vs_validity": {
+    "principle": "Full column rank guarantees mathematical identifiability (i.e. unique OLS inversion (X^T X)^(-1)), but does NOT guarantee physical or causal model validity.",
+    "unresolved_physical_vulnerabilities": [
+      "Lag-1 Simplicity Assumption: The model assumes carryover is strictly first-order and identical in Periods 1 and 2. Cumulative thermal rise over a 3-run sequence violates this assumption if heating is non-linear.",
+      "No Treatment-by-Carryover Interaction: The model assumes direct strategy effect tau_s is additive with carryover lambda_c. If SVM suffers more latency penalty when preceded by Host than Persistent does, main effects tau_s are biased.",
+      "Unmodeled Within-Sequence Correlation: Full rank does not guarantee that residual errors are spherical (uncorrelated)."
+    ]
+  }
+}

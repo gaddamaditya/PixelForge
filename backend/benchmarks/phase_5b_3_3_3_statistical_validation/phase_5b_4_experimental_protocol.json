@@ -1,0 +1,202 @@
+{
+  "phase": "Phase 5B.4",
+  "protocol_title": "Rigorous Counterbalanced Latin-Square Benchmark Protocol for Heterogeneous Memory Strategies",
+  "target_strategies": [
+    "Persistent OpenCL Buffers",
+    "Host-Backed Buffers (CL_MEM_USE_HOST_PTR)",
+    "Coarse-Grain Shared Virtual Memory (cl.csvm_empty)"
+  ],
+  "protocol_sections": {
+    "A_counterbalanced_ordering": {
+      "design": "3x3 Williams Latin Square Counterbalanced Design",
+      "latin_square_sequences": [
+        [
+          "persistent",
+          "host_backed",
+          "coarse_grain_svm"
+        ],
+        [
+          "host_backed",
+          "coarse_grain_svm",
+          "persistent"
+        ],
+        [
+          "coarse_grain_svm",
+          "persistent",
+          "host_backed"
+        ],
+        [
+          "persistent",
+          "coarse_grain_svm",
+          "host_backed"
+        ],
+        [
+          "coarse_grain_svm",
+          "host_backed",
+          "persistent"
+        ],
+        [
+          "host_backed",
+          "persistent",
+          "coarse_grain_svm"
+        ]
+      ],
+      "properties": {
+        "position_balance": "Each strategy appears exactly 1/3 of the time in Pos 0, Pos 1, and Pos 2 across complete cycles.",
+        "first_order_transition_balance": "Every ordered pair (e.g. P->H, H->S, S->P, P->S, S->H, H->P) appears exactly equal number of times.",
+        "cycle_handling": "Repetitions must be executed in integer multiples of 6 (e.g. 30 repetitions = exactly 5 complete 6-block Latin Square superblocks). Incomplete cycles are strictly prohibited."
+      }
+    },
+    "B_dense_resolution_sweep": {
+      "rationale": "Sample intermediate buffer sizes to empirically map the exact memory-bandwidth and copy-overhead crossover point between Persistent Buffers and Coarse-Grain SVM.",
+      "buffer_specifications": [
+        {
+          "resolution": "256x256",
+          "label": "256x256 (Synthetic Small)",
+          "pixels": 65536,
+          "exact_buffer_bytes": 196608,
+          "decimal_mb": 0.196608,
+          "binary_mib": 0.1875
+        },
+        {
+          "resolution": "512x512",
+          "label": "512x512 (Intermediate Small)",
+          "pixels": 262144,
+          "exact_buffer_bytes": 786432,
+          "decimal_mb": 0.786432,
+          "binary_mib": 0.75
+        },
+        {
+          "resolution": "768x512",
+          "label": "768x512 (Kodak Historical)",
+          "pixels": 393216,
+          "exact_buffer_bytes": 1179648,
+          "decimal_mb": 1.179648,
+          "binary_mib": 1.125
+        },
+        {
+          "resolution": "1024x768",
+          "label": "1024x768 (XGA Intermediate)",
+          "pixels": 786432,
+          "exact_buffer_bytes": 2359296,
+          "decimal_mb": 2.359296,
+          "binary_mib": 2.25
+        },
+        {
+          "resolution": "1280x720",
+          "label": "1280x720 (720p HD)",
+          "pixels": 921600,
+          "exact_buffer_bytes": 2764800,
+          "decimal_mb": 2.7648,
+          "binary_mib": 2.636719
+        },
+        {
+          "resolution": "1536x1024",
+          "label": "1536x1024 (Intermediate High)",
+          "pixels": 1572864,
+          "exact_buffer_bytes": 4718592,
+          "decimal_mb": 4.718592,
+          "binary_mib": 4.5
+        },
+        {
+          "resolution": "1920x1080",
+          "label": "1920x1080 (1080p FHD)",
+          "pixels": 2073600,
+          "exact_buffer_bytes": 6220800,
+          "decimal_mb": 6.2208,
+          "binary_mib": 5.932617
+        },
+        {
+          "resolution": "2040x1356",
+          "label": "2040x1356 (DIV2K Historical)",
+          "pixels": 2766240,
+          "exact_buffer_bytes": 8298720,
+          "decimal_mb": 8.29872,
+          "binary_mib": 7.914276
+        }
+      ]
+    },
+    "C_workload_definitions": [
+      {
+        "id": "OP01",
+        "name": "color_conversion",
+        "type": "Memory-Bound (O(1) arithmetic per pixel, 3 uint8 in -> 3 uint8 out)"
+      },
+      {
+        "id": "OP02",
+        "name": "gamma_correction",
+        "type": "Memory-Bound with Non-linear Arithmetic (powf per channel)"
+      },
+      {
+        "id": "OP03",
+        "name": "gaussian_blur",
+        "type": "Local Memory Stencil (5x5 separable kernel with spatial locality)"
+      },
+      {
+        "id": "OP04",
+        "name": "bilateral_filter",
+        "type": "Compute-Intensive Stencil (9x9 range-and-spatial filtering per pixel)"
+      }
+    ],
+    "D_timing_decomposition": {
+      "principles": "Separate all distinct pipeline phases using hardware OpenCL profiling events and high-resolution monotonic clocks. Avoid double-counting overlapping execution intervals.",
+      "metrics": [
+        {
+          "name": "t_kernel_gpu_ms",
+          "instrumentation": "cl_event CL_PROFILING_COMMAND_END - CL_PROFILING_COMMAND_START",
+          "description": "Actual hardware kernel execution on GPU compute units."
+        },
+        {
+          "name": "t_h2d_staging_ms",
+          "instrumentation": "Wall-clock timing around clEnqueueWriteBuffer or np.copyto into SVM map.",
+          "description": "Host-to-device buffer population / staging time."
+        },
+        {
+          "name": "t_d2h_readback_ms",
+          "instrumentation": "Wall-clock timing around clEnqueueReadBuffer or np.copyto from SVM map.",
+          "description": "Device-to-host result retrieval time."
+        },
+        {
+          "name": "t_sync_map_unmap_ms",
+          "instrumentation": "cl_event timing on clEnqueueSVMMap and clEnqueueSVMUnmap.",
+          "description": "Driver synchronization and aperture / cache management time."
+        },
+        {
+          "name": "t_alloc_reuse_overhead_ms",
+          "instrumentation": "Allocation initialization vs cached allocation verification overhead.",
+          "description": "Buffer acquisition overhead."
+        },
+        {
+          "name": "t_e2e_wall_clock_ms",
+          "instrumentation": "time.perf_counter_ns() from pipeline invocation start to pipeline result return.",
+          "description": "Complete end-to-end wall-clock latency."
+        }
+      ]
+    },
+    "E_hardware_telemetry": {
+      "telemetry_sources": [
+        {
+          "source": "Intel iGPU Engine Utilization & Frequency",
+          "method": "Intel Graphics Performance Analyzers (GPA) / Intel Telemetry API",
+          "fallback": "TELEMETRY_UNAVAILABLE"
+        },
+        {
+          "source": "CPU Core Frequency & Package Temperature",
+          "method": "Hardware performance counter polling (WMI / OS API)",
+          "fallback": "TELEMETRY_UNAVAILABLE"
+        },
+        {
+          "source": "OS Memory Paging & GPU Memory Residency",
+          "method": "Windows D3DKMT / WDDM paging performance counters",
+          "fallback": "TELEMETRY_UNAVAILABLE"
+        }
+      ],
+      "integrated_gpu_caveat": "Telemetry on Intel integrated GPUs measures unified system RAM bus arbitration; PCIe bus transfer counters do NOT describe the on-die ring-bus/fabric shared-memory transactions."
+    },
+    "F_experimental_limitations_and_controls": {
+      "warmup": "Mandatory 10 untimed warmup iterations per strategy to ensure JIT compilation, driver allocation paging, and thread scheduler warming are complete before data collection.",
+      "inter_trial_cooldown": "Deterministic 100 ms idle interval with explicit clFinish() between repetitions. Documented limitation: 100 ms reduces queue contention but does not guarantee complete thermal equilibrium or full L2/L3 hardware cache eviction.",
+      "prespecified_analysis": "Exactly ONE primary test statistic (Non-parametric Paired Permutation Test on Mean Paired Difference) and ONE secondary metric (RoM 95% Percentile Bootstrap CI) prespecified prior to execution."
+    }
+  }
+}

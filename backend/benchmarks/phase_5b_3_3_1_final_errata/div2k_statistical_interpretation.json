@@ -1,0 +1,96 @@
+{
+  "phase": "Phase 5B.3.3.1",
+  "description": "DIV2K Median Performance vs Statistical Superiority Resolution",
+  "evaluation_standard": "Two-sided 95% Percentile Bootstrap Confidence Intervals (10,000 resamples)",
+  "workloads": {
+    "WL08_color_conversion": {
+      "workload_idx": 8,
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "observed_medians_ms": {
+        "persistent": 4.76145,
+        "host_backed": 4.869,
+        "coarse_grain_svm": 4.61745
+      },
+      "observed_median_advantage": "SVM",
+      "ratio_of_medians_pers_vs_svm": 1.0311860442452003,
+      "bootstrap_95_ci_ratio_of_medians": [
+        0.8655,
+        1.1097
+      ],
+      "ci_strictly_excludes_one": false,
+      "median_of_paired_ratios": 0.9724,
+      "statistical_conclusion": "STATISTICALLY_INCONCLUSIVE_CROSSES_PARITY",
+      "authoritative_statement": "SVM achieved a lower observed median latency (4.6174 ms vs 4.7614 ms, ratio 1.0312x). However, the 95% bootstrap CI [0.8655, 1.1097] crosses 1.0; performance is statistically inconclusive and consistent with parity."
+    },
+    "WL09_gamma_correction": {
+      "workload_idx": 9,
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "observed_medians_ms": {
+        "persistent": 6.946400000000001,
+        "host_backed": 6.97185,
+        "coarse_grain_svm": 6.8138000000000005
+      },
+      "observed_median_advantage": "SVM",
+      "ratio_of_medians_pers_vs_svm": 1.0194605066189204,
+      "bootstrap_95_ci_ratio_of_medians": [
+        0.97,
+        1.1068
+      ],
+      "ci_strictly_excludes_one": false,
+      "median_of_paired_ratios": 1.0061,
+      "statistical_conclusion": "STATISTICALLY_INCONCLUSIVE_CROSSES_PARITY",
+      "authoritative_statement": "SVM achieved a lower observed median latency (6.8138 ms vs 6.9464 ms, ratio 1.0195x). However, the 95% bootstrap CI [0.9700, 1.1068] crosses 1.0; performance is statistically inconclusive and consistent with parity."
+    },
+    "WL10_gaussian_blur": {
+      "workload_idx": 10,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "observed_medians_ms": {
+        "persistent": 11.9305,
+        "host_backed": 12.596499999999999,
+        "coarse_grain_svm": 11.47225
+      },
+      "observed_median_advantage": "SVM",
+      "ratio_of_medians_pers_vs_svm": 1.0399442132101375,
+      "bootstrap_95_ci_ratio_of_medians": [
+        0.982,
+        1.1024
+      ],
+      "ci_strictly_excludes_one": false,
+      "median_of_paired_ratios": 1.0256,
+      "statistical_conclusion": "STATISTICALLY_INCONCLUSIVE_CROSSES_PARITY",
+      "authoritative_statement": "SVM achieved a lower observed median latency (11.4723 ms vs 11.9305 ms, ratio 1.0399x). However, the 95% bootstrap CI [0.9820, 1.1024] crosses 1.0; performance is statistically inconclusive and consistent with parity."
+    },
+    "WL11_bilateral_filter": {
+      "workload_idx": 11,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "observed_medians_ms": {
+        "persistent": 14.09715,
+        "host_backed": 12.845600000000001,
+        "coarse_grain_svm": 13.5091
+      },
+      "observed_median_advantage": "SVM",
+      "ratio_of_medians_pers_vs_svm": 1.04352991687085,
+      "bootstrap_95_ci_ratio_of_medians": [
+        1.0224,
+        1.0768
+      ],
+      "ci_strictly_excludes_one": true,
+      "median_of_paired_ratios": 1.0423,
+      "statistical_conclusion": "STATISTICALLY_SIGNIFICANT_SVM_SUPERIOR",
+      "authoritative_statement": "SVM achieved a lower observed median latency (13.5091 ms vs 14.0971 ms, ratio 1.0435x). However, the 95% bootstrap CI [1.0224, 1.0768] strictly excludes 1.0, confirming statistical superiority."
+    }
+  },
+  "authoritative_reconciliation_summary": {
+    "median_latency_finding": "Coarse-grain SVM achieved lower observed median latency on all four DIV2K workloads (WL08: 4.62 ms vs 4.76 ms; WL09: 6.81 ms vs 6.95 ms; WL10: 11.47 ms vs 11.93 ms; WL11: 13.51 ms vs 14.10 ms).",
+    "statistical_significance_finding": "Under the established two-sided 95% bootstrap percentile confidence interval standard, only Bilateral Filter (WL11, 95% CI [1.0224, 1.0768]) demonstrates statistically significant superiority over Persistent Buffers. Color Conversion (WL08, [0.8655, 1.1097]), Gamma Correction (WL09, [0.9700, 1.1068]), and Gaussian Blur (WL10, [0.9820, 1.1024]) encompass 1.0 and remain statistically inconclusive.",
+    "correction_to_phase_5b_3_3": "Section 7.2 of Phase 5B.3.3 stated 'SVM outperformed persistent buffers on all four tested DIV2K workloads.' This statement is corrected to: 'SVM exhibited a lower observed median latency on all four tested DIV2K workloads; however, this advantage reaches statistical significance under a 95% bootstrap confidence interval only for Bilateral Filter.'"
+  }
+}

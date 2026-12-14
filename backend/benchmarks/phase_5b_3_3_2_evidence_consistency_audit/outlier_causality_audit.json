@@ -1,0 +1,59 @@
+{
+  "audit_phase": "Phase 5B.3.3.2",
+  "description": "Diagnostic and Causality Audit of Tail Latency Outliers in WL05 and WL08",
+  "classification_standard": "LATENCY OUTLIER \u2014 CAUSE NOT DIRECTLY MEASURED (No OS scheduler or ETW traces captured)",
+  "outliers": {
+    "wl05_repetition_13": {
+      "workload_idx": 5,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "repetition_idx": 13,
+      "exact_observations_ms": {
+        "persistent": 30.1298,
+        "host_backed": 1.8398,
+        "coarse_grain_svm": 2.4242
+      },
+      "paired_diff_pers_minus_svm_ms": 27.7056,
+      "primary_analysis_included": {
+        "mean_paired_diff_ms": 0.6642,
+        "median_paired_diff_ms": -0.3205,
+        "std_paired_diff_ms": 5.1359
+      },
+      "diagnostic_analysis_excluded": {
+        "mean_paired_diff_ms": -0.2682,
+        "median_paired_diff_ms": -0.3226,
+        "std_paired_diff_ms": 0.5404
+      },
+      "observation_contribution_to_mean": 0.9325,
+      "sign_flip_explanation": "Excluding repetition 13 shifts the arithmetic mean of (P - S) from +0.6642 ms to -0.2682 ms, aligning the mean's sign with the median paired difference (-0.3205 ms). This single observation accounts for over 140% of the reported positive mean difference.",
+      "median_robustness_verification": "The median paired difference shifted by only 0.0021 ms (-0.3205 ms vs -0.3226 ms), proving the non-parametric median's extreme robustness to tail outliers.",
+      "causality_classification": "LATENCY OUTLIER \u2014 CAUSE NOT DIRECTLY MEASURED"
+    },
+    "wl08_repetition_7": {
+      "workload_idx": 8,
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "repetition_idx": 7,
+      "exact_observations_ms": {
+        "persistent": 6.4693,
+        "host_backed": 4.9818,
+        "coarse_grain_svm": 17.3688
+      },
+      "paired_diff_pers_minus_svm_ms": -10.8995,
+      "primary_analysis_included": {
+        "mean_paired_diff_ms": -0.5745,
+        "median_paired_diff_ms": -0.1015,
+        "std_paired_diff_ms": 2.2986
+      },
+      "diagnostic_analysis_excluded": {
+        "mean_paired_diff_ms": -0.2185,
+        "median_paired_diff_ms": -0.049,
+        "std_paired_diff_ms": 1.1348
+      },
+      "observation_contribution_to_mean": -0.356,
+      "sign_flip_explanation": "Excluding repetition 7 reduces the magnitude of the negative mean difference from -0.5745 ms to -0.2185 ms. This single observation accounts for 62% of the reported negative mean difference.",
+      "median_robustness_verification": "The median paired difference shifted by only 0.0525 ms (-0.1015 ms vs -0.0490 ms).",
+      "causality_classification": "LATENCY OUTLIER \u2014 CAUSE NOT DIRECTLY MEASURED"
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "phase": "Phase 5B.3.3.5",
+  "description": "Authoritative Inference Register with Explicit Conditional Status and Reconciled Equivalence Counts",
+  "sign_convention": "Persistent - SVM. Positive values mean SVM has lower latency (SVM is faster). Negative values mean Persistent has lower latency (Persistent is faster).",
+  "primary_confirmatory_test": "Monte Carlo Paired Permutation Test on Mean Paired Difference (100,000 sign flips, unbiased plus-one correction), Step-down Holm-Bonferroni (m = 12, alpha = 0.05). Status: Conditional Confirmatory Inference.",
+  "workload_reconciliation_table": [
+    {
+      "workload_id": "WL00",
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "median_persistent_ms": 0.69045,
+      "median_svm_ms": 0.7035499999999999,
+      "ratio_of_medians": 0.981380143557672,
+      "mean_paired_diff_ms": 0.06519666666666668,
+      "median_paired_diff_ms": 0.029799999999999993,
+      "primary_permutation_nominal_p": 0.06983930160698393,
+      "primary_permutation_holm_p": 0.5587144128558714,
+      "supplementary_bootstrap_95_ci": [
+        0.9308914007726429,
+        1.1316531255181563
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT. EQUIVALENCE HAS NOT BEEN ESTABLISHED.",
+      "methodological_qualification": "No statistically significant difference detected (p_adj = 0.55871 >= 0.05). Equivalence has not been demonstrated."
+    },
+    {
+      "workload_id": "WL01",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "median_persistent_ms": 1.22235,
+      "median_svm_ms": 1.2517,
+      "ratio_of_medians": 0.9765518894303747,
+      "mean_paired_diff_ms": -0.023950000000000006,
+      "median_paired_diff_ms": -0.04709999999999992,
+      "primary_permutation_nominal_p": 0.7178728212717873,
+      "primary_permutation_holm_p": 1.0,
+      "supplementary_bootstrap_95_ci": [
+        0.820532157085942,
+        1.0814846983492106
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT. EQUIVALENCE HAS NOT BEEN ESTABLISHED.",
+      "methodological_qualification": "No statistically significant difference detected (p_adj = 1.00000 >= 0.05). Equivalence has not been demonstrated."
+    },
+    {
+      "workload_id": "WL02",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "median_persistent_ms": 1.63575,
+      "median_svm_ms": 1.3722,
+      "ratio_of_medians": 1.1920638390905116,
+      "mean_paired_diff_ms": 0.24933333333333335,
+      "median_paired_diff_ms": 0.29769999999999996,
+      "primary_permutation_nominal_p": 0.0014699853001469984,
+      "primary_permutation_holm_p": 0.016169838301616984,
+      "supplementary_bootstrap_95_ci": [
+        1.037643703060641,
+        1.3605747642568478
+      ],
+      "authoritative_status": "STATISTICALLY SIGNIFICANT (SVM FASTER) \u2014 CONDITIONAL ON EXCHANGEABILITY",
+      "methodological_qualification": "Statistically significant under primary test after Holm adjustment (p_adj < 0.05). Conditioned on assumption of negligible position-by-strategy interaction."
+    },
+    {
+      "workload_id": "WL03",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "median_persistent_ms": 1.4845,
+      "median_svm_ms": 1.6725,
+      "ratio_of_medians": 0.8875934230194319,
+      "mean_paired_diff_ms": -0.08076333333333333,
+      "median_paired_diff_ms": 0.017299999999999982,
+      "primary_permutation_nominal_p": 0.25471745282547176,
+      "primary_permutation_holm_p": 1.0,
+      "supplementary_bootstrap_95_ci": [
+        0.8049522154648132,
+        1.0921220516933396
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT (DESCRIPTIVELY FASTER, INFERENTIALLY INCONCLUSIVE)",
+      "methodological_qualification": "Descriptive difference observed (RoM = 0.8876), but fails primary confirmatory significance after FWER adjustment (p_adj = 1.00000 >= 0.05). Equivalence has not been established."
+    },
+    {
+      "workload_id": "WL04",
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "median_persistent_ms": 1.41195,
+      "median_svm_ms": 1.6901000000000002,
+      "ratio_of_medians": 0.8354239394118691,
+      "mean_paired_diff_ms": -0.24296666666666666,
+      "median_paired_diff_ms": -0.2502500000000001,
+      "primary_permutation_nominal_p": 0.0016599834001659983,
+      "primary_permutation_holm_p": 0.016599834001659982,
+      "supplementary_bootstrap_95_ci": [
+        0.769988743785313,
+        0.9399374900914583
+      ],
+      "authoritative_status": "STATISTICALLY SIGNIFICANT (PERSISTENT FASTER) \u2014 CONDITIONAL ON EXCHANGEABILITY",
+      "methodological_qualification": "Statistically significant under primary test after Holm adjustment (p_adj < 0.05). Conditioned on assumption of negligible position-by-strategy interaction."
+    },
+    {
+      "workload_id": "WL05",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "median_persistent_ms": 2.0838,
+      "median_svm_ms": 2.4290000000000003,
+      "ratio_of_medians": 0.8578839028406752,
+      "mean_paired_diff_ms": 0.6642166666666667,
+      "median_paired_diff_ms": -0.3205000000000001,
+      "primary_permutation_nominal_p": 0.9934200657993421,
+      "primary_permutation_holm_p": 1.0,
+      "supplementary_bootstrap_95_ci": [
+        0.7570507214691736,
+        0.9671800318640468
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT (DESCRIPTIVELY FASTER, INFERENTIALLY INCONCLUSIVE)",
+      "methodological_qualification": "Descriptive difference observed (RoM = 0.8579), but fails primary confirmatory significance after FWER adjustment (p_adj = 1.00000 >= 0.05). Equivalence has not been established."
+    },
+    {
+      "workload_id": "WL06",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "median_persistent_ms": 2.66395,
+      "median_svm_ms": 3.1951,
+      "ratio_of_medians": 0.8337610716409501,
+      "mean_paired_diff_ms": -0.39038,
+      "median_paired_diff_ms": -0.48915,
+      "primary_permutation_nominal_p": 0.00883991160088399,
+      "primary_permutation_holm_p": 0.07955920440795591,
+      "supplementary_bootstrap_95_ci": [
+        0.7623004024406076,
+        0.92291280148423
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT (DESCRIPTIVELY FASTER, INFERENTIALLY INCONCLUSIVE)",
+      "methodological_qualification": "Descriptive difference observed (RoM = 0.8338), but fails primary confirmatory significance after FWER adjustment (p_adj = 0.07956 >= 0.05). Equivalence has not been established."
+    },
+    {
+      "workload_id": "WL07",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "median_persistent_ms": 3.2352499999999997,
+      "median_svm_ms": 3.53855,
+      "ratio_of_medians": 0.9142869254355597,
+      "mean_paired_diff_ms": -0.3234933333333333,
+      "median_paired_diff_ms": -0.16924999999999968,
+      "primary_permutation_nominal_p": 0.07672923270767293,
+      "primary_permutation_holm_p": 0.5587144128558714,
+      "supplementary_bootstrap_95_ci": [
+        0.8493115829351731,
+        1.028026370266569
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT. EQUIVALENCE HAS NOT BEEN ESTABLISHED.",
+      "methodological_qualification": "No statistically significant difference detected (p_adj = 0.55871 >= 0.05). Equivalence has not been demonstrated."
+    },
+    {
+      "workload_id": "WL08",
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "median_persistent_ms": 4.76145,
+      "median_svm_ms": 4.61745,
+      "ratio_of_medians": 1.0311860442452003,
+      "mean_paired_diff_ms": -0.5745433333333333,
+      "median_paired_diff_ms": -0.10149999999999992,
+      "primary_permutation_nominal_p": 0.1793082069179308,
+      "primary_permutation_holm_p": 1.0,
+      "supplementary_bootstrap_95_ci": [
+        0.8654742048657041,
+        1.1096816144539143
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT. EQUIVALENCE HAS NOT BEEN ESTABLISHED.",
+      "methodological_qualification": "No statistically significant difference detected (p_adj = 1.00000 >= 0.05). Equivalence has not been demonstrated."
+    },
+    {
+      "workload_id": "WL09",
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "median_persistent_ms": 6.946400000000001,
+      "median_svm_ms": 6.8138000000000005,
+      "ratio_of_medians": 1.0194605066189204,
+      "mean_paired_diff_ms": 0.22922666666666672,
+      "median_paired_diff_ms": 0.039899999999999824,
+      "primary_permutation_nominal_p": 0.3068869311306887,
+      "primary_permutation_holm_p": 1.0,
+      "supplementary_bootstrap_95_ci": [
+        0.9700436440616527,
+        1.1067663753491306
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT. EQUIVALENCE HAS NOT BEEN ESTABLISHED.",
+      "methodological_qualification": "No statistically significant difference detected (p_adj = 1.00000 >= 0.05). Equivalence has not been demonstrated."
+    },
+    {
+      "workload_id": "WL10",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "median_persistent_ms": 11.9305,
+      "median_svm_ms": 11.47225,
+      "ratio_of_medians": 1.0399442132101375,
+      "mean_paired_diff_ms": 0.0044900000000000755,
+      "median_paired_diff_ms": 0.29985000000000017,
+      "primary_permutation_nominal_p": 0.992920070799292,
+      "primary_permutation_holm_p": 1.0,
+      "supplementary_bootstrap_95_ci": [
+        0.9820149609566234,
+        1.1024464038552815
+      ],
+      "authoritative_status": "NOT STATISTICALLY SIGNIFICANT. EQUIVALENCE HAS NOT BEEN ESTABLISHED.",
+      "methodological_qualification": "No statistically significant difference detected (p_adj = 1.00000 >= 0.05). Equivalence has not been demonstrated."
+    },
+    {
+      "workload_id": "WL11",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "median_persistent_ms": 14.09715,
+      "median_svm_ms": 13.5091,
+      "ratio_of_medians": 1.04352991687085,
+      "mean_paired_diff_ms": 0.72931,
+      "median_paired_diff_ms": 0.5999499999999989,
+      "primary_permutation_nominal_p": 0.0002999970000299997,
+      "primary_permutation_holm_p": 0.0035999640003599965,
+      "supplementary_bootstrap_95_ci": [
+        1.0223932689453004,
+        1.0767594283051585
+      ],
+      "authoritative_status": "STATISTICALLY SIGNIFICANT (SVM FASTER) \u2014 CONDITIONAL ON EXCHANGEABILITY",
+      "methodological_qualification": "Statistically significant under primary test after Holm adjustment (p_adj < 0.05). Conditioned on assumption of negligible position-by-strategy interaction."
+    }
+  ]
+}

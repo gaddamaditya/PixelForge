@@ -1,0 +1,36 @@
+{
+  "reconciliation_phase": "Phase 5B.3.3",
+  "scope_distinction": {
+    "scope_A_gpu_cross_strategy_equivalence": {
+      "strategies_compared": [
+        "persistent",
+        "host_backed",
+        "coarse_grain_svm"
+      ],
+      "execution_context": "Online benchmark worker (scripts/phase_5b_3_2_worker.py:283-294)",
+      "evaluation_count": 1080,
+      "pass_count": 1080,
+      "fail_count": 0,
+      "maximum_absolute_error": 0.0,
+      "criterion": "EXACT_BITWISE_EQUALITY (MaxAE == 0.0)",
+      "conclusion": "All three memory strategies execute the exact identical OpenCL kernels and yield 100% bit-for-bit identical floating-point and integer outputs on the Intel UHD Graphics GPU across all 12 workloads and 1,080 measured repetitions."
+    },
+    "scope_B_cpu_reference_correctness": {
+      "implementation_compared": "Native C++ / Python CPU scalar reference vs OpenCL GPU kernel",
+      "execution_context": "Pre-benchmark qualification gate (backend/tests/test_phase_5b_3_svm_prototype.py)",
+      "criterion": "MaxAE <= 1.0 with >= 99.9% bitwise parity on natural image inputs",
+      "conclusion": "CPU and GPU implementations match on > 99.99% of pixels, with a maximum absolute error of 1.0 on isolated boundary rounding ties."
+    }
+  },
+  "investigation_of_14_pixel_discrepancy": {
+    "empirical_observation": "Across 262,144 random pixels, exactly 14 pixels differed by MaxAE = 1.0 between CPU reference and GPU output.",
+    "example_pixel": "RGB (88, 80, 2): mathematical luminance 0.299*88 + 0.587*80 + 0.114*2 = 73.500000. CPU yields 74, GPU yields 73.",
+    "candidate_hypotheses": [
+      "Hardware Fused Multiply-Add (FMA) instruction contraction in the OpenCL C compiler.",
+      "Difference in floating-point expression association and accumulator order.",
+      "Single-precision rounding mode differences (round-to-nearest-even vs truncation vs round-half-up)."
+    ],
+    "evidential_status": "UNRESOLVED_EXACT_CAUSE",
+    "detailed_verdict": "While FMA contraction is a plausible and widely cited candidate mechanism, the OpenCL intermediate compiler assembly (SPIR-V / Intel Gen ISA) was not disassembled or profiled to definitively isolate FMA from expression reordering or rounding mode differences. Therefore, the exact cause of the 14-pixel discrepancy is documented as mathematically bounded (MaxAE = 1.0 on exact .5 ties) but mechanistically UNRESOLVED."
+  }
+}

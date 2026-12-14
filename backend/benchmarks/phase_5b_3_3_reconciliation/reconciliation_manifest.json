@@ -1,0 +1,41 @@
+{
+  "phase": "Phase 5B.3.3",
+  "description": "Experimental Baseline Consolidation & Statistical Methodology Closure",
+  "timestamp_utc": "2026-11-22T13:17:00Z",
+  "database_guard": {
+    "path": "backend/pixelforge.db",
+    "byte_size": 311296,
+    "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "status": "IMMUTABLE_VERIFIED"
+  },
+  "reconciliation_artifacts": {
+    "consolidated_three_strategy_results.csv": {
+      "byte_size": 2260,
+      "sha256": "cf2005aa79eb2dbe99fcd743ae3b9838f531743a5fd13452cf334096a6818f3a"
+    },
+    "correctness_scope_audit.json": {
+      "byte_size": 2444,
+      "sha256": "ebf5b1f6ef04c5b71fd892a6bb706713550aca692e3dc48fe2910a96c649f2a2"
+    },
+    "environment_provenance.json": {
+      "byte_size": 4296,
+      "sha256": "873c7566b7fe95ee772c3033c105d48d0b11dcabab3347f405b31096e21aec95"
+    },
+    "gaussian_buffer_mechanism_audit.json": {
+      "byte_size": 3013,
+      "sha256": "920d66a246ab6ef27714edbe0705769645c7da55e1030dbd5bdbd7776fd403d3"
+    },
+    "PHASE_5B_3_3_RECONCILIATION_REPORT.md": {
+      "byte_size": 27903,
+      "sha256": "a7f8978500f508a9f104adcb49b58f5cf40b542ae1eb4a6e201be5b23ce78dfb"
+    },
+    "statistical_methodology_audit.json": {
+      "byte_size": 3417,
+      "sha256": "38d6c1592f13f97d8b1260a11f69fe104c1ee483fbf19dcdc1a0a036f364c055"
+    },
+    "timing_qualification.json": {
+      "byte_size": 1503,
+      "sha256": "29eb9b4c8d46251796c5439cd41209587549d228b4e3282a47784c44f0e28e73"
+    }
+  }
+}

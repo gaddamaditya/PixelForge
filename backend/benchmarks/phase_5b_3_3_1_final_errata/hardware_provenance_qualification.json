@@ -1,0 +1,51 @@
+{
+  "phase": "Phase 5B.3.3.1",
+  "description": "Hardware and Runtime Provenance Certainty Qualification",
+  "provenance_tiers": {
+    "tier_1_phase_5b_3_2_target_machine": {
+      "status": "DEFINITIVELY_ESTABLISHED",
+      "evidence_sources": [
+        "backend/benchmarks/phase_5b_3_2/environment.json",
+        "backend/benchmarks/phase_5b_3_2/summary.json",
+        "Live hardware query on November 22, 2026 (Phase 5B.3.3)"
+      ],
+      "verified_attributes": {
+        "cpu": "Intel(R) Core(TM) 12th Gen (Family 6 Model 154 Stepping 4 / Alder Lake-P architecture)",
+        "gpu": "Intel(R) UHD Graphics",
+        "opencl_platform": "Intel(R) OpenCL Graphics (OpenCL 3.0 NEO)",
+        "opencl_c_version": "OpenCL C 1.2",
+        "driver_version": "32.0.101.5542",
+        "os": "Windows 11 (NT 10.0.26300 / win32)",
+        "pyopencl": "2026.1.4",
+        "numpy": "2.5.4",
+        "svm_capabilities_mask": 1
+      }
+    },
+    "tier_2_historical_phases_4a_through_5b_2": {
+      "status": "CONSISTENT_BUT_HISTORICALLY_INCOMPLETE",
+      "evidence_sources": [
+        "docs/PHASE_4A_INTEL_OPENCL_REPORT.md",
+        "docs/PHASE_4B_REAL_DATASET_CROSSOVER_REPORT.md",
+        "docs/PHASE_4C_2_REVISED_REPORT.md",
+        "docs/PHASE_5B_2_HOST_BACKED_MEMORY_REPORT.md"
+      ],
+      "recorded_attributes": {
+        "cpu_reported": "Intel Core CPU (AVX2) [No CPUID model/stepping or chassis serial recorded]",
+        "gpu_reported": "Intel(R) UHD Graphics (64 EUs)",
+        "driver_reported": "32.0.101.5542",
+        "os_reported": "Windows x86_64"
+      },
+      "unresolved_gaps": [
+        "No motherboard UUID, MAC address, or system serial number was recorded in historical manifests.",
+        "Earlier reports did not log the specific CPU model number (e.g. Model 154) or exact OS build number (10.0.26300 vs 10.0.26100)."
+      ],
+      "scientific_conclusion": "While the GPU device name, driver version, and OpenCL NEO runtime match those of Phase 5B.3.2, asserting with certainty that all historical phases ran on the exact same physical chassis/motherboard is an unverified inference. Physical host continuity across all historical phases is plausible and consistent, but historically unverified."
+    },
+    "tier_3_phase_5b_3_2_1_narrative_attribution": {
+      "status": "REFUTED_TEXT_ERROR",
+      "erroneous_text": "Intel Core i7-7700HQ / Intel HD Graphics 630 / driver 21.49.21786 in PHASE_5B_3_2_1_AUDIT_REPORT.md:293",
+      "finding": "Conclusively refuted as an errant text transcription in the narrative. Never executed on that hardware."
+    }
+  },
+  "authoritative_statement_on_hardware_provenance": "Phase 5B.3.2 execution on an Intel 12th Gen Alder Lake-P processor with Intel UHD Graphics (driver 32.0.101.5542) is definitively verified. Historical phases (Phase 4A through Phase 5B.2) are compatible and consistent with this hardware, but lack unique system identifiers to prove physical host continuity with absolute certainty."
+}

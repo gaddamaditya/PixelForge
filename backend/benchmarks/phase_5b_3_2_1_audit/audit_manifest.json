@@ -1,0 +1,31 @@
+{
+  "phase": "Phase 5B.3.2.1",
+  "description": "Independent Experimental Integrity, Timing & Statistical Audit",
+  "audit_timestamp_utc": "2026-11-22T12:38:07Z",
+  "target_artifacts_inspected": [
+    "raw_repetitions.csv",
+    "summary.json",
+    "workload_manifest.json",
+    "execution_order.json",
+    "correctness_report.json",
+    "failure_log.json",
+    "environment.json"
+  ],
+  "generated_audit_artifacts": [
+    "artifact_integrity.json",
+    "timing_accounting_audit.json",
+    "recomputed_statistics.json",
+    "paired_comparisons.json",
+    "correctness_audit.json",
+    "reproducibility_audit.json"
+  ],
+  "audit_file_hashes": {
+    "artifact_integrity.json": "40baf21c6240570d0298c951157bb58c35c05a47019d5135edce46e4acbabc3d",
+    "correctness_audit.json": "120f58d968b7509639ff95b14e1c4ce7002fc3e8cccac8eaf9ca1bf9818ddea2",
+    "paired_comparisons.json": "8a452b81259fe576af0fa5db60284785c60348dfb09792cc7bf018efb3e9740e",
+    "PHASE_5B_3_2_1_AUDIT_REPORT.md": "37597d639b8e547b607ecc5e67dfeb9de5338eb7e3eb14715acbbc47d182f19f",
+    "recomputed_statistics.json": "d75a640f462a6abb4f171c71cb8ec80aab272df08d11890f94e6266f54816792",
+    "reproducibility_audit.json": "b6d646aa05c35af9d595fe8fd94db2d74cb2eb6c40022cce2bbd93bb8419f057",
+    "timing_accounting_audit.json": "e56aa35cc45f558d44fbab3b1677f36555a55eed234a28c85f6788d42df10711"
+  }
+}

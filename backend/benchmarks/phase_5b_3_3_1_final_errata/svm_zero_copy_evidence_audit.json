@@ -1,0 +1,49 @@
+{
+  "phase": "Phase 5B.3.3.1",
+  "description": "Coarse-Grain SVM Zero-Copy Evidential Audit and Concept Decoupling",
+  "concept_decoupling_matrix": [
+    {
+      "concept": "Shared Virtual Addressability",
+      "definition": "CPU host pointer and GPU device pointer share the same 64-bit numerical virtual address space.",
+      "implementation_manifestation": "cl.csvm_empty() returns a NumPy array whose ctypes pointer is passed to OpenCL kernels via cl.SVM(array).",
+      "evidence_category": "VERIFIED",
+      "justification": "Directly required and verified by OpenCL 2.0+ Coarse-Grain SVM specification and PyOpenCL SVM wrapper contract."
+    },
+    {
+      "concept": "Explicit Application-Level Copies",
+      "definition": "CPU copying user-provided input data into the mapped SVM buffer via software memcpy.",
+      "implementation_manifestation": "np.copyto(src_entry.array, image) and dst = np.copy(dst_entry.array).",
+      "evidence_category": "VERIFIED",
+      "justification": "Directly instrumented in phase_5b_3_2_worker.py (t_in_copy_ms and t_out_copy_ms take 0.2 to 1.5 ms on DIV2K)."
+    },
+    {
+      "concept": "Map/Unmap Cache Synchronization",
+      "definition": "Explicit API boundaries required to manage CPU/GPU cache coherency and memory visibility.",
+      "implementation_manifestation": "cl.enqueue_svm_map() and cl.enqueue_svm_unmap() around CPU memory access.",
+      "evidence_category": "VERIFIED",
+      "justification": "Directly instrumented in phase_5b_3_2_worker.py (t_in_map_ms, t_in_unmap_ms, etc.). Mandatory for coarse-grain SVM."
+    },
+    {
+      "concept": "Shared Physical Memory Backing",
+      "definition": "CPU and GPU access identical physical DRAM memory banks without bus traversal.",
+      "implementation_manifestation": "Unified system DRAM architecture of integrated Intel UHD Graphics.",
+      "evidence_category": "UNVERIFIED",
+      "justification": "While Intel UHD Graphics integrated GPU shares physical DRAM with the host CPU at the SoC level, whether the driver allocates non-migrating unified pages was not directly probed via low-level kernel driver APIs (DXGK/WDDM)."
+    },
+    {
+      "concept": "Host/Device Page Migration",
+      "definition": "OS or GPU driver migrating virtual memory pages between host memory and device-exclusive memory pools.",
+      "implementation_manifestation": "WDDM memory segment paging and page faulting.",
+      "evidence_category": "NOT_MEASURED",
+      "justification": "OS ETW trace logging and GPU kernel driver page fault counters were not captured during execution."
+    },
+    {
+      "concept": "Physical Zero-Copy Execution",
+      "definition": "Kernel computes directly on application source buffers without intermediate buffer copies or driver shadow copying.",
+      "implementation_manifestation": "Elimination of all physical data transfers at hardware and driver levels.",
+      "evidence_category": "UNVERIFIED",
+      "justification": "The presence of application-level np.copyto does NOT prove that physical zero-copy backing is absent in the driver. Conversely, no driver trace proves physical zero-copy occurred. Claiming physical zero-copy was 'REFUTED' was an overclaim conflating application-level memory copying with underlying physical backing."
+    }
+  ],
+  "authoritative_statement_on_zero_copy": "Coarse-grain SVM guarantees Shared Virtual Addressability (verified) and requires explicit application-level memory copies (np.copyto, verified) and explicit map/unmap cache synchronization (verified). However, whether the underlying allocation utilizes physically unified DRAM backing without driver-level page migration is UNVERIFIED, as kernel memory management traces were NOT MEASURED. The Phase 5B.3.3 claim that physical zero-copy was 'REFUTED BY MEASUREMENT' is corrected: application-level zero-copy was not achieved in the benchmark harness, while hardware-level physical zero-copy remains unverified."
+}

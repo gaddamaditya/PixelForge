@@ -1,0 +1,56 @@
+{
+  "phase": "Phase 5B.3.3.4",
+  "description": "Authoritative Multiplicity Policy & Confirmatory Testing Architecture",
+  "architecture": {
+    "tier_1_primary_confirmatory_family": {
+      "status": "AUTHORITATIVE CONFIRMATORY",
+      "family_size_m": 12,
+      "hypotheses": "The 12 null hypotheses H0_k: E[D_k] = 0 across all 12 benchmark workloads (k = 0..11).",
+      "exact_test_procedure": "Monte Carlo Paired Permutation Test on Mean Paired Difference (100,000 sign-flip iterations).",
+      "multiple_comparison_procedure": "Step-down Holm-Bonferroni correction controlling Family-Wise Error Rate (FWER) at alpha = 0.05.",
+      "rule_for_confirmatory_discovery": "A workload is declared 'Statistically Significant' if and only if its Holm-adjusted primary permutation p-value satisfies p_adj < 0.05.",
+      "confirmatory_discoveries": [
+        {
+          "workload": "WL11",
+          "nominal_p": 0.00029,
+          "rank": 1,
+          "multiplier": 12,
+          "holm_p": 0.00348,
+          "result": "STATISTICALLY SIGNIFICANT (SVM FASTER)"
+        },
+        {
+          "workload": "WL02",
+          "nominal_p": 0.00146,
+          "rank": 2,
+          "multiplier": 11,
+          "holm_p": 0.01606,
+          "result": "STATISTICALLY SIGNIFICANT (SVM FASTER)"
+        },
+        {
+          "workload": "WL04",
+          "nominal_p": 0.00165,
+          "rank": 3,
+          "multiplier": 10,
+          "holm_p": 0.0165,
+          "result": "STATISTICALLY SIGNIFICANT (PERSISTENT FASTER)"
+        }
+      ]
+    },
+    "tier_2_secondary_sensitivity_and_effect_size_analysis": {
+      "status": "DESCRIPTIVE / SENSITIVITY ONLY",
+      "metrics": [
+        "Ratio of Medians (Median(P) / Median(S))",
+        "95% Percentile Bootstrap Confidence Interval on RoM (10,000 resamples)",
+        "Median Paired Difference (Median(P_i - S_i))",
+        "Two One-Sided Tests (TOST) exploratory equivalence bounds"
+      ],
+      "governance_rule": "Tier 2 metrics provide magnitude, precision, and sensitivity context. They cannot be used as secondary discovery channels or to promote a Tier 1 non-significant result into statistical significance."
+    },
+    "joint_24_test_pooled_family_audit": {
+      "status": "CONSERVATIVE SENSITIVITY CHECK",
+      "description": "Pools all 12 Tier 1 permutation tests and 12 Tier 2 bootstrap tail tests into a single 24-test family under step-down Holm-Bonferroni adjustment.",
+      "purpose": "To determine whether any discovery depends on the choice between test families.",
+      "wl11_status": "WL11 holds Rank 1 of all 24 tests (nominal p = 0.00029, multiplier = 24, joint Holm p = 0.00696 < 0.05). WL11's discovery is impervious to multiplicity family definition."
+    }
+  }
+}

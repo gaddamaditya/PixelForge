@@ -1,0 +1,52 @@
+{
+  "phase": "Phase 5B.3.3.5",
+  "description": "Rigorous Methodological Audit of Execution-Order Sensitivity Claims & Subgroup Inferences",
+  "reproduction_of_empirical_subgroups": {
+    "WL11_bilateral_filter_DIV2K": {
+      "workload_id": "WL11",
+      "p_before_s_count": 15,
+      "p_after_s_count": 15,
+      "p_before_s_mean_diff_ms": 0.4976066666666663,
+      "p_after_s_mean_diff_ms": 0.9610133333333333,
+      "p_before_s_median_diff_ms": 0.48499999999999943,
+      "p_after_s_median_diff_ms": 0.6878999999999991,
+      "overall_mean_diff_ms": 0.7293099999999998,
+      "reproduced_bit_for_bit": true
+    },
+    "WL05_gamma_correction_Kodak": {
+      "workload_id": "WL05",
+      "p_before_s_count": 14,
+      "p_after_s_count": 16,
+      "p_before_s_mean_diff_ms": -0.3835857142857143,
+      "p_after_s_mean_diff_ms": 1.58104375,
+      "diff_flips_sign": true,
+      "reproduced_bit_for_bit": true
+    },
+    "WL08_color_conversion_DIV2K": {
+      "workload_id": "WL08",
+      "p_before_s_count": 12,
+      "p_after_s_count": 18,
+      "p_before_s_mean_diff_ms": 0.15847500000000003,
+      "p_after_s_mean_diff_ms": -1.063222222222222,
+      "diff_flips_sign": true,
+      "reproduced_bit_for_bit": true
+    }
+  },
+  "critical_audit_of_wl11_claims": {
+    "critique_of_invariance_and_robustness_claims": {
+      "finding": "In Phase 5B.3.3.4, WL11 was described as 'invariant to execution order' and 'order-robust' simply because both subgroup means were positive (+0.4976 ms and +0.9610 ms).",
+      "methodological_refutation": "This characterization is scientifically impermissible. The difference between the two subgroup means is Delta = +0.4634 ms (+0.9610 ms vs. +0.4976 ms)\u2014a relative shift of nearly 100%! While SVM achieves lower observed latency in both partitions, the magnitude of the difference shows substantial observational sensitivity to execution order.",
+      "prohibited_terminology": [
+        "invariant",
+        "order-robust",
+        "unconfounded"
+      ],
+      "correct_authoritative_statement": "In descriptive subgroup partitioning, SVM achieves lower mean latency whether executed before or after Persistent Buffers (+0.4976 ms vs. +0.9610 ms), but the observed speedup varies substantially by order. This observational partition cannot prove invariance or absence of order effects."
+    }
+  },
+  "consequences_of_sign_reversals_in_wl05_and_wl08": {
+    "observational_subgroups_lack_causal_validity": "The subgroup sample sizes (N=12/18 in WL08; N=14/16 in WL05) arise from post-hoc slicing of an unconstrained PRNG sequence. They were not randomized treatment arms in an experimental crossover design and cannot support causal attribution.",
+    "impact_on_original_paired_comparisons": "The sign reversals demonstrate that within-block position and lag-1 carryover can introduce latency biases that exceed small underlying treatment effects. In memory-bound kernels with sub-millisecond execution times, order-dependent driver state or queue warming can flip the sign of the observed paired difference.",
+    "pairing_does_not_eliminate_order_effects": "Pairing ensures that both strategies execute within the same repetition block, reducing macro temporal drift between blocks. However, pairing alone does NOT eliminate period, position, carryover, or thermal effects within the block."
+  }
+}

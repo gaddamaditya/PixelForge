@@ -1,0 +1,216 @@
+{
+  "phase": "Phase 5B.3.3.4",
+  "description": "Descriptive Sensitivity Analysis of Paired Differences Against Execution-Order Covariates",
+  "methodological_caveat": "Observational associations between execution order and latency differences do not establish causal attribution. They document empirical sensitivity and provide design justification for Phase 5B.4 counterbalancing.",
+  "key_findings": {
+    "wl11_order_invariance": "WL11 (Bilateral Filter, DIV2K) is exactly counterbalanced across relative order (N = 15 P-before-S, N = 15 P-after-S). SVM exhibits lower latency in BOTH relative orders (+0.4976 ms when P before S, +0.9610 ms when P after S). SVM superiority on WL11 is empirically robust to execution order.",
+    "order_confounding_on_div2k_and_kodak": "In WL08 (DIV2K Color Inversion), the mean paired difference flips from +0.1585 ms (SVM faster, N=12) to -1.0632 ms (Persistent faster, N=18) depending on relative order. In WL05 (Kodak Gamma), it shifts from -0.3836 ms (Persistent faster, N=14) to +1.5810 ms (SVM faster, N=16). This order sensitivity explains the high variance and tail sensitivity in these workloads.",
+    "repetition_drift": "Most workloads exhibit negligible drift across repetitions (|r| < 0.25). Only WL03 shows moderate correlation (r = +0.3776), reflecting progressive thermal/driver warmup across the 30-repetition run."
+  },
+  "workload_records": [
+    {
+      "workload_id": "WL00",
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "repetition_trend": {
+        "pearson_r": 0.21783246072025897,
+        "t_statistic": 1.1810218868107452,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 13,
+        "p_before_s_mean_diff_ms": 0.05109999999999999,
+        "p_after_s_count": 17,
+        "p_after_s_mean_diff_ms": 0.07597647058823531,
+        "diff_flips_sign_with_order": false
+      }
+    },
+    {
+      "workload_id": "WL01",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "repetition_trend": {
+        "pearson_r": -0.07040651027783043,
+        "t_statistic": -0.3734830759085596,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 11,
+        "p_before_s_mean_diff_ms": -0.07134545454545455,
+        "p_after_s_count": 19,
+        "p_after_s_mean_diff_ms": 0.0034894736842105336,
+        "diff_flips_sign_with_order": true
+      }
+    },
+    {
+      "workload_id": "WL02",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "repetition_trend": {
+        "pearson_r": 0.2784459223623996,
+        "t_statistic": 1.5340667402900403,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 16,
+        "p_before_s_mean_diff_ms": 0.21304374999999995,
+        "p_after_s_count": 14,
+        "p_after_s_mean_diff_ms": 0.29080714285714293,
+        "diff_flips_sign_with_order": false
+      }
+    },
+    {
+      "workload_id": "WL03",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "repetition_trend": {
+        "pearson_r": 0.3775859397069213,
+        "t_statistic": 2.157723450016708,
+        "indicates_monotonic_drift": true
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 16,
+        "p_before_s_mean_diff_ms": -0.021331250000000017,
+        "p_after_s_count": 14,
+        "p_after_s_mean_diff_ms": -0.14868571428571428,
+        "diff_flips_sign_with_order": false
+      }
+    },
+    {
+      "workload_id": "WL04",
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "repetition_trend": {
+        "pearson_r": -0.07923142814697687,
+        "t_statistic": -0.4205754945054194,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 10,
+        "p_before_s_mean_diff_ms": -0.13781999999999997,
+        "p_after_s_count": 20,
+        "p_after_s_mean_diff_ms": -0.29554,
+        "diff_flips_sign_with_order": false
+      }
+    },
+    {
+      "workload_id": "WL05",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "repetition_trend": {
+        "pearson_r": -0.03969789142905017,
+        "t_statistic": -0.21022721281065065,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 14,
+        "p_before_s_mean_diff_ms": -0.3835857142857143,
+        "p_after_s_count": 16,
+        "p_after_s_mean_diff_ms": 1.58104375,
+        "diff_flips_sign_with_order": true
+      }
+    },
+    {
+      "workload_id": "WL06",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "repetition_trend": {
+        "pearson_r": 0.09006623923132037,
+        "t_statistic": 0.4785305959576333,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 18,
+        "p_before_s_mean_diff_ms": -0.2934888888888888,
+        "p_after_s_count": 12,
+        "p_after_s_mean_diff_ms": -0.5357166666666667,
+        "diff_flips_sign_with_order": false
+      }
+    },
+    {
+      "workload_id": "WL07",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "repetition_trend": {
+        "pearson_r": 0.08162253451458745,
+        "t_statistic": 0.43335181425634894,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 16,
+        "p_before_s_mean_diff_ms": -0.06702499999999989,
+        "p_after_s_count": 14,
+        "p_after_s_mean_diff_ms": -0.6165999999999998,
+        "diff_flips_sign_with_order": false
+      }
+    },
+    {
+      "workload_id": "WL08",
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "repetition_trend": {
+        "pearson_r": 0.055839598397078895,
+        "t_statistic": 0.29593711650080545,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 12,
+        "p_before_s_mean_diff_ms": 0.15847500000000003,
+        "p_after_s_count": 18,
+        "p_after_s_mean_diff_ms": -1.063222222222222,
+        "diff_flips_sign_with_order": true
+      }
+    },
+    {
+      "workload_id": "WL09",
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "repetition_trend": {
+        "pearson_r": 0.11636657943467,
+        "t_statistic": 0.6199659023230972,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 12,
+        "p_before_s_mean_diff_ms": -0.23921666666666663,
+        "p_after_s_count": 18,
+        "p_after_s_mean_diff_ms": 0.5415222222222221,
+        "diff_flips_sign_with_order": true
+      }
+    },
+    {
+      "workload_id": "WL10",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "repetition_trend": {
+        "pearson_r": 0.1630048759915475,
+        "t_statistic": 0.8742333697656471,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 17,
+        "p_before_s_mean_diff_ms": 0.16561176470588237,
+        "p_after_s_count": 13,
+        "p_after_s_mean_diff_ms": -0.20620769230769215,
+        "diff_flips_sign_with_order": true
+      }
+    },
+    {
+      "workload_id": "WL11",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "repetition_trend": {
+        "pearson_r": 0.22096231304871436,
+        "t_statistic": 1.1988555545805355,
+        "indicates_monotonic_drift": false
+      },
+      "relative_execution_order": {
+        "p_before_s_count": 15,
+        "p_before_s_mean_diff_ms": 0.4976066666666663,
+        "p_after_s_count": 15,
+        "p_after_s_mean_diff_ms": 0.9610133333333333,
+        "diff_flips_sign_with_order": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "phase": "Phase 5B.3.3.2",
+  "title": "Authoritative Three-Strategy Heterogeneous Memory Baseline",
+  "methodology_standard": "Non-parametric medians for descriptive performance; paired percentile bootstrap (10,000 resamples) and paired permutation testing (100,000 sign-flips) with Holm-Bonferroni family-wise error rate control (m = 12, alpha = 0.05).",
+  "core_principles": [
+    "No universal memory-strategy winner: optimal memory choice is workload and scale dependent.",
+    "No universal 2 MB crossover threshold: tested only three discrete sizes (196 KB, 1.18 MB, 8.30 MB).",
+    "Observed median advantage is descriptive, not proof of statistical significance.",
+    "Confidence interval encompassing 1.0 is inconclusive, not proof of equivalence.",
+    "Architectural explanations (driver bounce buffers, LLC snooping, zero-copy backing) remain unverified hypotheses."
+  ],
+  "workloads": [
+    {
+      "workload_idx": 0,
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "input_bytes": 196608,
+      "descriptive_observations": {
+        "persistent_median_ms": 0.6905,
+        "host_backed_median_ms": 0.5601,
+        "svm_median_ms": 0.7035,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.9814,
+        "ratio_of_medians_host_vs_svm": 0.7961,
+        "median_of_paired_ratios_pers_vs_svm": 1.0429
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.9309,
+          1.1317
+        ],
+        "nominal_p_value_boot": 0.9246,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 1.0,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 1,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "input_bytes": 196608,
+      "descriptive_observations": {
+        "persistent_median_ms": 1.2224,
+        "host_backed_median_ms": 1.0215,
+        "svm_median_ms": 1.2517,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.9766,
+        "ratio_of_medians_host_vs_svm": 0.8161,
+        "median_of_paired_ratios_pers_vs_svm": 0.9672
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.8205,
+          1.0815
+        ],
+        "nominal_p_value_boot": 0.4384,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 1.0,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 2,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "input_bytes": 196608,
+      "descriptive_observations": {
+        "persistent_median_ms": 1.6358,
+        "host_backed_median_ms": 1.1667,
+        "svm_median_ms": 1.3722,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 1.1921,
+        "ratio_of_medians_host_vs_svm": 0.8503,
+        "median_of_paired_ratios_pers_vs_svm": 1.2047
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          1.0376,
+          1.3606
+        ],
+        "nominal_p_value_boot": 0.0132,
+        "nominal_ci_excludes_1": true,
+        "holm_adjusted_p_value": 0.1188,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 3,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "input_bytes": 196608,
+      "descriptive_observations": {
+        "persistent_median_ms": 1.4845,
+        "host_backed_median_ms": 1.2223,
+        "svm_median_ms": 1.6725,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.8876,
+        "ratio_of_medians_host_vs_svm": 0.7308,
+        "median_of_paired_ratios_pers_vs_svm": 1.0117
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.805,
+          1.0921
+        ],
+        "nominal_p_value_boot": 0.386,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 1.0,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 4,
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "input_bytes": 1179648,
+      "descriptive_observations": {
+        "persistent_median_ms": 1.412,
+        "host_backed_median_ms": 1.2208,
+        "svm_median_ms": 1.6901,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.8354,
+        "ratio_of_medians_host_vs_svm": 0.7224,
+        "median_of_paired_ratios_pers_vs_svm": 0.8486
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.77,
+          0.9399
+        ],
+        "nominal_p_value_boot": 0.004,
+        "nominal_ci_excludes_1": true,
+        "holm_adjusted_p_value": 0.04,
+        "statistically_significant_after_multiplicity_correction": true
+      },
+      "authoritative_status": "STATISTICALLY_SIGNIFICANT_PERSISTENT_SUPERIOR",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 5,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "input_bytes": 1179648,
+      "descriptive_observations": {
+        "persistent_median_ms": 2.0838,
+        "host_backed_median_ms": 1.8443,
+        "svm_median_ms": 2.429,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.8579,
+        "ratio_of_medians_host_vs_svm": 0.7593,
+        "median_of_paired_ratios_pers_vs_svm": 0.8687
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.7571,
+          0.9672
+        ],
+        "nominal_p_value_boot": 0.018,
+        "nominal_ci_excludes_1": true,
+        "holm_adjusted_p_value": 0.144,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 6,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "input_bytes": 1179648,
+      "descriptive_observations": {
+        "persistent_median_ms": 2.6639,
+        "host_backed_median_ms": 2.6424,
+        "svm_median_ms": 3.1951,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.8338,
+        "ratio_of_medians_host_vs_svm": 0.827,
+        "median_of_paired_ratios_pers_vs_svm": 0.8644
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.7623,
+          0.9229
+        ],
+        "nominal_p_value_boot": 0.0008,
+        "nominal_ci_excludes_1": true,
+        "holm_adjusted_p_value": 0.0096,
+        "statistically_significant_after_multiplicity_correction": true
+      },
+      "authoritative_status": "STATISTICALLY_SIGNIFICANT_PERSISTENT_SUPERIOR",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 7,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "input_bytes": 1179648,
+      "descriptive_observations": {
+        "persistent_median_ms": 3.2352,
+        "host_backed_median_ms": 2.9499,
+        "svm_median_ms": 3.5385,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 0.9143,
+        "ratio_of_medians_host_vs_svm": 0.8336,
+        "median_of_paired_ratios_pers_vs_svm": 0.9536
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.8493,
+          1.028
+        ],
+        "nominal_p_value_boot": 0.1568,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 0.959,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 8,
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "descriptive_observations": {
+        "persistent_median_ms": 4.7614,
+        "host_backed_median_ms": 4.869,
+        "svm_median_ms": 4.6174,
+        "descriptive_lowest_median_strategy": "coarse_grain_svm",
+        "ratio_of_medians_pers_vs_svm": 1.0312,
+        "ratio_of_medians_host_vs_svm": 1.0545,
+        "median_of_paired_ratios_pers_vs_svm": 0.9724
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.8655,
+          1.1097
+        ],
+        "nominal_p_value_boot": 0.8124,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 1.0,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 9,
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "descriptive_observations": {
+        "persistent_median_ms": 6.9464,
+        "host_backed_median_ms": 6.9718,
+        "svm_median_ms": 6.8138,
+        "descriptive_lowest_median_strategy": "coarse_grain_svm",
+        "ratio_of_medians_pers_vs_svm": 1.0195,
+        "ratio_of_medians_host_vs_svm": 1.0232,
+        "median_of_paired_ratios_pers_vs_svm": 1.0061
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.97,
+          1.1068
+        ],
+        "nominal_p_value_boot": 0.4304,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 1.0,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 10,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "descriptive_observations": {
+        "persistent_median_ms": 11.9305,
+        "host_backed_median_ms": 12.5965,
+        "svm_median_ms": 11.4723,
+        "descriptive_lowest_median_strategy": "coarse_grain_svm",
+        "ratio_of_medians_pers_vs_svm": 1.0399,
+        "ratio_of_medians_host_vs_svm": 1.098,
+        "median_of_paired_ratios_pers_vs_svm": 1.0256
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          0.982,
+          1.1024
+        ],
+        "nominal_p_value_boot": 0.137,
+        "nominal_ci_excludes_1": false,
+        "holm_adjusted_p_value": 0.959,
+        "statistically_significant_after_multiplicity_correction": false
+      },
+      "authoritative_status": "INCONCLUSIVE_NOT_SIGNIFICANT_AFTER_HOLM",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    },
+    {
+      "workload_idx": 11,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "input_bytes": 8298720,
+      "descriptive_observations": {
+        "persistent_median_ms": 14.0971,
+        "host_backed_median_ms": 12.8456,
+        "svm_median_ms": 13.5091,
+        "descriptive_lowest_median_strategy": "host_backed",
+        "ratio_of_medians_pers_vs_svm": 1.0435,
+        "ratio_of_medians_host_vs_svm": 0.9509,
+        "median_of_paired_ratios_pers_vs_svm": 1.0423
+      },
+      "inferential_statistics_pers_vs_svm": {
+        "bootstrap_95_ci_ratio_of_medians": [
+          1.0224,
+          1.0768
+        ],
+        "nominal_p_value_boot": 0.0018,
+        "nominal_ci_excludes_1": true,
+        "holm_adjusted_p_value": 0.0198,
+        "statistically_significant_after_multiplicity_correction": true
+      },
+      "authoritative_status": "STATISTICALLY_SIGNIFICANT_SVM_SUPERIOR",
+      "unresolved_architectural_aspects": [
+        "Driver bounce-buffer presence/overhead (unverified).",
+        "Physical zero-copy memory backing (unverified).",
+        "Hardware LLC snooping efficacy (unverified)."
+      ]
+    }
+  ],
+  "experimental_limitations": [
+    "Resolution sparsity: only 3 discrete resolutions tested (0.2 MB, 1.2 MB, 8.3 MB); continuous crossover functions cannot be established.",
+    "Unconstrained pseudo-random permutation: intra-block strategy ordering was randomized per block but not fully counterbalanced via a Latin square.",
+    "Non-real-time OS jitter: tail latency outliers in commodity Windows environments skew sample arithmetic means.",
+    "Lack of hardware performance counters: no PMU, bus analyzer, or ETW driver traces were captured to verify low-level cache or paging mechanisms."
+  ],
+  "authoritative_synthesis": {
+    "small_scale_synthetic_256x256": "Host-Backed memory achieved lowest observed median latency on 3/4 workloads; SVM was fastest on multi-pass Gaussian blur. After multiplicity correction, Persistent vs SVM differences are statistically inconclusive.",
+    "medium_scale_kodak_768x512": "Persistent Buffers and Host-Backed memory demonstrated superior throughput over SVM. Persistent Buffers achieved statistically significant superiority over SVM on Color Conversion (p_adj = 0.040) and Gaussian Blur (p_adj = 0.0096).",
+    "large_scale_div2k_2040x1356": "Coarse-Grain SVM exhibited lowest observed median latency on 3/4 workloads (Color Conversion, Gamma, Gaussian Blur) and was faster than Persistent on all 4. However, after Holm-Bonferroni multiplicity correction, SVM superiority is statistically established ONLY for Bilateral Filter (WL11, p_adj = 0.0198). WL08, WL09, and WL10 remain statistically inconclusive (p_adj > 0.95)."
+  }
+}

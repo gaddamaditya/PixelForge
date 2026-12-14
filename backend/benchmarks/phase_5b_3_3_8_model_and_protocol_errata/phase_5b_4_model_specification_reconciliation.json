@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.8",
+    "type": "model_specification_reconciliation",
+    "date": "2026-11-22",
+    "model_status": "NOT LOCKED \u2014 REVISED FULL-RANK SENN SPECIFICATION PROPOSED PENDING USER APPROVAL"
+  },
+  "core_reconciliations": {
+    "mathematical_identifiability": {
+      "finding": "The Phase 5B.3.3.7 model is unidentifiable due to exact collinearity between Period dummies and Lag-1 dummies. Normal equations cannot be inverted uniquely.",
+      "proposed_correction": "Adopt the standard Senn (2002) crossover parameterization: 2 df for carryover (Lag1_H and Lag1_S relative to Lag1_P carryover), leaving Period 0 as the zero-carryover baseline.",
+      "status": "NOT LOCKED \u2014 Requires user ratification of parameterization."
+    },
+    "fixed_blocking_audit": {
+      "what_is_gained": [
+        "Guarantees stable, finite OLS parameter estimates without relying on REML iterative numerical algorithms.",
+        "Avoids singular boundary collapse (estimated block variance = 0), which occurs frequently in LMMs with only K=5 clusters.",
+        "Provides exact degrees of freedom partitioning (df_block = 4) across the 90 observations."
+      ],
+      "what_is_lost": [
+        "Target of inference is strictly fixed: conclusions apply only to the specific 5 executed superblocks and this specific test environment.",
+        "Cannot generalize variance components to a hypothetical population of repeated benchmark days/sessions without assuming superblock exchangeability.",
+        "Fixed blocking consumes 4 degrees of freedom that cannot be recovered."
+      ],
+      "physical_limitations": "Fixed blocking controls for average latency shifts between temporal blocks, but DOES NOT physically reset GPU thermal throttling, dynamic frequency scaling, or hardware cache state."
+    },
+    "within_sequence_dependence_and_f_tests": {
+      "assumption_review": "Standard OLS F-tests assume i.i.d. spherical normal errors: epsilon ~ N(0, sigma^2 I).",
+      "physical_reality": "In Phase 5B.4, 3 runs within a sequence execute back-to-back within < 1 second on the same GPU. Errors within sequences may exhibit positive autocorrelation or shared sequence-level disturbances.",
+      "validity_ruling": "F-tests CANNOT be claimed to be exact without establishing spherical errors. In practice, they are nominal exploratory tests.",
+      "operational_handling": "Phase 5B.4 analysis code must compute Cluster-Robust Standard Errors (CRVE / HC1-cluster clustered by sequence, G=30 clusters) alongside standard OLS standard errors to detect within-sequence dependence."
+    }
+  },
+  "authoritative_model_equations": {
+    "primary_main_effects_model": {
+      "equation": "y_sjpk = mu + Strategy_s + Period_p + Lag1_c + Superblock_k + epsilon_sjpk",
+      "coding": {
+        "mu": "Grand intercept",
+        "Strategy_s": "Persistent (ref), HostPinned (c1), SVMCoarse (c2) [2 df]",
+        "Period_p": "Period 0 (ref), Period 1 (c3), Period 2 (c4) [2 df]",
+        "Lag1_c": "Period 0: 0; Period 1-2: Lag1_P (ref, 0), Lag1_H (c5), Lag1_S (c6) [2 df]",
+        "Superblock_k": "Superblock 1 (ref), SB 2 (c7), SB 3 (c8), SB 4 (c9), SB 5 (c10) [4 df]"
+      },
+      "total_parameters": 11,
+      "model_df": 10,
+      "residual_df": 79
+    },
+    "interaction_diagnostic_model": {
+      "equation": "y_sjpk = mu + Strategy_s + Period_p + (Strategy*Period)_sp + Lag1_c + Superblock_k + epsilon_sjpk",
+      "interaction_terms": "strat_H:per_1, strat_H:per_2, strat_S:per_1, strat_S:per_2 [4 df]",
+      "total_parameters": 15,
+      "model_df": 14,
+      "residual_df": 75,
+      "decision_rule": "Test Strategy:Period via incremental F-test (4, 75 df). If p < 0.05, position-dependent strategy effects exist and must be reported."
+    }
+  }
+}

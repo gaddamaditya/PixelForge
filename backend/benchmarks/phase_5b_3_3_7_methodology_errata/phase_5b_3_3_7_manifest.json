@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.7",
+    "type": "phase_manifest",
+    "date": "2026-11-22",
+    "audit_verdict": "ACCEPTED WITH QUALIFICATIONS",
+    "authorization_gate": "READY FOR USER AUTHORIZATION",
+    "database_verification": {
+      "path": "backend/pixelforge.db",
+      "bytes": 311296,
+      "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+      "status": "BIT_FOR_BIT_IMMUTABLE"
+    }
+  },
+  "files": {
+    "PHASE_5B_3_3_7_FINAL_REPORT.md": {
+      "bytes": 29732,
+      "sha256": "9a908f7b1431b76e7d9857a384392c9636a9429a55370d4c105aed066e1eb67e"
+    },
+    "sign_flip_recomputation.json": {
+      "bytes": 8102,
+      "sha256": "0bc106447aa65c1e5d9b44e3bc1de89f198b7e79109a4fe20a6ee63a2b2497d4"
+    },
+    "bootstrap_equivalence_reconciliation.json": {
+      "bytes": 13071,
+      "sha256": "cda0fad6605c4bbeda4454f44d9c748c38b49f0470c885659eb0e57c6a4d6208"
+    },
+    "phase_5b_4_analysis_model_specification.json": {
+      "bytes": 5063,
+      "sha256": "50a7cdd15cd6b6704e4d922cc93f852aa7893a8d29714a4231fbf2bea97bff59"
+    },
+    "phase_5b_4_sequence_allocation_validation.json": {
+      "bytes": 3567,
+      "sha256": "da24463f16e14076681de9acc0170515fcb609476390e8d187f9fd72dea9209d"
+    },
+    "phase_5b_4_failure_retry_policy.json": {
+      "bytes": 2830,
+      "sha256": "9118b39929fd5ac2019de8b24043f11ec3b871bf42638947cec76b7d0ea9d013"
+    }
+  }
+}

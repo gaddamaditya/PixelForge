@@ -1,0 +1,78 @@
+{
+  "phase": "Phase 5B.4",
+  "protocol_status": "LOCKED FOR EXECUTION UPON USER DIRECTIVE",
+  "counterbalancing_architecture": {
+    "design_name": "Williams Crossover Design for Three Treatments (Two Orthogonal Latin Squares)",
+    "the_six_sequences": [
+      [
+        "persistent",
+        "host_backed",
+        "coarse_grain_svm"
+      ],
+      [
+        "host_backed",
+        "coarse_grain_svm",
+        "persistent"
+      ],
+      [
+        "coarse_grain_svm",
+        "persistent",
+        "host_backed"
+      ],
+      [
+        "persistent",
+        "coarse_grain_svm",
+        "host_backed"
+      ],
+      [
+        "coarse_grain_svm",
+        "host_backed",
+        "persistent"
+      ],
+      [
+        "host_backed",
+        "persistent",
+        "coarse_grain_svm"
+      ]
+    ],
+    "mathematical_properties": {
+      "position_balance": "Each of the 3 strategies appears exactly 2 times in Position 0, 2 times in Position 1, and 2 times in Position 2 across the 6 sequences.",
+      "first_order_directed_transition_balance": "Each of the 6 directed transition pairs (P->H, H->S, S->P, P->S, S->H, H->P) occurs exactly 2 times across the 12 within-sequence transitions.",
+      "higher_order_carryover_limitation": "Williams design balances first-order (lag-1) residual carryover. It does NOT balance lag-2 carryover or non-linear persistent cumulative heating."
+    }
+  },
+  "sequence_allocation_and_randomization": {
+    "superblock_structure": "Repetitions are grouped into complete Williams superblocks of 6 sequences.",
+    "replication_quota": "For N = 30 repetitions per workload, exactly 5 complete superblocks (5 * 6 = 30) must be executed. Incomplete superblocks are strictly prohibited.",
+    "within_superblock_randomization": "The presentation order of the 6 sequences within each superblock is randomized using a dedicated seeded PRNG: np.random.RandomState(5000 + workload_idx).permutation(6)."
+  },
+  "failure_and_interruption_policy": {
+    "strict_abort_rule": "If any kernel execution, map operation, or buffer transfer within a sequence or superblock fails or is interrupted, the ENTIRE 6-sequence superblock must be discarded and re-executed from sequence 1.",
+    "anti_cherrypicking_justification": "Retaining completed blocks from a partially failed superblock would break position and transition counterbalancing, introducing selective retention bias."
+  },
+  "statistical_covariate_modeling": {
+    "prespecified_model": "Linear Mixed-Effects Model (LMM): Latency_ijkl = mu + Strategy_i + Period_j + Lag1_Carryover_k + Block_l + epsilon_ijkl",
+    "fixed_effects": [
+      "Strategy (Persistent, Host-Backed, SVM)",
+      "Period (Position 0, 1, 2)",
+      "Lag-1 Residual Strategy"
+    ],
+    "random_effects": [
+      "Superblock / Repetition Unit"
+    ]
+  },
+  "thermal_and_cache_management": {
+    "cooldown_specification": "Deterministic 100 ms idle pause with explicit clFinish() between runs.",
+    "explicit_limitation": "A 100 ms idle interval allows GPU command queues to flush, but does NOT reset silicon junction temperature to ambient or guarantee complete eviction of GPU L2/L3 hardware caches. Counterbalancing balances residual effects mathematically, but does not physically eliminate them."
+  },
+  "telemetry_sampling_and_fallback": {
+    "sampling_rate": "10 Hz continuous background polling during benchmark execution.",
+    "metrics_tracked": [
+      "Intel iGPU Core Frequency (MHz)",
+      "GPU Engine / EU Utilization (%)",
+      "Thermal Throttle & Power Limit Flags",
+      "CPU Core Frequency & Package Temperature"
+    ],
+    "missing_telemetry_handling": "If OS virtualization, sandbox boundaries, or driver permissions block access to hardware performance counters, record telemetry status as TELEMETRY_UNAVAILABLE and proceed with OpenCL event timing."
+  }
+}

@@ -1,0 +1,134 @@
+# PixelForge — GitHub Repository Ignore Rules
+# Preserves required native DLLs, OpenCL kernels, ML artifacts, databases, and benchmark datasets
+# while excluding regenerable caches, dependencies, build intermediates, internal audit logs, and backups.
+
+# ── Python Bytecode & Environments ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ── Node.js & Frontend Build Outputs ────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+dist/
+.cache/
+*.tsbuildinfo
+*.local
+
+# ── CMake & Native C++ Build Intermediates ──────────────────────────────────
+# Keep pre-built Windows runtime DLLs in compute/cpu/build/*.dll and reference CSV data
+# so the platform runs immediately on Windows without requiring MinGW/CMake setup.
+compute/cpu/build/CMakeFiles/
+compute/cpu/build/Testing/
+compute/cpu/build/CMakeCache.txt
+compute/cpu/build/cmake_install.cmake
+compute/cpu/build/CTestTestfile.cmake
+compute/cpu/build/build.ninja
+compute/cpu/build/*.exe
+compute/cpu/build/*.a
+compute/cpu/build/*.dll.a
+*.o
+*.obj
+
+# ── CUDA Compiled Binary Artifacts ──────────────────────────────────────────
+*.cubin
+*.fatbin
+*.ptx
+
+# ── Runtime Database Journals & Temporary DBs ───────────────────────────────
+# Keep backend/pixelforge.db and backend/pixelforge_ml_training.db in Git
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ── Runtime Imported / Generated Images ─────────────────────────────────────
+# Keep curated benchmark sets in datasets/original/ (Kodak & DIV2K validation images)
+datasets/imported/*
+!datasets/imported/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+datasets/synthetic/*
+!datasets/synthetic/.gitkeep
+
+# ── Environment Variables, Logs & Secrets ───────────────────────────────────
+.env
+.env.*
+!.env.example
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ── IDE & Operating System Metadata ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Archives, Backups & Legacy Pre-Redesign Snapshots ───────────────────────
+*.zip
+*.tar.gz
+*.7z
+*.bak
+frontend_backup_before_stitch/
+backend/requirements.txt
+
+# Unused pre-Stitch frontend templates and legacy page prototypes (kept locally on disk)
+frontend/src/assets/
+frontend/src/charts/
+frontend/src/components/EmptyState.tsx
+frontend/src/components/StatCard.tsx
+frontend/src/components/StatusCard.tsx
+frontend/src/hooks/useApi.ts
+frontend/src/pages/Advisor.tsx
+frontend/src/pages/Analytics.tsx
+frontend/src/pages/Dashboard.tsx
+frontend/src/pages/Datasets.tsx
+frontend/src/pages/Reports.tsx
+
+# ── Internal Audit Reports & Archival Submission Docs (Kept Locally) ────────
+docs/archive/
+docs/FINAL_HANDOVER_NOTES.md
+docs/FINAL_REPOSITORY_CLEANUP_REPORT.md
+docs/FINAL_SUBMISSION_PACKAGE_CHECK.md
+docs/FINAL_SUBMISSION_VERIFICATION_REPORT.md
+docs/FINAL_PROJECT_REPORT.md
+
+# PixelForge GitHub upload exclusions
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and generated output
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,981 @@
+{
+  "audit_metadata": {
+    "phase": "Phase 5B.2.1",
+    "description": "Host-Backed OpenCL Memory Forensic Audit & Report Correction",
+    "auditor": "Antigravity Autonomous Research Agent",
+    "timestamp_utc": "2026-11-22T15:20:00Z",
+    "source_files": [
+      "PixelForge/backend/app/services/phase_5b_2_host_memory.py",
+      "PixelForge/backend/app/services/opencl_engine.py",
+      "PixelForge/scripts/run_phase_5b_2_benchmarks.py",
+      "PixelForge/backend/tests/test_phase_5b_2_host_memory.py",
+      "PixelForge/docs/phase_5b_2_results.json",
+      "PixelForge/docs/PHASE_5B_2_HOST_BACKED_MEMORY_REPORT.md",
+      "PixelForge/backend/pixelforge.db"
+    ]
+  },
+  "database_verification": {
+    "path": "PixelForge/backend/pixelforge.db",
+    "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "size_bytes": 311296,
+    "record_count": 456,
+    "status": "VERIFIED_BIT_FOR_BIT_IMMUTABLE",
+    "verification_command": "Get-FileHash PixelForge/backend/pixelforge.db -Algorithm SHA256; (Get-Item PixelForge/backend/pixelforge.db).Length"
+  },
+  "unit_test_verification": {
+    "test_file": "PixelForge/backend/tests/test_phase_5b_2_host_memory.py",
+    "total_tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "hardware_execution": true,
+    "execution_duration_sec": 20.72,
+    "parity_operations_verified": [
+      "rgb_to_gray",
+      "gamma_correction",
+      "gaussian_blur",
+      "sharpen",
+      "bilateral_filter",
+      "ciede2000_image",
+      "gamut_mapping (chroma & clip)"
+    ],
+    "distinction_from_benchmark_scope": "Unit tests cover all 7 operations for numerical parity; empirical 3-way benchmark evaluated 4 representative operations across 3 scales (12 workloads)."
+  },
+  "epistemological_claim_classification": {
+    "measured_facts": [
+      "Host memory allocation address alignment satisfies address % 4096 == 0 (exceeding device 128-byte requirement).",
+      "Mapped memoryview address returned by clEnqueueMapBuffer matches host_alloc.address exactly.",
+      "Database pixelforge.db SHA-256 (57cfe99f...) and size (311,296 bytes) are 100% unchanged.",
+      "All 7 image operations produce exact bitwise output parity (MaxAE = 0.0, PSNR = inf) across conventional, persistent, and host_backed.",
+      "Host-backed memory achieves 1.997x to 2.489x speedup over conventional on 256x256 workloads.",
+      "E2E wall-clock time encompasses host staging (np.copyto), kernel dispatch, map/unmap, and output copy.",
+      "Host staging time (np.copyto) for DIV2K takes 1.85 ms to 2.93 ms on CPU."
+    ],
+    "derived_calculations": [
+      "Speedups calculated from medians: Host vs Conv, Host vs Pers, and Pers vs Conv.",
+      "Residual latency e2e - (h2d + k + d2h) mathematically includes double-counted kernel execution when d2h is assigned blocking map_time."
+    ],
+    "inferred_hypotheses": [
+      "Small image speedup is driven by reduced OpenCL command queue dispatch and synchronization overhead.",
+      "Large image host_backed regression is driven by CPU cacheline invalidation during clEnqueueMapBuffer and lack of asynchronous DMA pipelining.",
+      "Host memory allocation pooling eliminates repeatedly calling cl.Buffer(..., USE_HOST_PTR)."
+    ],
+    "unknowns": [
+      "Whether Intel GPU execution units physically read directly from system DRAM or whether driver transparently copies/migrates lines through CPU/GPU shared LLC.",
+      "Internal hardware bus traffic and memory controller transaction counts (unmeasurable without PCIe hardware bus analyzers or Intel VTune low-level PMU)."
+    ]
+  },
+  "inconsistencies_and_audit_findings": [
+    {
+      "id": "AUDIT-01",
+      "severity": "HIGH",
+      "title": "Section 6.1 Report Table Divergence from JSON",
+      "description": "Section 6.1 of PHASE_5B_2_HOST_BACKED_MEMORY_REPORT.md displayed timing breakdown values (Kernel, D2H, Residual, Alloc, MAD) for DIV2K Gaussian and Bilateral that did not match phase_5b_2_results.json. Report substituted 15.31 ms kernel and 2.842 ms map time for Gaussian host-backed, whereas JSON recorded 6.401 ms kernel and 20.299 ms map time.",
+      "root_cause": "The report author substituted values from an alternate run or synthetic model, concealing the high map_time and negative residual.",
+      "resolution": "Corrected Section 6.1 table with exact values from phase_5b_2_results.json."
+    },
+    {
+      "id": "AUDIT-02",
+      "severity": "HIGH",
+      "title": "Negative Residual Latency in Host-Backed Decomposition",
+      "description": "In phase_5b_2_results.json, Gaussian (DIV2K) host-backed has residual -0.376 ms, and Bilateral (DIV2K) host-backed has residual -4.813 ms.",
+      "root_cause": "cl.enqueue_map_buffer was called with is_blocking=True and wait_for=[evt_kernel]. Thus map_time_ms measured on host CPU included the wait for evt_kernel. In runner.py, residual was computed as e2e - (h2d + k + d2h), subtracting kernel_time twice.",
+      "resolution": "Explicitly defined timing boundaries. Documented that d2h_time_ms in host_backed is map_time_ms (CPU wall time of blocking map + copy), which overlaps kernel_time_ms."
+    },
+    {
+      "id": "AUDIT-03",
+      "severity": "MEDIUM",
+      "title": "Misleading Allocation / Lookup Labeling in Report Table 6.1",
+      "description": "Report Table 6.1 displayed Alloc / Lookup as '0.000 ms' for host-backed mode across all rows, giving the impression that host data staging had zero overhead.",
+      "root_cause": "cl_buf_create_time was 0.0 upon reuse, but host input staging (np.copyto) took up to 2.93 ms. In opencl_engine.py, host_alloc_time_ms recorded staging time, which was omitted from the report table.",
+      "resolution": "Distinguished cl.Buffer creation (0.0 ms upon reuse) from host data staging (np.copyto: 0.03 ms to 2.93 ms), and included measured staging times in report."
+    },
+    {
+      "id": "AUDIT-04",
+      "severity": "MEDIUM",
+      "title": "Overgeneralized Strategy Crossover Threshold",
+      "description": "Report claimed 'For images larger than 768x512, persistent device-side buffer reuse remains the overall superior strategy'.",
+      "root_cause": "Kodak (768x512) bilateral filter actually performs best on host-backed memory (3.191 ms vs persistent 4.034 ms; 1.264x speedup). In Kodak color conversion, conventional is fastest (1.335 ms vs 2.117 ms).",
+      "resolution": "Replaced the universal threshold with a workload-specific, kernel-complexity-dependent crossover description."
+    },
+    {
+      "id": "AUDIT-05",
+      "severity": "LOW",
+      "title": "Terminology: Physical Zero-Copy Unsubstantiated",
+      "description": "Virtual address matching (mapped_dst address == host_alloc address) does not establish physical zero-copy on hardware bus.",
+      "root_cause": "Hardware caches in integrated Intel GPUs still require LLC invalidation / snooping.",
+      "resolution": "Formally classified physical zero-copy as UNKNOWN / UNPROVEN and referred strictly to 'host-backed memory with CL_MEM_USE_HOST_PTR'."
+    }
+  ],
+  "workload_audits": [
+    {
+      "workload_id": 1,
+      "workload": "color_conversion (Synthetic 256x256)",
+      "kernel_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.997,
+          "recalculated": 1.997,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 1.868,
+          "recalculated": 1.868,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.069,
+          "recalculated": 1.069,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 1.306,
+          "kernel_median_ms": 0.01,
+          "h2d_median_ms": 0.0114,
+          "d2h_median_ms": 0.0036,
+          "residual_median_ms": 1.2808,
+          "expected_residual_from_medians_ms": 1.281,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.2122,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.2159
+        },
+        "persistent": {
+          "end_to_end_median_ms": 1.2218,
+          "kernel_median_ms": 0.0099,
+          "h2d_median_ms": 0.0123,
+          "d2h_median_ms": 0.0037,
+          "residual_median_ms": 1.1879,
+          "expected_residual_from_medians_ms": 1.1959,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0204,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.2294
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 0.654,
+          "kernel_median_ms": 0.0127,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 0.2617,
+          "residual_median_ms": 0.3822,
+          "expected_residual_from_medians_ms": 0.3796,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0327,
+          "host_alloc_median_ms": 0.0327,
+          "map_time_median_ms": 0.2617,
+          "unmap_time_median_ms": 0.0528,
+          "mad_ms": 0.0895
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 2,
+      "workload": "gamma_correction (Synthetic 256x256)",
+      "kernel_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 2.489,
+          "recalculated": 2.489,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 2.197,
+          "recalculated": 2.197,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.133,
+          "recalculated": 1.133,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 1.4713,
+          "kernel_median_ms": 0.0181,
+          "h2d_median_ms": 0.0142,
+          "d2h_median_ms": 0.0072,
+          "residual_median_ms": 1.4335,
+          "expected_residual_from_medians_ms": 1.4318,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.2523,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.2474
+        },
+        "persistent": {
+          "end_to_end_median_ms": 1.2989,
+          "kernel_median_ms": 0.0181,
+          "h2d_median_ms": 0.0136,
+          "d2h_median_ms": 0.0075,
+          "residual_median_ms": 1.2609,
+          "expected_residual_from_medians_ms": 1.2597,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0204,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.3809
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 0.5911,
+          "kernel_median_ms": 0.0205,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 0.2598,
+          "residual_median_ms": 0.3095,
+          "expected_residual_from_medians_ms": 0.3108,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0282,
+          "host_alloc_median_ms": 0.0282,
+          "map_time_median_ms": 0.2598,
+          "unmap_time_median_ms": 0.0456,
+          "mad_ms": 0.0344
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 3,
+      "workload": "gaussian_blur (Synthetic 256x256)",
+      "kernel_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 2.146,
+          "recalculated": 2.146,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 1.506,
+          "recalculated": 1.506,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.425,
+          "recalculated": 1.425,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 1.896,
+          "kernel_median_ms": 0.0674,
+          "h2d_median_ms": 0.0104,
+          "d2h_median_ms": 0.0068,
+          "residual_median_ms": 1.8089,
+          "expected_residual_from_medians_ms": 1.8114,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.4328,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.21
+        },
+        "persistent": {
+          "end_to_end_median_ms": 1.3303,
+          "kernel_median_ms": 0.0637,
+          "h2d_median_ms": 0.0109,
+          "d2h_median_ms": 0.0065,
+          "residual_median_ms": 1.2461,
+          "expected_residual_from_medians_ms": 1.2492,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0244,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.1763
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 0.8833,
+          "kernel_median_ms": 0.0651,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 0.3167,
+          "residual_median_ms": 0.5028,
+          "expected_residual_from_medians_ms": 0.5015,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0064,
+          "reuse_lookup_median_ms": 0.0315,
+          "host_alloc_median_ms": 0.0251,
+          "map_time_median_ms": 0.3167,
+          "unmap_time_median_ms": 0.0426,
+          "mad_ms": 0.0354
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 4,
+      "workload": "bilateral_filter (Synthetic 256x256)",
+      "kernel_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 2.008,
+          "recalculated": 2.008,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 1.527,
+          "recalculated": 1.527,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.315,
+          "recalculated": 1.315,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 1.4642,
+          "kernel_median_ms": 0.1331,
+          "h2d_median_ms": 0.0106,
+          "d2h_median_ms": 0.0065,
+          "residual_median_ms": 1.3142,
+          "expected_residual_from_medians_ms": 1.314,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.2432,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.1656
+        },
+        "persistent": {
+          "end_to_end_median_ms": 1.1134,
+          "kernel_median_ms": 0.1333,
+          "h2d_median_ms": 0.009,
+          "d2h_median_ms": 0.0063,
+          "residual_median_ms": 0.9662,
+          "expected_residual_from_medians_ms": 0.9648,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0204,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.1346
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 0.7291,
+          "kernel_median_ms": 0.1326,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 0.3803,
+          "residual_median_ms": 0.1988,
+          "expected_residual_from_medians_ms": 0.2162,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0232,
+          "host_alloc_median_ms": 0.0232,
+          "map_time_median_ms": 0.3803,
+          "unmap_time_median_ms": 0.0416,
+          "mad_ms": 0.0387
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 5,
+      "workload": "color_conversion (Kodak 768x512)",
+      "kernel_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 0.49,
+          "recalculated": 0.49,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.778,
+          "recalculated": 0.778,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 0.63,
+          "recalculated": 0.63,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 1.3347,
+          "kernel_median_ms": 0.0479,
+          "h2d_median_ms": 0.0481,
+          "d2h_median_ms": 0.0112,
+          "residual_median_ms": 1.2224,
+          "expected_residual_from_medians_ms": 1.2275,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.4047,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.1801
+        },
+        "persistent": {
+          "end_to_end_median_ms": 2.1172,
+          "kernel_median_ms": 0.0481,
+          "h2d_median_ms": 0.0733,
+          "d2h_median_ms": 0.012,
+          "residual_median_ms": 1.9846,
+          "expected_residual_from_medians_ms": 1.9838,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0224,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.9473
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 2.7223,
+          "kernel_median_ms": 0.0667,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 0.6006,
+          "residual_median_ms": 1.9603,
+          "expected_residual_from_medians_ms": 2.055,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.2324,
+          "host_alloc_median_ms": 0.2324,
+          "map_time_median_ms": 0.6006,
+          "unmap_time_median_ms": 0.2571,
+          "mad_ms": 1.4411
+        }
+      },
+      "observations": [
+        "Conventional outperforms both persistent and host-backed due to driver queue allocation efficiency on small RGB-to-gray."
+      ]
+    },
+    {
+      "workload_id": 6,
+      "workload": "gamma_correction (Kodak 768x512)",
+      "kernel_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.473,
+          "recalculated": 1.473,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.739,
+          "recalculated": 0.739,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.994,
+          "recalculated": 1.994,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 4.6545,
+          "kernel_median_ms": 0.0906,
+          "h2d_median_ms": 0.0755,
+          "d2h_median_ms": 0.0214,
+          "residual_median_ms": 4.214,
+          "expected_residual_from_medians_ms": 4.467,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.6461,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 1.5129
+        },
+        "persistent": {
+          "end_to_end_median_ms": 2.3346,
+          "kernel_median_ms": 0.0907,
+          "h2d_median_ms": 0.0731,
+          "d2h_median_ms": 0.0218,
+          "residual_median_ms": 2.1417,
+          "expected_residual_from_medians_ms": 2.149,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.042,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.3231
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 3.1595,
+          "kernel_median_ms": 0.1363,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 1.3636,
+          "residual_median_ms": 1.4945,
+          "expected_residual_from_medians_ms": 1.6596,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.3483,
+          "host_alloc_median_ms": 0.3483,
+          "map_time_median_ms": 1.3636,
+          "unmap_time_median_ms": 0.2323,
+          "mad_ms": 0.8062
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 7,
+      "workload": "gaussian_blur (Kodak 768x512)",
+      "kernel_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.483,
+          "recalculated": 1.483,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.786,
+          "recalculated": 0.786,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.887,
+          "recalculated": 1.887,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 4.6749,
+          "kernel_median_ms": 0.3844,
+          "h2d_median_ms": 0.0636,
+          "d2h_median_ms": 0.0224,
+          "residual_median_ms": 4.2296,
+          "expected_residual_from_medians_ms": 4.2045,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 1.6242,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.5705
+        },
+        "persistent": {
+          "end_to_end_median_ms": 2.4776,
+          "kernel_median_ms": 0.362,
+          "h2d_median_ms": 0.0649,
+          "d2h_median_ms": 0.0227,
+          "residual_median_ms": 2.0269,
+          "expected_residual_from_medians_ms": 2.028,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.042,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.2587
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 3.1523,
+          "kernel_median_ms": 0.3783,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 1.5175,
+          "residual_median_ms": 0.8775,
+          "expected_residual_from_medians_ms": 1.2565,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0126,
+          "reuse_lookup_median_ms": 0.3311,
+          "host_alloc_median_ms": 0.3129,
+          "map_time_median_ms": 1.5175,
+          "unmap_time_median_ms": 0.1498,
+          "mad_ms": 0.7596
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 8,
+      "workload": "bilateral_filter (Kodak 768x512)",
+      "kernel_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.142,
+          "recalculated": 1.142,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 1.264,
+          "recalculated": 1.264,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 0.903,
+          "recalculated": 0.903,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 3.643,
+          "kernel_median_ms": 0.7643,
+          "h2d_median_ms": 0.0624,
+          "d2h_median_ms": 0.0175,
+          "residual_median_ms": 2.7791,
+          "expected_residual_from_medians_ms": 2.7988,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.6487,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.4559
+        },
+        "persistent": {
+          "end_to_end_median_ms": 4.034,
+          "kernel_median_ms": 0.7649,
+          "h2d_median_ms": 0.066,
+          "d2h_median_ms": 0.0176,
+          "residual_median_ms": 3.1826,
+          "expected_residual_from_medians_ms": 3.1855,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0406,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 1.0975
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 3.1912,
+          "kernel_median_ms": 0.7676,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 1.7357,
+          "residual_median_ms": 0.4945,
+          "expected_residual_from_medians_ms": 0.6879,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.2657,
+          "host_alloc_median_ms": 0.2657,
+          "map_time_median_ms": 1.7357,
+          "unmap_time_median_ms": 0.1626,
+          "mad_ms": 0.6043
+        }
+      },
+      "observations": [
+        "Host-backed outperforms persistent (1.264x) at 768x512, disproving universal scale crossover threshold."
+      ]
+    },
+    {
+      "workload_id": 9,
+      "workload": "color_conversion (DIV2K 2040x1356)",
+      "kernel_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.009,
+          "recalculated": 1.009,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.825,
+          "recalculated": 0.825,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.223,
+          "recalculated": 1.223,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 5.9253,
+          "kernel_median_ms": 0.6411,
+          "h2d_median_ms": 0.5031,
+          "d2h_median_ms": 0.1156,
+          "residual_median_ms": 4.5812,
+          "expected_residual_from_medians_ms": 4.6655,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 1.8352,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.4716
+        },
+        "persistent": {
+          "end_to_end_median_ms": 4.8441,
+          "kernel_median_ms": 0.5993,
+          "h2d_median_ms": 0.5586,
+          "d2h_median_ms": 0.1232,
+          "residual_median_ms": 3.2778,
+          "expected_residual_from_medians_ms": 3.563,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0406,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.8334
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 5.8739,
+          "kernel_median_ms": 0.7015,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 2.6233,
+          "residual_median_ms": 1.895,
+          "expected_residual_from_medians_ms": 2.5491,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 1.8495,
+          "host_alloc_median_ms": 1.8495,
+          "map_time_median_ms": 2.6233,
+          "unmap_time_median_ms": 0.1476,
+          "mad_ms": 0.9956
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 10,
+      "workload": "gamma_correction (DIV2K 2040x1356)",
+      "kernel_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 0.824,
+          "recalculated": 0.824,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.762,
+          "recalculated": 0.762,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.081,
+          "recalculated": 1.081,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 9.6704,
+          "kernel_median_ms": 0.9331,
+          "h2d_median_ms": 0.5388,
+          "d2h_median_ms": 0.703,
+          "residual_median_ms": 7.416,
+          "expected_residual_from_medians_ms": 7.4955,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 2.5388,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.8971
+        },
+        "persistent": {
+          "end_to_end_median_ms": 8.9433,
+          "kernel_median_ms": 1.0863,
+          "h2d_median_ms": 0.6142,
+          "d2h_median_ms": 0.7509,
+          "residual_median_ms": 5.8354,
+          "expected_residual_from_medians_ms": 6.4919,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0524,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 2.0508
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 11.7311,
+          "kernel_median_ms": 0.9738,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 7.747,
+          "residual_median_ms": 2.5975,
+          "expected_residual_from_medians_ms": 3.0103,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 2.4354,
+          "host_alloc_median_ms": 2.4354,
+          "map_time_median_ms": 7.747,
+          "unmap_time_median_ms": 0.2157,
+          "mad_ms": 1.8263
+        }
+      },
+      "observations": []
+    },
+    {
+      "workload_id": 11,
+      "workload": "gaussian_blur (DIV2K 2040x1356)",
+      "kernel_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.148,
+          "recalculated": 1.148,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.797,
+          "recalculated": 0.797,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.44,
+          "recalculated": 1.44,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 30.1608,
+          "kernel_median_ms": 10.0181,
+          "h2d_median_ms": 0.6076,
+          "d2h_median_ms": 0.807,
+          "residual_median_ms": 18.5083,
+          "expected_residual_from_medians_ms": 18.7281,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 9.4787,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 2.9984
+        },
+        "persistent": {
+          "end_to_end_median_ms": 20.9446,
+          "kernel_median_ms": 7.0462,
+          "h2d_median_ms": 0.672,
+          "d2h_median_ms": 0.8394,
+          "residual_median_ms": 11.3636,
+          "expected_residual_from_medians_ms": 12.387,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0765,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 2.5255
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 26.282,
+          "kernel_median_ms": 6.4007,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 20.2995,
+          "residual_median_ms": -0.376,
+          "expected_residual_from_medians_ms": -0.4182,
+          "residual_is_negative": true,
+          "buf_alloc_median_ms": 0.1484,
+          "reuse_lookup_median_ms": 3.0049,
+          "host_alloc_median_ms": 2.9257,
+          "map_time_median_ms": 20.2995,
+          "unmap_time_median_ms": 0.4058,
+          "mad_ms": 3.8415
+        }
+      },
+      "observations": [
+        "Negative residual (-0.376 ms) caused by blocking map_time (20.2995 ms) overlapping kernel execution (6.4007 ms) in residual formula."
+      ]
+    },
+    {
+      "workload_id": 12,
+      "workload": "bilateral_filter (DIV2K 2040x1356)",
+      "kernel_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "speedups": {
+        "host_vs_conventional": {
+          "reported": 1.278,
+          "recalculated": 1.278,
+          "verified": true
+        },
+        "host_vs_persistent": {
+          "reported": 0.839,
+          "recalculated": 0.839,
+          "verified": true
+        },
+        "persistent_vs_conventional": {
+          "reported": 1.523,
+          "recalculated": 1.523,
+          "verified": true
+        }
+      },
+      "timing_decomposition": {
+        "conventional": {
+          "end_to_end_median_ms": 24.2605,
+          "kernel_median_ms": 7.9008,
+          "h2d_median_ms": 0.6035,
+          "d2h_median_ms": 0.7203,
+          "residual_median_ms": 15.3404,
+          "expected_residual_from_medians_ms": 15.0359,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 3.674,
+          "reuse_lookup_median_ms": 0.0,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 2.6098
+        },
+        "persistent": {
+          "end_to_end_median_ms": 15.9321,
+          "kernel_median_ms": 7.8972,
+          "h2d_median_ms": 0.5028,
+          "d2h_median_ms": 0.6345,
+          "residual_median_ms": 6.7504,
+          "expected_residual_from_medians_ms": 6.8976,
+          "residual_is_negative": false,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 0.0544,
+          "host_alloc_median_ms": 0.0,
+          "map_time_median_ms": 0.0,
+          "unmap_time_median_ms": 0.0,
+          "mad_ms": 0.7638
+        },
+        "host_backed": {
+          "end_to_end_median_ms": 18.9834,
+          "kernel_median_ms": 8.326,
+          "h2d_median_ms": 0.0,
+          "d2h_median_ms": 15.465,
+          "residual_median_ms": -4.813,
+          "expected_residual_from_medians_ms": -4.8076,
+          "residual_is_negative": true,
+          "buf_alloc_median_ms": 0.0,
+          "reuse_lookup_median_ms": 2.3236,
+          "host_alloc_median_ms": 2.3236,
+          "map_time_median_ms": 15.465,
+          "unmap_time_median_ms": 0.2475,
+          "mad_ms": 1.3638
+        }
+      },
+      "observations": [
+        "Negative residual (-4.813 ms) caused by blocking map_time (15.465 ms) overlapping kernel execution (8.326 ms) in residual formula."
+      ]
+    }
+  ],
+  "audit_decision": {
+    "decision": "CONDITIONAL GO",
+    "target_phase": "Phase 5B.3",
+    "conditions": [
+      "1. Fix timing boundary instrumentation: Measure non-blocking map or measure kernel completion event and mapping separately to prevent double-counting kernel execution in residual calculations.",
+      "2. Decouple input host memory staging (np.copyto) from buffer allocation telemetry so staging latency is transparently visible.",
+      "3. Maintain three-way baseline comparisons (conventional, persistent, and host-backed) for any new Phase 5B.3 experiments.",
+      "4. Continue strict database pixelforge.db immutability (SHA-256 verification)."
+    ]
+  }
+}

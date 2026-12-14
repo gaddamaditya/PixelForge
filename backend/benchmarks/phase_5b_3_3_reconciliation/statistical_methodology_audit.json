@@ -1,0 +1,47 @@
+{
+  "reconciliation_phase": "Phase 5B.3.3",
+  "pairing_structure_audit": {
+    "is_pairing_valid": true,
+    "pairing_basis": "Each repetition idx (0 to 29) executed all three strategies in immediate succession within an interleaved round-robin block.",
+    "execution_order_source": "backend/benchmarks/phase_5b_3_2/execution_order.json",
+    "thermal_and_throttling_mitigation": "Interleaving strategies across 30 repetition cycles ensures that long-term thermal or background OS load affects all three strategies synchronously."
+  },
+  "bootstrap_implementation_audit": {
+    "bootstrap_resamples": 10000,
+    "random_seeds": "Deterministic per-workload seeds (seed = 42 + workload_idx for SVM vs Pers; seed = 142 + workload_idx for Host vs SVM; seed = 242 + workload_idx for Host vs Pers)",
+    "pairing_preservation": "VERIFIED: The bootstrap algorithm drew paired index vectors (idx = rng.choice(30, size=30, replace=True)) and sampled both strategies with the identical index array, preserving intra-repetition correlation.",
+    "interval_type": "Percentile Bootstrap (empirical 2.5% and 97.5% quantiles of the 10,000 resampled statistics)."
+  },
+  "p_value_audit": {
+    "were_p_values_calculated": false,
+    "finding": "The Phase 5B.3.2.1 paired_comparisons.json artifact calculated point estimates and 95% bootstrap percentile confidence intervals. It did NOT compute permutation or bootstrap p-values. The p-values (such as 'p < 0.0001' and 'p = 0.012') cited in the Phase 5B.3.2.1 report text were heuristic narrative inferences drawn from whether the 95% CI excluded 1.0, rather than calculated statistics.",
+    "authoritative_action": "REMOVED: All uncalculated p-values are marked as unsupported and completely removed from authoritative conclusions."
+  },
+  "metric_definitions_and_distinctions": {
+    "ratio_of_medians": {
+      "formula": "Median(A) / Median(B)",
+      "interpretation": "Ratio of the marginal central tendencies. Reflects standard benchmark throughput comparison.",
+      "synthetic_256_range": "0.8876x to 1.1921x",
+      "kodak_768_range": "0.8338x to 0.9143x",
+      "div2k_range": "1.0195x to 1.0435x"
+    },
+    "median_of_paired_ratios": {
+      "formula": "Median(A_i / B_i) for i in 0..29",
+      "interpretation": "Distribution of per-run relative speedups. Accounts for per-repetition paired variation.",
+      "synthetic_256_range": "0.9672x to 1.2047x",
+      "kodak_768_range": "0.8486x to 0.9536x",
+      "div2k_range": "0.9724x to 1.0423x"
+    },
+    "mean_paired_difference": {
+      "formula": "Mean(A_i - B_i) in milliseconds",
+      "interpretation": "Absolute time difference in ms. Quantifies physical latency difference.",
+      "synthetic_256_range": "-0.1558 ms to +0.2223 ms",
+      "kodak_768_range": "-0.5401 ms to -0.2781 ms",
+      "div2k_range": "-0.0178 ms to +0.5880 ms"
+    },
+    "statistical_vs_practical_significance": {
+      "statistical_significance": "Established when the 95% bootstrap confidence interval strictly excludes 1.0 (for ratios) or 0.0 (for mean difference).",
+      "practical_significance": "Established when the absolute difference exceeds driver and OS jitter (typically > 0.2 ms or > 5%). At DIV2K, while SVM shows a 2% to 4% median speedup over Persistent Buffers, for 3 of the 4 workloads the 95% CI encompasses 1.0, indicating marginal practical separation."
+    }
+  }
+}

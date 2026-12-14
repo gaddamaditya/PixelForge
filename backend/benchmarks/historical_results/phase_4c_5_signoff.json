@@ -1,0 +1,166 @@
+{
+  "audit_phase": "Phase 4C.5",
+  "audit_title": "Historical Report Attribution Correction & Final Baseline Sign-Off",
+  "timestamp_utc": "2026-11-22T07:58:00Z",
+  "database": {
+    "path": "PixelForge/backend/pixelforge.db",
+    "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "size_bytes": 311296,
+    "immutability_verified": true
+  },
+  "authoritative_inventory": {
+    "total_database_records": 456,
+    "historical_phase_4b_records": 120,
+    "phase_4c_total_executions": 336,
+    "phase_4c_paired_configurations": 42,
+    "phase_4c_session_1_executions": 168,
+    "phase_4c_session_2_executions": 168,
+    "targets": [
+      {
+        "category": "Synthetic",
+        "identifier": "Synthetic procedural (image_id = None)",
+        "file_name": null,
+        "dimensions": "256x256",
+        "orientation": "Square",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      },
+      {
+        "category": "Kodak",
+        "identifier": "kodak_test_kodim01_a56e27cb",
+        "file_name": "kodim01.png",
+        "dimensions": "768x512",
+        "orientation": "Landscape",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      },
+      {
+        "category": "Kodak",
+        "identifier": "kodak_test_kodim02_4f4b74a7",
+        "file_name": "kodim02.png",
+        "dimensions": "768x512",
+        "orientation": "Landscape",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      },
+      {
+        "category": "Kodak",
+        "identifier": "kodak_test_kodim03_e25ca1ff",
+        "file_name": "kodim03.png",
+        "dimensions": "768x512",
+        "orientation": "Landscape",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      },
+      {
+        "category": "DIV2K",
+        "identifier": "div2k_valid_0806_36720ddd",
+        "file_name": "0806.png",
+        "dimensions": "2040x1356",
+        "orientation": "Landscape",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      },
+      {
+        "category": "DIV2K",
+        "identifier": "div2k_valid_0834_4d2621a2",
+        "file_name": "0834.png",
+        "dimensions": "2040x1356",
+        "orientation": "Landscape",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      },
+      {
+        "category": "DIV2K",
+        "identifier": "div2k_valid_0887_a0a893c9",
+        "file_name": "0887.png",
+        "dimensions": "2040x1356",
+        "orientation": "Landscape",
+        "session_1_runs": 24,
+        "session_2_runs": 24,
+        "total_phase_4c_runs": 48
+      }
+    ]
+  },
+  "attribution_correction": {
+    "original_phase_4c_4_claim": "The names kodim04, kodim15, 0801, 0805, and 0810 were introduced strictly as an LLM conversational artifact during a prompt summary generation and never existed in code, disk assets, or database records.",
+    "claim_status": "REFUTED_AND_CORRECTED",
+    "correction_statement": "The attribution claiming that the conflicting image names originated exclusively from an LLM conversational artifact is not supported by the available project history. An earlier Phase 4C.1 report supplied in the project conversation explicitly contained Kodak (kodim01, kodim04, kodim15) and DIV2K (0801, 0805, 0810).",
+    "precise_distinctions": {
+      "database_and_disk_audit": "Identifies the authoritative executed workload inventory as Kodak (kodim01, kodim02, kodim03) and DIV2K (0806, 0834, 0887), plus procedural synthetic 256x256.",
+      "earlier_phase_4c_1_report": "Supplied in conversation history containing a conflicting image inventory of Kodak (kodim01, kodim04, kodim15) and DIV2K (0801, 0805, 0810).",
+      "later_written_reports": "All written report markdown files on disk (PHASE_4C_REPEATABILITY_GENERALIZATION_REPORT_ORIGINAL.md, PHASE_4C_AUDITED_REPORT.md, PHASE_4C_2_REVISED_REPORT.md, and PHASE_4C_3_RECONCILIATION_REPORT.md) consistently report kodim01..03 and 0806, 0834, 0887 in their data tables.",
+      "unverified_provenance": "The original provenance of the conflicting Phase 4C.1 identifiers remains unverified because Git version control history is not present in this workspace, and no alternate historical database snapshots or draft generator artifacts are available.",
+      "conversation_history_evidence": "The conversation history confirms that these identifiers appeared in a user-supplied Phase 4C.1 report."
+    }
+  },
+  "historical_provenance_investigation": {
+    "git_version_control": {
+      "is_git_repository": false,
+      "details": "Workspace directory is not under Git version control (.git directory absent). Commit histories, branching logs, and revision diffs cannot be queried."
+    },
+    "archived_artifacts_inspection": {
+      "disk_images_present": {
+        "DIV2K": ["0806.png", "0834.png", "0887.png", "0896.png", "0897.png"],
+        "Kodak": ["kodim01.png", "kodim02.png", "kodim03.png", "kodim04.png", "kodim05.png", "kodim09.png", "kodim10.png", "kodim11.png"]
+      },
+      "disk_images_missing": ["0801.png", "0805.png", "0810.png", "kodim15.png"],
+      "kodim04_status": "Exists on disk but has dimensions 512x768 (Portrait). Filtered out by repeatability_service.py queries requiring width=768 and height=512.",
+      "origin_determination": "Cannot definitively determine whether the conflicting Phase 4C.1 inventory was generated from an uncommitted earlier experimental draft, an unfulfilled dataset plan, a different database snapshot, or manual authoring. Guesses are omitted per scientific audit standards."
+    }
+  },
+  "reproducibility_metadata_assessment": {
+    "criteria": {
+      "source_code_commit": {
+        "status": "UNVERIFIED",
+        "notes": "No Git repository (.git directory) is present in the workspace. No commit hash, tag, or version revision is stored in database records or metadata."
+      },
+      "compiler_version_and_flags": {
+        "status": "PARTIALLY VERIFIED",
+        "notes": "CMakeLists.txt specifies /arch:AVX2 (MSVC) or -mavx2 -mfma (GCC/Clang), and report_service.py notes Windows UCRT compiler toolchain. However, exact compiler version string (e.g. MSVC 19.x) and compile flags used to produce DLL binaries are not recorded in the benchmark database."
+      },
+      "opencl_device_and_driver_info": {
+        "status": "PARTIALLY VERIFIED",
+        "notes": "The database records hardware_name='Intel(R) UHD Graphics' for GPU runs. However, specific Intel GPU driver build number, OpenCL C language version, device extensions, and clock speed are not stored in the database schema."
+      },
+      "dataset_image_sha256": {
+        "status": "VERIFIED",
+        "notes": "The dataset_images table in pixelforge.db records SHA-256 hashes for all imported images. Physical disk assets have been cryptographically re-hashed and verified to match."
+      },
+      "benchmark_parameters": {
+        "status": "VERIFIED",
+        "notes": "Kernel parameters (gamma=2.2, gaussian 5x5 sigma=1.0, bilateral 5x5/7x7, chroma_compression), warmup count (5), repetition count (30), and dimensions are recorded in benchmark_runs."
+      },
+      "timing_boundaries": {
+        "status": "VERIFIED",
+        "notes": "Timing boundaries are rigorously separated into kernel_time_ms, h2d_time_ms, d2h_time_ms, end_to_end_ms, and residual_ms, with full 30-element raw JSON arrays stored."
+      },
+      "cpu_threading_configuration": {
+        "status": "PARTIALLY VERIFIED",
+        "notes": "Execution is documented as single-threaded CPU execution (OpenMP disabled on Windows UCRT). However, OS thread affinity masks and thread pinning were not captured per execution."
+      },
+      "runtime_environment": {
+        "status": "PARTIALLY VERIFIED",
+        "notes": "CPU architecture (Intel64 Family 6 Model 154 Stepping 4, GenuineIntel, 8 cores, AVX2) and Windows OS platform are recorded. However, OS build version, Windows power plan, and CPU thermal throttling telemetry were not recorded."
+      }
+    },
+    "mandatory_qualification_statement": "Phase 4C has an audited and provenance-documented experimental baseline. Full independent reproduction remains subject to the availability of the missing environment and execution metadata."
+  },
+  "baseline_suitability_decision": {
+    "suitable_for_phase_5": true,
+    "decision_summary": "Phase 4C is APPROVED as the experimental baseline for Phase 5 (Heterogeneous Zero-Copy Buffer Optimizations).",
+    "justification": "The empirical benchmark runs in pixelforge.db are cryptographically immutable, internally consistent across 336 executions (42 paired configurations across 2 independent sessions), strictly matched on image targets and kernel parameters, with verified raw timing arrays and explicit PCIe/SoC transfer separation. This provides an academically sound comparative baseline against which Phase 5 zero-copy memory access patterns (CL_MEM_USE_HOST_PTR and SVM) can be evaluated.",
+    "remaining_limitations": [
+      "Absence of Git version control history in the workspace.",
+      "Missing compiler version and OpenCL driver build strings in the SQLite schema.",
+      "CPU runs reflect single-core deterministic execution without OpenMP multithreading.",
+      "Thermal and OS power-state fluctuations during benchmark runs were unmonitored."
+    ]
+  }
+}

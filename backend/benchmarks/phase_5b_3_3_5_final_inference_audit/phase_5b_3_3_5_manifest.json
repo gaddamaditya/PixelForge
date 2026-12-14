@@ -1,0 +1,38 @@
+{
+  "phase": "Phase 5B.3.3.5",
+  "description": "Order-Sensitivity Qualification, Equivalence Count Reconciliation & Final Inference Audit",
+  "timestamp_utc": "2026-11-22T14:58:00Z",
+  "final_verdict": "ACCEPTED WITH QUALIFICATIONS",
+  "database_guard": {
+    "path": "backend/pixelforge.db",
+    "byte_size": 311296,
+    "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "status": "IMMUTABLE_VERIFIED"
+  },
+  "audit_artifacts": {
+    "order_sensitivity_inference_audit.json": {
+      "byte_size": 3397,
+      "sha256": "62fb67008a37b334b5b9ead32e99bd6d6cd7d9e8c2033106b76e066efebf6d8f"
+    },
+    "equivalence_count_and_method_reconciliation.json": {
+      "byte_size": 15790,
+      "sha256": "08dc77c73b544ee1809c18f3160deaacf8d9459d5bdd6579b7aa5434a682a39d"
+    },
+    "sign_flip_assumption_audit.json": {
+      "byte_size": 8319,
+      "sha256": "acb1e7d86135963d6cb40a80ba8c854538f94d838588cdbd5138acc43f34638d"
+    },
+    "phase_5b_4_counterbalancing_design_correction.json": {
+      "byte_size": 2718,
+      "sha256": "956a22c470c528606586b75fc1c7f5cd6027a8dadb51dccae281e845c57f1024"
+    },
+    "authoritative_inference_status.json": {
+      "byte_size": 11091,
+      "sha256": "b43a9d69ccc3d3c9faf578f2d4f422b32b4bc489fe47b5ae1409ae2719e4b011"
+    },
+    "PHASE_5B_3_3_5_FINAL_REPORT.md": {
+      "byte_size": 19868,
+      "sha256": "bf8352b9b79b11a6d43106b83b18d4f9d2f4d369c8b1ab8c421ad182bbadb942"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.7",
+    "type": "phase_5b_4_analysis_model_specification",
+    "date": "2026-11-22",
+    "status": "LOCKED WITH FIXED BLOCKING SPECIFICATION"
+  },
+  "model_formulation": {
+    "framework": "Ordinary Least Squares (OLS) / Fixed-Effects Analysis of Variance (ANOVA)",
+    "equation": "y_sjpk = mu + Strategy_s + Period_p + Lag1_c + Superblock_k + epsilon_sjpk",
+    "terms": {
+      "mu": "Overall grand intercept",
+      "Strategy_s": "Fixed effect of memory management strategy (3 levels: Persistent, HostPinned, SVMCoarse), reference = Persistent",
+      "Period_p": "Fixed effect of within-sequence execution period / position slot (3 levels: Period 0, Period 1, Period 2), reference = Period 0",
+      "Lag1_c": "Fixed first-order carryover / lag-1 strategy effect (4 levels: Baseline/None, Persistent, HostPinned, SVMCoarse), reference = Baseline/None",
+      "Superblock_k": "Fixed block effect of the execution superblock (5 levels: Superblock 1 to 5), reference = Superblock 1",
+      "epsilon_sjpk": "Residual random error ~ i.i.d. N(0, sigma^2)"
+    }
+  },
+  "resolution_of_random_intercept_limitation": {
+    "problem": "Phase 5B.3.3.6 proposed a random-intercept Linear Mixed Model (LMM) with Superblock as a random grouping factor (K=5 superblocks per workload). In experimental design and statistical theory, estimating variance components using Restricted Maximum Likelihood (REML) with fewer than 5-10 clusters produces severe small-sample bias, large standard errors on variance estimates, and frequently collapses to the boundary constraint (sigma^2_block = 0), invalidating standard Wald and Likelihood Ratio tests.",
+    "operational_solution": "Treat Superblock as a FIXED BLOCKING FACTOR in a fixed-effects model. With N=90 observations per workload, allocating 4 degrees of freedom to fixed superblock blocks leaves 78 residual degrees of freedom, guaranteeing numerically stable, exact F-tests without relying on asymptotic mixed-model approximations."
+  },
+  "experimental_and_observational_units": {
+    "experimental_unit": "A single run of a memory strategy within a specific sequence period slot, nested within a Williams sequence within a superblock.",
+    "observational_unit": "The measured kernel dispatch and execution latency (in microseconds or milliseconds) for that individual run.",
+    "experimental_hierarchy": "Workload (independent benchmark, 12 separate experiments) -> Superblock (5 blocks) -> Williams Sequence (6 sequences per superblock) -> Period / Position Slot (3 runs per sequence). Total runs per workload = 5 * 6 * 3 = 90 runs. Total runs across 12 workloads = 1,080 runs."
+  },
+  "operational_coding_rules": {
+    "period_coding": "Periods are strictly index-coded within each Williams sequence: Period 0 (first run in sequence), Period 1 (second run), Period 2 (third run).",
+    "lag1_carryover_coding": "Because sequences are separated by a 100 ms synchronization barrier, the first observation in every sequence (Period 0) has NO within-sequence predecessor and is explicitly coded as 'Baseline/None'. Period 1 receives the strategy executed in Period 0. Period 2 receives the strategy executed in Period 1. This 4-level parameterization cleanly isolates baseline performance from treatment-specific carryover.",
+    "superblock_coding": "Superblocks are indexed 1 through 5, representing sequential temporal execution blocks."
+  },
+  "interaction_testing_protocol": {
+    "strategy_by_period_interaction": {
+      "specification": "Test the Strategy_s * Period_p interaction term (df = 4) via an incremental F-test (Type III ANOVA).",
+      "decision_rule": "If p < 0.05, significant position-dependent treatment effects exist, indicating that strategy performance diverges across positions. The interaction must be reported and investigated.",
+      "primary_model_inclusion": "If non-significant (p >= 0.05), the main-effects model is retained for parsimony and primary treatment comparisons."
+    }
+  },
+  "model_diagnostics": {
+    "normality": "Shapiro-Wilk test on model residuals (alpha = 0.01). If severe non-normality is detected, report log-transformed latency model as a sensitivity analysis.",
+    "homoscedasticity": "Breusch-Pagan test across fitted values and Levene's test across strategies (alpha = 0.01). If heteroscedasticity is detected, compute robust HC3 standard errors.",
+    "multicollinearity": "Compute Generalized Variance Inflation Factors (GVIF) for all predictors; GVIF^(1/(2*df)) must remain < 2.0 to ensure Period and Lag-1 are not destructively collinear."
+  },
+  "missing_and_failed_run_policy": {
+    "balance_requirement": "The Williams Latin Square design relies strictly on orthogonality. A single missing run invalidates the balance of position and carryover factors.",
+    "operational_rule": "Missing-at-random (MAR) imputation is strictly prohibited. Any execution failure within a sequence mandates the abort and restart of that superblock under the failure policy."
+  }
+}

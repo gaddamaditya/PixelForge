@@ -1,0 +1,53 @@
+{
+  "phase": "Phase 5B.3.3.5",
+  "description": "Phase 5B.4 Experimental Design Terminology Correction & Counterbalancing Specification",
+  "design_classification_and_verification": {
+    "proper_terminology": "Williams Crossover Design for Three Treatments (Two Orthogonal Latin Squares)",
+    "williams_structure_verification": {
+      "v_treatments": 3,
+      "rule": "For an odd number of treatments (v = 3), a single Latin Square cannot balance first-order carryover. A Williams design combines two orthogonal Latin Squares (2 * v = 6 sequences) to balance both position and immediate residual carryover.",
+      "the_six_sequences": [
+        [
+          "persistent",
+          "host_backed",
+          "coarse_grain_svm"
+        ],
+        [
+          "host_backed",
+          "coarse_grain_svm",
+          "persistent"
+        ],
+        [
+          "coarse_grain_svm",
+          "persistent",
+          "host_backed"
+        ],
+        [
+          "persistent",
+          "coarse_grain_svm",
+          "host_backed"
+        ],
+        [
+          "coarse_grain_svm",
+          "host_backed",
+          "persistent"
+        ],
+        [
+          "host_backed",
+          "persistent",
+          "coarse_grain_svm"
+        ]
+      ],
+      "position_balance": "Each of the 3 strategies appears exactly 2 times in Position 0, 2 times in Position 1, and 2 times in Position 2 across the 6 sequences.",
+      "transition_balance": "Each of the 6 directed pairs (P->H, H->S, S->P, P->S, S->H, H->P) occurs exactly 2 times across the 12 within-sequence transitions."
+    }
+  },
+  "protocol_specifications": {
+    "sequence_allocation_and_replication": "Repetitions must be executed in exact integer multiples of 6 (e.g., 30 repetitions = 5 complete Williams superblocks). Incomplete cycles are strictly prohibited.",
+    "statistical_modeling_of_period_and_carryover": "Data analysis must specify a linear mixed-effects model or repeated-measures ANOVA incorporating fixed effects for Strategy, Period (Position), and Lag-1 Residual Carryover, with Block as a random effect.",
+    "physical_carryover_and_thermal_limitations": {
+      "crucial_distinction": "Counterbalancing balances residual carryover mathematically across treatments; it does NOT physically reset thermal state or guarantee the absence of carryover.",
+      "thermal_drift_control": "If a GPU heats up or throttles during execution, counterbalancing distributes the penalty equally across strategies, preventing bias, but does not eliminate thermal degradation. Physical cooldowns (e.g. deterministic 100 ms idle interval + clFinish()) and thermal sensor telemetry are mandatory."
+    }
+  }
+}

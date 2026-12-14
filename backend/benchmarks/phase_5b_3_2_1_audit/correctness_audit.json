@@ -1,0 +1,13 @@
+{
+  "total_evaluations": 1080,
+  "passed_evaluations": 1080,
+  "failed_evaluations": 0,
+  "validation_scope": "EVERY_MEASURED_REPETITION (100% of 1080 samples)",
+  "reference_implementation_used_in_benchmark": "GPU_PERSISTENT_BUFFER",
+  "reference_implementation_finding": "The benchmark worker script (phase_5b_3_2_worker.py:283-294) generated the reference output using the GPU Persistent Buffer path (engine.<kernel>(..., buffer_strategy='persistent')), and asserted max_ae == 0.0 against Host-Backed and SVM on every measured repetition. While agreement among all three GPU strategies was 100% exact (MaxAE = 0.0 across all 1080 runs), the online worker did NOT re-evaluate against the CPU scalar reference during benchmark loops. Independent CPU vs GPU parity was verified separately during the Phase 5B.3.1.1 pre-benchmark gate (test_phase_5b_3_svm_prototype.py:test_svm_original_grayscale_parity_and_rounding).",
+  "max_ae_summary": {
+    "min_max_ae": 0.0,
+    "max_max_ae": 0.0,
+    "all_gpu_parity_exact": true
+  }
+}

@@ -1,0 +1,13 @@
+# PixelForge — Complete Runtime & Research Dependencies
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+sqlalchemy==2.0.29
+pydantic==2.6.4
+python-multipart==0.0.9
+aiofiles==23.2.1
+fpdf2==2.7.8
+matplotlib==3.8.4
+numpy>=1.24.0
+pyopencl>=2022.1
+pillow>=9.0.0
+scipy>=1.10.0

@@ -1,0 +1,68 @@
+{
+  "phase": "Phase 5B.3.3.3",
+  "description": "Audit of Historical Parity Claims & Two One-Sided Tests (TOST) Equivalence Evaluation",
+  "mandate": "Review all previous statements describing WL08, WL09 and WL10 as parity or statistically indistinguishable. Replace with: 'NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED.'",
+  "methodological_fallacy_identified": {
+    "principle": "Absence of evidence is not evidence of absence.",
+    "explanation": "In standard null-hypothesis significance testing (NHST), failing to reject H0 (p > 0.05) merely indicates that the data are not sufficiently inconsistent with H0; it does not demonstrate that H0 is true or that performance is equivalent. Demonstrating equivalence requires formal Equivalence Testing (e.g. TOST) against a prespecified equivalence margin."
+  },
+  "tost_equivalence_evaluation": {
+    "prespecified_margins": {
+      "strict_performance_margin_5_pct": {
+        "lower_rom": 0.95,
+        "upper_rom": 1.05,
+        "description": "+/- 5% difference in median execution latency."
+      },
+      "relaxed_performance_margin_10_pct": {
+        "lower_rom": 0.9,
+        "upper_rom": 1.1,
+        "description": "+/- 10% difference in median execution latency."
+      }
+    },
+    "div2k_workloads_evaluation": {
+      "WL08_color_conversion": {
+        "ratio_of_medians": 1.0311860442452003,
+        "bootstrap_90_ci": [
+          0.8898977971415775,
+          1.095242753268773
+        ],
+        "bootstrap_95_ci": [
+          0.8654742048657041,
+          1.1096816144539143
+        ],
+        "falls_within_5_pct_margin": false,
+        "falls_within_10_pct_margin": false,
+        "equivalence_verdict": "EQUIVALENCE NOT ESTABLISHED (CI [0.8655, 1.1097] spans -13.4% to +11.0%, exceeding both margins)."
+      },
+      "WL09_gamma_correction": {
+        "ratio_of_medians": 1.0194605066189204,
+        "bootstrap_95_ci": [
+          0.9700436440616527,
+          1.1067663753491306
+        ],
+        "falls_within_5_pct_margin": false,
+        "falls_within_10_pct_margin": false,
+        "equivalence_verdict": "EQUIVALENCE NOT ESTABLISHED (CI [0.9700, 1.1068] exceeds the +10% upper margin).",
+        "bootstrap_90_ci": [
+          0.9779454987481404,
+          1.0920743274421194
+        ]
+      },
+      "WL10_gaussian_blur": {
+        "ratio_of_medians": 1.0399442132101375,
+        "bootstrap_95_ci": [
+          0.9820149609566234,
+          1.1024464038552815
+        ],
+        "falls_within_5_pct_margin": false,
+        "falls_within_10_pct_margin": false,
+        "equivalence_verdict": "EQUIVALENCE NOT ESTABLISHED (CI [0.9820, 1.1024] exceeds the +10% upper margin).",
+        "bootstrap_90_ci": [
+          0.9937611408199644,
+          1.092404610848003
+        ]
+      }
+    }
+  },
+  "authoritative_conclusion": "Equivalence has not been demonstrated for WL08, WL09, or WL10 under either a 5% or 10% practical performance margin. Historical claims of 'parity' are formally retracted from the authoritative baseline and replaced with: 'NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED.'"
+}

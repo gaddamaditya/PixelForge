@@ -1,0 +1,333 @@
+{
+  "phase": "Phase 5B.3.3.3",
+  "description": "Comprehensive 12-Workload Paired Statistical Recalculation & Validation",
+  "dataset": "PixelForge Phase 5B.3.2 (1,080 measured repetitions, 360 blocks of 3 strategies)",
+  "sign_convention": "Persistent - SVM. Positive values indicate SVM has lower latency. Negative values indicate Persistent has lower latency.",
+  "evaluation_standard": "Two-sided Non-parametric Paired Permutation Test & Bootstrap Percentile CI, corrected via step-down Holm-Bonferroni (m = 12).",
+  "workload_validations": [
+    {
+      "workload_id": "WL00",
+      "workload_idx": 0,
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 0.69045,
+      "median_svm_latency_ms": 0.7035499999999999,
+      "ratio_of_medians": 0.981380143557672,
+      "median_of_paired_ratios": 1.0428620135749596,
+      "median_paired_difference_ms": 0.029799999999999993,
+      "mean_paired_difference_ms": 0.06519666666666668,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.9308914007726429,
+        1.1316531255181563
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        0.0018290000000000066,
+        0.13404033333333334
+      ],
+      "nominal_p_permutation": 0.06983,
+      "holm_adjusted_p_permutation": 0.55864,
+      "nominal_p_bootstrap_rom": 0.9246,
+      "holm_adjusted_p_bootstrap_rom": 1.0,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL01",
+      "workload_idx": 1,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 1.22235,
+      "median_svm_latency_ms": 1.2517,
+      "ratio_of_medians": 0.9765518894303747,
+      "median_of_paired_ratios": 0.9671540437848432,
+      "median_paired_difference_ms": -0.04709999999999992,
+      "mean_paired_difference_ms": -0.023950000000000006,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.820532157085942,
+        1.0814846983492106
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.1432874166666667,
+        0.10488674999999993
+      ],
+      "nominal_p_permutation": 0.71787,
+      "holm_adjusted_p_permutation": 1.0,
+      "nominal_p_bootstrap_rom": 0.4384,
+      "holm_adjusted_p_bootstrap_rom": 1.0,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL02",
+      "workload_idx": 2,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 1.63575,
+      "median_svm_latency_ms": 1.3722,
+      "ratio_of_medians": 1.1920638390905116,
+      "median_of_paired_ratios": 1.2047004885104768,
+      "median_paired_difference_ms": 0.29769999999999996,
+      "mean_paired_difference_ms": 0.24933333333333335,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        1.037643703060641,
+        1.3605747642568478
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        0.11448016666666667,
+        0.38318725
+      ],
+      "nominal_p_permutation": 0.00146,
+      "holm_adjusted_p_permutation": 0.016059999999999998,
+      "nominal_p_bootstrap_rom": 0.0132,
+      "holm_adjusted_p_bootstrap_rom": 0.1188,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED (DISCREPANT ACROSS METRICS). EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL03",
+      "workload_idx": 3,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 1.4845,
+      "median_svm_latency_ms": 1.6725,
+      "ratio_of_medians": 0.8875934230194319,
+      "median_of_paired_ratios": 1.0117030219932017,
+      "median_paired_difference_ms": 0.017299999999999982,
+      "mean_paired_difference_ms": -0.08076333333333333,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.8049522154648132,
+        1.0921220516933396
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.21717883333333332,
+        0.04776125
+      ],
+      "nominal_p_permutation": 0.25471,
+      "holm_adjusted_p_permutation": 1.0,
+      "nominal_p_bootstrap_rom": 0.386,
+      "holm_adjusted_p_bootstrap_rom": 1.0,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL04",
+      "workload_idx": 4,
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 1.41195,
+      "median_svm_latency_ms": 1.6901000000000002,
+      "ratio_of_medians": 0.8354239394118691,
+      "median_of_paired_ratios": 0.8485720894834001,
+      "median_paired_difference_ms": -0.2502500000000001,
+      "mean_paired_difference_ms": -0.24296666666666666,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.769988743785313,
+        0.9399374900914583
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.3839001666666667,
+        -0.10871258333333335
+      ],
+      "nominal_p_permutation": 0.00165,
+      "holm_adjusted_p_permutation": 0.0165,
+      "nominal_p_bootstrap_rom": 0.004,
+      "holm_adjusted_p_bootstrap_rom": 0.04,
+      "authoritative_interpretation": "STATISTICALLY SIGNIFICANT DIFFERENCE (PERSISTENT FASTER)"
+    },
+    {
+      "workload_id": "WL05",
+      "workload_idx": 5,
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 2.0838,
+      "median_svm_latency_ms": 2.4290000000000003,
+      "ratio_of_medians": 0.8578839028406752,
+      "median_of_paired_ratios": 0.8687085592245769,
+      "median_paired_difference_ms": -0.3205000000000001,
+      "mean_paired_difference_ms": 0.6642166666666667,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.7570507214691736,
+        0.9671800318640468
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.4103109166666667,
+        2.630528416666666
+      ],
+      "nominal_p_permutation": 0.99342,
+      "holm_adjusted_p_permutation": 1.0,
+      "nominal_p_bootstrap_rom": 0.018,
+      "holm_adjusted_p_bootstrap_rom": 0.144,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL06",
+      "workload_idx": 6,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 2.66395,
+      "median_svm_latency_ms": 3.1951,
+      "ratio_of_medians": 0.8337610716409501,
+      "median_of_paired_ratios": 0.8644308758111049,
+      "median_paired_difference_ms": -0.48915,
+      "mean_paired_difference_ms": -0.39038,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.7623004024406076,
+        0.92291280148423
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.6423678333333334,
+        -0.11148908333333328
+      ],
+      "nominal_p_permutation": 0.00883,
+      "holm_adjusted_p_permutation": 0.07947,
+      "nominal_p_bootstrap_rom": 0.0008,
+      "holm_adjusted_p_bootstrap_rom": 0.009600000000000001,
+      "authoritative_interpretation": "STATISTICALLY SIGNIFICANT DIFFERENCE (PERSISTENT FASTER IN RATIO-OF-MEDIANS; INCONCLUSIVE IN MEAN DIFFERENCE)"
+    },
+    {
+      "workload_id": "WL07",
+      "workload_idx": 7,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 3.2352499999999997,
+      "median_svm_latency_ms": 3.53855,
+      "ratio_of_medians": 0.9142869254355597,
+      "median_of_paired_ratios": 0.9535670266845756,
+      "median_paired_difference_ms": -0.16924999999999968,
+      "mean_paired_difference_ms": -0.3234933333333333,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.8493115829351731,
+        1.028026370266569
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.7221219166666664,
+        -0.005322416666666659
+      ],
+      "nominal_p_permutation": 0.07672,
+      "holm_adjusted_p_permutation": 0.55864,
+      "nominal_p_bootstrap_rom": 0.1568,
+      "holm_adjusted_p_bootstrap_rom": 0.9590000000000001,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL08",
+      "workload_idx": 8,
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 4.76145,
+      "median_svm_latency_ms": 4.61745,
+      "ratio_of_medians": 1.0311860442452003,
+      "median_of_paired_ratios": 0.972357530997183,
+      "median_paired_difference_ms": -0.10149999999999992,
+      "mean_paired_difference_ms": -0.5745433333333333,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.8654742048657041,
+        1.1096816144539143
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -1.5064121666666666,
+        0.10387108333333293
+      ],
+      "nominal_p_permutation": 0.1793,
+      "holm_adjusted_p_permutation": 1.0,
+      "nominal_p_bootstrap_rom": 0.8124,
+      "holm_adjusted_p_bootstrap_rom": 1.0,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL09",
+      "workload_idx": 9,
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 6.946400000000001,
+      "median_svm_latency_ms": 6.8138000000000005,
+      "ratio_of_medians": 1.0194605066189204,
+      "median_of_paired_ratios": 1.0060921029801766,
+      "median_paired_difference_ms": 0.039899999999999824,
+      "mean_paired_difference_ms": 0.22922666666666672,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.9700436440616527,
+        1.1067663753491306
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.18432666666666658,
+        0.6419079999999999
+      ],
+      "nominal_p_permutation": 0.30688,
+      "holm_adjusted_p_permutation": 1.0,
+      "nominal_p_bootstrap_rom": 0.4304,
+      "holm_adjusted_p_bootstrap_rom": 1.0,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL10",
+      "workload_idx": 10,
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 11.9305,
+      "median_svm_latency_ms": 11.47225,
+      "ratio_of_medians": 1.0399442132101375,
+      "median_of_paired_ratios": 1.0256476211144563,
+      "median_paired_difference_ms": 0.29985000000000017,
+      "mean_paired_difference_ms": 0.0044900000000000755,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        0.9820149609566234,
+        1.1024464038552815
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        -0.7712856666666662,
+        0.61832625
+      ],
+      "nominal_p_permutation": 0.99292,
+      "holm_adjusted_p_permutation": 1.0,
+      "nominal_p_bootstrap_rom": 0.137,
+      "holm_adjusted_p_bootstrap_rom": 0.9590000000000001,
+      "authoritative_interpretation": "NO STATISTICALLY SIGNIFICANT DIFFERENCE DETECTED. EQUIVALENCE HAS NOT BEEN ESTABLISHED."
+    },
+    {
+      "workload_id": "WL11",
+      "workload_idx": 11,
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "valid_pairs_count": 30,
+      "median_persistent_latency_ms": 14.09715,
+      "median_svm_latency_ms": 13.5091,
+      "ratio_of_medians": 1.04352991687085,
+      "median_of_paired_ratios": 1.0422578178369801,
+      "median_paired_difference_ms": 0.5999499999999989,
+      "mean_paired_difference_ms": 0.72931,
+      "sign_convention": "Persistent latency - SVM latency. Positive => SVM faster; Negative => Persistent faster.",
+      "bootstrap_rom_95_ci": [
+        1.0223932689453004,
+        1.0767594283051585
+      ],
+      "bootstrap_mean_diff_95_ci": [
+        0.3684062499999998,
+        1.087594333333333
+      ],
+      "nominal_p_permutation": 0.00029,
+      "holm_adjusted_p_permutation": 0.00348,
+      "nominal_p_bootstrap_rom": 0.0018,
+      "holm_adjusted_p_bootstrap_rom": 0.019799999999999998,
+      "authoritative_interpretation": "STATISTICALLY SIGNIFICANT DIFFERENCE (SVM FASTER)"
+    }
+  ]
+}

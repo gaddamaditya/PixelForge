@@ -1,0 +1,338 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.7",
+    "type": "bootstrap_equivalence_reconciliation",
+    "date": "2026-11-22",
+    "estimand": "Ratio of Sample Medians: theta = Median(Persistent) / Median(SVMCoarse)",
+    "resampling_unit": "Paired repetition block index i in {0, ..., 29} sampled with replacement",
+    "bootstrap_replicates": 10000,
+    "seed_formula": "42 + workload_index",
+    "quantile_method": "numpy.percentile with default linear interpolation",
+    "criteria_evaluated": {
+      "5_percent_margin": "Strict containment of 90% Percentile CI in (0.95, 1.05)",
+      "10_percent_margin": "Strict containment of 90% Percentile CI in (0.90, 1.10)"
+    }
+  },
+  "methodological_nature_and_duality": {
+    "classification": "Interval-Based Exploratory Equivalence Criterion (Confidence Interval Containment Approach)",
+    "mathematical_duality": "Testing whether the uncentered bootstrap 90% percentile CI [q_0.05, q_0.95] is strictly contained in [theta_L, theta_U] is mathematically dual to testing whether both empirical tail probabilities P(theta* <= theta_L) < 0.05 and P(theta* >= theta_U) < 0.05. Minor boundary discrepancies can occur in finite discrete samples due to linear interpolation in numpy.percentile.",
+    "distinction_from_formal_tost": "This approach is NOT formal Neyman-Pearson Two One-Sided Tests (TOST). Classical TOST evaluates test statistics under composite null hypotheses (H01: theta <= theta_L and H02: theta >= theta_U). The percentile bootstrap interval containment procedure does not enforce null-hypothesis constraints and is inherently an exploratory interval procedure.",
+    "small_sample_limitations": "With n=30 paired observations, the percentile bootstrap for the ratio of medians is non-pivotal and approximate. Confidence interval coverage can deviate from nominal 90% if the underlying latency distributions are skewed, multimodal, or exhibit heavy-tailed outliers.",
+    "exploratory_margin_designation": "Both the +/-5% and +/-10% equivalence margins were selected post-hoc and must be interpreted as exploratory engineering thresholds rather than confirmatory clinical or regulatory standards.",
+    "terminology_enforcement": "Workloads that fail the containment criterion must be classified strictly as 'EQUIVALENCE NOT ESTABLISHED'. They must NEVER be labeled 'non-equivalent', because failing to establish equivalence does not demonstrate the existence of a true performance difference."
+  },
+  "equivalence_count_summary": {
+    "total_workloads": 12,
+    "workloads_meeting_pm_5pct": 0,
+    "workloads_meeting_pm_10pct": 3,
+    "workloads_failing_pm_10pct": 9,
+    "equivalent_workload_ids_10pct": [
+      "WL09",
+      "WL10",
+      "WL11"
+    ],
+    "reconciliation_note": "Phase 5B.3.3.4 executive summary claimed 'only two workloads meet +/-10% equivalence' while its detailed register marked three (WL09, WL10, WL11). This reconciliation confirms that exactly 3 workloads satisfy the +/-10% interval containment criterion. WL11 meets the equivalence criterion despite also exhibiting a statistically significant difference in the permutation test because its entire 90% CI [1.0262, 1.0728] lies strictly inside (0.90, 1.10)."
+  },
+  "workload_reconciliation_table": [
+    {
+      "workload_index": 0,
+      "workload_id": "WL00",
+      "workload_name": "color_conversion",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 0.981380143557672,
+      "ci_90_lower": 0.940444886646294,
+      "ci_90_upper": 1.1020153231179215,
+      "ci_95_lower": 0.9308914007726429,
+      "ci_95_upper": 1.1316531255181563,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.1043,
+        "p_ge_105": 0.1551,
+        "max_tail": 0.1551
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.0041,
+        "p_ge_110": 0.0505,
+        "max_tail": 0.0505
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 1,
+      "workload_id": "WL01",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 0.9765518894303747,
+      "ci_90_lower": 0.8416642999147969,
+      "ci_90_upper": 1.0575920528713927,
+      "ci_95_lower": 0.820532157085942,
+      "ci_95_upper": 1.0814846983492106,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.428,
+        "p_ge_105": 0.064,
+        "max_tail": 0.428
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.2253,
+        "p_ge_110": 0.016,
+        "max_tail": 0.2253
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 2,
+      "workload_id": "WL02",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 1.1920638390905116,
+      "ci_90_lower": 1.0577644145737533,
+      "ci_90_upper": 1.329076064990704,
+      "ci_95_lower": 1.037643703060641,
+      "ci_95_upper": 1.3605747642568478,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.0002,
+        "p_ge_105": 0.9615,
+        "max_tail": 0.9615
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.0,
+        "p_ge_110": 0.8494,
+        "max_tail": 0.8494
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 3,
+      "workload_id": "WL03",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Synthetic 256x256",
+      "ratio_of_medians": 0.8875934230194319,
+      "ci_90_lower": 0.8267981736550365,
+      "ci_90_upper": 1.068227082946542,
+      "ci_95_lower": 0.8049522154648132,
+      "ci_95_upper": 1.0921220516933396,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.6994,
+        "p_ge_105": 0.0793,
+        "max_tail": 0.6994
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.4456,
+        "p_ge_110": 0.0204,
+        "max_tail": 0.4456
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 4,
+      "workload_id": "WL04",
+      "workload_name": "color_conversion",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.8354239394118691,
+      "ci_90_lower": 0.7811963789124903,
+      "ci_90_upper": 0.9193810297067534,
+      "ci_95_lower": 0.769988743785313,
+      "ci_95_upper": 0.9399374900914583,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.9832,
+        "p_ge_105": 0.0003,
+        "max_tail": 0.9832
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.9011,
+        "p_ge_110": 0.0,
+        "max_tail": 0.9011
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 5,
+      "workload_id": "WL05",
+      "workload_name": "gamma_correction",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.8578839028406752,
+      "ci_90_lower": 0.7601036836917234,
+      "ci_90_upper": 0.943014406088611,
+      "ci_95_lower": 0.7570507214691736,
+      "ci_95_upper": 0.9671800318640468,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.9595,
+        "p_ge_105": 0.0024,
+        "max_tail": 0.9595
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.7968,
+        "p_ge_110": 0.0002,
+        "max_tail": 0.7968
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 6,
+      "workload_id": "WL06",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.8337610716409501,
+      "ci_90_lower": 0.7764224174699309,
+      "ci_90_upper": 0.9048556223824669,
+      "ci_95_lower": 0.7623004024406076,
+      "ci_95_upper": 0.92291280148423,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.9938,
+        "p_ge_105": 0.0,
+        "max_tail": 0.9938
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.9389,
+        "p_ge_110": 0.0,
+        "max_tail": 0.9389
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 7,
+      "workload_id": "WL07",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "Kodak 768x512",
+      "ratio_of_medians": 0.9142869254355597,
+      "ci_90_lower": 0.8625246180228423,
+      "ci_90_upper": 1.0100300189218796,
+      "ci_95_lower": 0.8493115829351731,
+      "ci_95_upper": 1.028026370266569,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.7272,
+        "p_ge_105": 0.0096,
+        "max_tail": 0.7272
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.2717,
+        "p_ge_110": 0.0014,
+        "max_tail": 0.2717
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 8,
+      "workload_id": "WL08",
+      "workload_name": "color_conversion",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.0311860442452003,
+      "ci_90_lower": 0.8898977971415775,
+      "ci_90_upper": 1.095242753268773,
+      "ci_95_lower": 0.8654742048657041,
+      "ci_95_upper": 1.1096816144539143,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.2209,
+        "p_ge_105": 0.2659,
+        "max_tail": 0.2659
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.0683,
+        "p_ge_110": 0.0395,
+        "max_tail": 0.0683
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": false,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENCE NOT ESTABLISHED"
+    },
+    {
+      "workload_index": 9,
+      "workload_id": "WL09",
+      "workload_name": "gamma_correction",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.0194605066189204,
+      "ci_90_lower": 0.9779454987481404,
+      "ci_90_upper": 1.0920743274421194,
+      "ci_95_lower": 0.9700436440616527,
+      "ci_95_upper": 1.1067663753491306,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.0035,
+        "p_ge_105": 0.2462,
+        "max_tail": 0.2462
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.0,
+        "p_ge_110": 0.0367,
+        "max_tail": 0.0367
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": true,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENT (EXPLORATORY)"
+    },
+    {
+      "workload_index": 10,
+      "workload_id": "WL10",
+      "workload_name": "gaussian_blur",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.0399442132101375,
+      "ci_90_lower": 0.9937611408199644,
+      "ci_90_upper": 1.092404610848003,
+      "ci_95_lower": 0.9820149609566234,
+      "ci_95_upper": 1.1024464038552815,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.0004,
+        "p_ge_105": 0.3971,
+        "max_tail": 0.3971
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.0,
+        "p_ge_110": 0.0314,
+        "max_tail": 0.0314
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": true,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENT (EXPLORATORY)"
+    },
+    {
+      "workload_index": 11,
+      "workload_id": "WL11",
+      "workload_name": "bilateral_filter",
+      "target_resolution": "DIV2K 2040x1356",
+      "ratio_of_medians": 1.04352991687085,
+      "ci_90_lower": 1.0262100652569586,
+      "ci_90_upper": 1.0727473871805715,
+      "ci_95_lower": 1.0223932689453004,
+      "ci_95_upper": 1.0767594283051585,
+      "empirical_tails_5pct": {
+        "p_le_095": 0.0,
+        "p_ge_105": 0.431,
+        "max_tail": 0.431
+      },
+      "empirical_tails_10pct": {
+        "p_le_090": 0.0,
+        "p_ge_110": 0.0003,
+        "max_tail": 0.0003
+      },
+      "contained_in_pm_5pct": false,
+      "contained_in_pm_10pct": true,
+      "status_5pct": "EQUIVALENCE NOT ESTABLISHED",
+      "status_10pct": "EQUIVALENT (EXPLORATORY)"
+    }
+  ]
+}

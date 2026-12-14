@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.7",
+    "type": "phase_5b_4_sequence_allocation_validation",
+    "date": "2026-11-22",
+    "design_type": "Williams Crossover Design for 3 Treatments (p=3, m=6)",
+    "validation_verdict": "MATHEMATICALLY VALID AND PERFECTLY BALANCED"
+  },
+  "sequences": [
+    {
+      "seq_id": 1,
+      "order": [
+        "P",
+        "H",
+        "S"
+      ]
+    },
+    {
+      "seq_id": 2,
+      "order": [
+        "H",
+        "S",
+        "P"
+      ]
+    },
+    {
+      "seq_id": 3,
+      "order": [
+        "S",
+        "P",
+        "H"
+      ]
+    },
+    {
+      "seq_id": 4,
+      "order": [
+        "P",
+        "S",
+        "H"
+      ]
+    },
+    {
+      "seq_id": 5,
+      "order": [
+        "S",
+        "H",
+        "P"
+      ]
+    },
+    {
+      "seq_id": 6,
+      "order": [
+        "H",
+        "P",
+        "S"
+      ]
+    }
+  ],
+  "mathematical_proof": {
+    "position_balance": {
+      "property": "Uniform distribution across position periods (Periods 0, 1, 2)",
+      "verification": {
+        "P": [
+          2,
+          2,
+          2
+        ],
+        "H": [
+          2,
+          2,
+          2
+        ],
+        "S": [
+          2,
+          2,
+          2
+        ]
+      },
+      "proof_statement": "Each strategy (Persistent, HostPinned, SVMCoarse) appears exactly 2 times in Period 0, exactly 2 times in Period 1, and exactly 2 times in Period 2 across the 6 sequences."
+    },
+    "transition_balance": {
+      "property": "Uniform distribution of first-order directed carryover transitions",
+      "verification": {
+        "P->H": 2,
+        "P->S": 2,
+        "H->P": 2,
+        "H->S": 2,
+        "S->P": 2,
+        "S->H": 2
+      },
+      "proof_statement": "Each of the 6 directed transitions (P->H, H->P, H->S, S->H, S->P, P->S) appears exactly 2 times across the 6 sequences."
+    }
+  },
+  "superblock_and_workload_architecture": {
+    "superblocks_per_workload": 5,
+    "sequences_per_superblock": 6,
+    "runs_per_sequence": 3,
+    "runs_per_superblock": 18,
+    "total_runs_per_workload": 90,
+    "total_runs_12_workloads": 1080
+  },
+  "sequence_order_randomization_protocol": {
+    "rule": "In each superblock, the 6 Williams sequences are executed in a randomized order drawn without replacement.",
+    "prng_specification": "numpy.random.RandomState",
+    "seed_formula": "seed = 5000 + (workload_index * 10) + superblock_index",
+    "audit_logging": "The exact randomized sequence order for every superblock must be pre-generated, logged in the superblock execution plan, and recorded in the audit trail."
+  },
+  "physical_hardware_carryover_realities": {
+    "distinction": "Mathematical counterbalancing vs. Physical state reset",
+    "limitations": [
+      "Williams counterbalancing statistically balances the assignment of treatments across position slots and preceding treatments, enabling the statistical model to separate direct treatment effects from first-order carryover.",
+      "Counterbalancing DOES NOT physically reset GPU thermal state, dynamic voltage/frequency scaling (DVFS), or memory cache hierarchies.",
+      "Thermal throttling, clock governor shifts, and L2 cache residency remain physically active. The 100 ms inter-run delay and explicit clFinish() reduce transient queuing, but do not guarantee physical thermal or cache reset.",
+      "Therefore, carryover effects are statistically modeled and controlled, not physically eliminated."
+    ]
+  }
+}

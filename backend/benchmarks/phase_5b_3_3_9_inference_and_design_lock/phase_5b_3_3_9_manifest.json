@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.9",
+    "type": "phase_manifest",
+    "date": "2026-11-22",
+    "status": "READY FOR USER DECISION",
+    "database_verification": {
+      "path": "backend/pixelforge.db",
+      "bytes": 311296,
+      "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+      "status": "BIT_FOR_BIT_IMMUTABLE"
+    }
+  },
+  "files": {
+    "PHASE_5B_3_3_9_FINAL_REPORT.md": {
+      "bytes": 22966,
+      "sha256": "8981cc17a2f8ccb0cd1cf43f9bb6ff657990b76775eeceec60923f529de3a1e6"
+    },
+    "phase_5b_4_inference_specification.json": {
+      "bytes": 4806,
+      "sha256": "a781613b4c64476949026edf8316e56600ea1cd265691092f802b9c2c202ca8d"
+    },
+    "phase_5b_4_design_matrix_verification.json": {
+      "bytes": 5062,
+      "sha256": "38f94d3f6764fe34bc298e674ac0e83f906f3930baa5a072ae335030460e5e99"
+    },
+    "phase_5b_4_randomization_reconciliation.json": {
+      "bytes": 11142,
+      "sha256": "3d23f67ad43574c9e942ec6af69af5c39554b23db1878f01a804c506dc7a36aa"
+    },
+    "phase_5b_4_failure_retry_policy_review.json": {
+      "bytes": 2922,
+      "sha256": "2453e3b1c813cf3ffb9aa967196ad7045503ea3ec00807aa5b4c5701af42a314"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.9",
+    "type": "failure_retry_policy_review",
+    "date": "2026-11-22"
+  },
+  "policy_elements": {
+    "superblock_abort_and_restart": {
+      "status": "PREVIOUSLY APPROVED REQUIREMENT (Phase 5B.3.3.6)",
+      "operational_rule": "If any run within a sequence or superblock fails (OpenCL runtime error, timeout > 10s, map fault, segfault), the entire superblock is immediately aborted. All partial data from that superblock is quarantined and discarded from primary analysis.",
+      "justification": "Preserves orthogonal counterbalancing. Retaining partial sequences breaks position and transition balance, introducing selective retention bias."
+    },
+    "max_two_retries_per_superblock": {
+      "status": "PROPOSAL PENDING USER APPROVAL (First introduced Phase 5B.3.3.7)",
+      "operational_rule": "Each superblock is permitted at most 2 retry attempts (3 attempts total). Exceeding 2 retries triggers immediate workload termination.",
+      "justification": "Prevents infinite loops if a specific memory layout or kernel configuration causes reproducible driver allocation faults."
+    },
+    "max_five_total_retries_per_workload": {
+      "status": "PROPOSAL PENDING USER APPROVAL (First introduced Phase 5B.3.3.7)",
+      "operational_rule": "A workload benchmark is permitted at most 5 cumulative retries across all 5 superblocks. Exceeding 5 retries terminates the workload.",
+      "justification": "Protects system stability. Repeated driver crashes across multiple blocks indicate hardware or kernel instability."
+    },
+    "five_second_stabilization_pause": {
+      "status": "PROPOSAL PENDING USER APPROVAL (First introduced Phase 5B.3.3.7)",
+      "operational_rule": "Following an abort, release all OpenCL queues, buffers, and SVM pointers, then enforce a mandatory 5.0-second hardware stabilization pause before restarting.",
+      "justification": "Allows OS kernel graphics drivers and PCIe bus controllers to reclaim leaked pages and clear hardware interrupt queues after abnormal crash."
+    }
+  },
+  "operational_definitions": {
+    "retention_of_partial_attempts": "All aborted and failed runs are written to execution_audit_log.json with status 'ABORTED' or 'FAILED', timestamps, attempt counters, and error stack traces. They are NEVER deleted, overwritten, or pooled into the primary statistical dataset.",
+    "restarted_block_identification": "Restarted superblocks retain the same superblock_index (1 to 5) with attempt_index incremented (attempt 2 or 3).",
+    "accounting_toward_repetition_quota": "Aborted and failed runs DO NOT count toward the planned 30 completed repetitions (5 superblocks x 6 sequences = 30). Only successfully completed superblocks count toward the quota.",
+    "terminal_failure_action": "Exceeding retry limits halts execution with status 'EXPERIMENT_ABORTED_HARDWARE_UNSTABLE'."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "phase": "Phase 5B.3.3.3",
+  "description": "Forensic Audit of Phase 5B.3.2 Execution-Order Design and Experimental Limitations",
+  "design_classification": "Unconstrained Pseudo-Random Block Permutation",
+  "empirical_evidence": {
+    "overall_position_frequencies_across_360_blocks": {
+      "persistent": {
+        "pos_0": 122,
+        "pos_1": 114,
+        "pos_2": 124,
+        "total": 360
+      },
+      "host_backed": {
+        "pos_0": 108,
+        "pos_1": 122,
+        "pos_2": 130,
+        "total": 360
+      },
+      "coarse_grain_svm": {
+        "pos_0": 130,
+        "pos_1": 124,
+        "pos_2": 106,
+        "total": 360
+      }
+    },
+    "within_block_transitions_720_total": {
+      "coarse_grain_svm_to_host_backed": 128,
+      "coarse_grain_svm_to_persistent": 126,
+      "host_backed_to_coarse_grain_svm": 118,
+      "host_backed_to_persistent": 112,
+      "persistent_to_coarse_grain_svm": 112,
+      "persistent_to_host_backed": 124
+    },
+    "cross_block_transitions_348_total": {
+      "coarse_grain_svm_to_coarse_grain_svm": 33,
+      "coarse_grain_svm_to_host_backed": 30,
+      "coarse_grain_svm_to_persistent": 40,
+      "host_backed_to_coarse_grain_svm": 49,
+      "host_backed_to_host_backed": 37,
+      "host_backed_to_persistent": 40,
+      "persistent_to_coarse_grain_svm": 42,
+      "persistent_to_host_backed": 38,
+      "persistent_to_persistent": 39
+    },
+    "back_to_back_same_strategy_transitions": {
+      "persistent_to_persistent": 39,
+      "host_backed_to_host_backed": 37,
+      "coarse_grain_svm_to_coarse_grain_svm": 33,
+      "total_same_strategy_runs": 109,
+      "pct_of_cross_block_transitions": 31.321839080459768
+    }
+  },
+  "methodological_evaluation": {
+    "four_distinct_experimental_concepts": {
+      "1_randomization": "Randomization decorrelates assignment from systematic external temporal confounding across infinite trials. In small finite samples (N=30 blocks), unconstrained randomization does NOT guarantee balanced position or transition distributions.",
+      "2_pairing": "Pairing groups measurements into blocks executed under temporally proximal conditions, reducing inter-block variance. Pairing was successfully achieved in Phase 5B.3.2 (30 distinct blocks of 3 strategies).",
+      "3_position_balance": "Position balance ensures each strategy occupies early, middle, and late slots with equal frequency. In Phase 5B.3.2, position balance was violated (e.g. Host-Backed in Pos 0 only 108 times vs 130 times in Pos 2; WL03 Host-Backed in Pos 0 only 2 times vs 18 times in Pos 2).",
+      "4_carryover_control": "Carryover control ensures residual hardware state (L2/L3 cache lines, command queue depth, memory controller buffers, thermal build-up) from strategy K does not systematically bias strategy K+1. Phase 5B.3.2 did not control carryover (cross-block boundaries permitted 109 identical strategy back-to-back executions, and within-block execution had 0 ms idle spacing)."
+    },
+    "thermal_and_clock_drift_assessment": "Modern x86 and Intel integrated GPUs feature dynamic frequency scaling (Intel Turbo Boost, Speed Shift) where short bursts execute at elevated clock frequencies (up to 4.5 GHz CPU / 1.35 GHz iGPU) before settling to sustained thermal equilibrium frequencies as package temperatures rise. Unconstrained ordering without inter-trial cooldown causes strategies appearing earlier in bursts to benefit from higher effective clock frequencies.",
+    "authoritative_conclusion": "The Phase 5B.3.2 execution order successfully achieved pairing and avoided macro temporal drift, but failed to achieve position balance, transition balance, or carryover control. Phase 5B.4 must implement a formal 3x3 Latin Square counterbalanced design with deterministic idle pauses."
+  }
+}

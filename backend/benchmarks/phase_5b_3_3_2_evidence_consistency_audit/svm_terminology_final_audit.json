@@ -1,0 +1,36 @@
+{
+  "audit_phase": "Phase 5B.3.3.2",
+  "description": "Rigorous Demarcation of Coarse-Grain SVM Concepts and Avoidance of False Equivalence",
+  "terminological_evaluations": [
+    {
+      "term": "Shared Virtual Addressability",
+      "status": "VERIFIED_PRESENT",
+      "evidence": "cl.csvm_empty() allocates memory where host pointer address (array.ctypes.data) is passed directly to cl.SVM(array). Required by OpenCL 2.0+ SVM specifications."
+    },
+    {
+      "term": "Application-Level Copying",
+      "status": "VERIFIED_PRESENT",
+      "evidence": "Software np.copyto(src_entry.array, image) executes on CPU. Staging into SVM memory took 0.2 to 1.5 ms on DIV2K."
+    },
+    {
+      "term": "Coarse-Grain Map/Unmap Synchronization",
+      "status": "VERIFIED_API_BOUNDARY_ONLY",
+      "evidence": "cl.enqueue_svm_map() and cl.enqueue_svm_unmap() were called and timed. CRITICAL AUDIT DISTINCTION: This represents an OpenCL API synchronization boundary. It must NOT be equated with directly measured CPU cache flushes or GPU cache line invalidations, as no hardware PMU bus transactions or cache-coherency snoop probes were measured."
+    },
+    {
+      "term": "Shared Physical Memory Backing",
+      "status": "UNVERIFIED",
+      "evidence": "Integrated Intel SoC architecture shares physical system DRAM, but OS WDDM physical memory segment bindings were not queried."
+    },
+    {
+      "term": "Host/Device Page Migration",
+      "status": "NOT_MEASURED",
+      "evidence": "No ETW kernel page fault or paging trace logs were captured."
+    },
+    {
+      "term": "Physical Zero-Copy",
+      "status": "UNVERIFIED",
+      "evidence": "Neither verified nor refuted. The presence of application-level np.copyto does NOT prove that the underlying SVM buffer is not physically shared. Conversely, no hardware evidence proves that driver-level physical zero-copy occurred. Preserved strictly as UNVERIFIED."
+    }
+  ]
+}

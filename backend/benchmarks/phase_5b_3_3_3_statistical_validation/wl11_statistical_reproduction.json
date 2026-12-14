@@ -1,0 +1,61 @@
+{
+  "phase": "Phase 5B.3.3.3",
+  "target_workload": "WL11 (Bilateral Filter, DIV2K 2040x1356)",
+  "reported_values": {
+    "bootstrap_rom_nominal_p": 0.0018,
+    "bootstrap_rom_holm_adjusted_p": 0.0198,
+    "paired_permutation_nominal_p": 0.00029,
+    "paired_permutation_holm_adjusted_p": 0.00348
+  },
+  "reproduced_values": {
+    "bootstrap_rom_nominal_p": 0.0018,
+    "bootstrap_rom_holm_adjusted_p": 0.019799999999999998,
+    "paired_permutation_nominal_p": 0.00029,
+    "paired_permutation_holm_adjusted_p": 0.00348,
+    "bit_for_bit_match": true
+  },
+  "procedure_specifications": {
+    "procedure_1_paired_permutation_test": {
+      "name": "Monte Carlo Paired Permutation Test on Mean Paired Difference",
+      "exact_null_hypothesis": "H0: E[D] = 0 (the paired difference D = Persistent - SVM is symmetrically distributed around zero under within-pair exchangeability).",
+      "exact_test_statistic": "T_obs = mean(P_i - S_i) = +0.72931 ms across N = 30 paired repetition blocks.",
+      "alternative_hypothesis_and_directionality": "Two-sided H1: E[D] != 0. Observed direction: T_obs > 0, indicating Persistent Buffers latency is higher and SVM latency is lower (SVM is faster).",
+      "resampling_or_permutation_procedure": "Within each paired block i in {0..29}, the sign of the difference D_i = P_i - S_i is flipped with probability 0.5 under the null hypothesis of exchangeable strategy latencies.",
+      "number_of_permutations": 100000,
+      "random_seed": "np.random.RandomState(9999), state at WL11 after consuming 1,100,000 draws for WL00..WL10.",
+      "paired_observations_preserved": true,
+      "exact_p_value_calculation": "p = (1 / 100000) * sum(|T_perm| >= |T_obs|) = 29 / 100000 = 0.00029.",
+      "holm_bonferroni_implementation": "Rank 1 of 12 (smallest p-value across all 12 workloads). Multiplier m - k + 1 = 12. Adjusted p = 12 * 0.00029 = 0.00348.",
+      "family_of_hypotheses": "The family of 12 paired Persistent vs. SVM mean difference tests across all 12 benchmark workloads (m = 12).",
+      "methodological_soundness": "SOUND. Exact non-parametric permutation test preserving block-paired structure under H0."
+    },
+    "procedure_2_bootstrap_ratio_of_medians": {
+      "name": "Paired Percentile Bootstrap Tail-Probability on Ratio-of-Medians (RoM)",
+      "exact_null_hypothesis": "Purported H0: RoM = Median(Persistent) / Median(SVM) = 1.0.",
+      "exact_test_statistic": "theta_hat = Median(Persistent) / Median(SVM) = 14.09715 ms / 13.50910 ms = 1.04353.",
+      "alternative_hypothesis_and_directionality": "Two-sided H1: RoM != 1.0. Observed direction: theta_hat > 1.0 (SVM is 4.35% faster than Persistent).",
+      "resampling_or_permutation_procedure": "Paired bootstrap resampling: in each bootstrap iteration b, draw 30 indices with replacement from {0..29} and resample both Persistent and SVM from the identical indices. Compute theta^*(b) = Median(P^*) / Median(S^*).",
+      "number_of_resamples": 10000,
+      "random_seed": "np.random.RandomState(53) (derived as 42 + workload_idx = 42 + 11).",
+      "paired_observations_preserved": true,
+      "exact_p_value_calculation": "p = 2 * min(mean(theta^* <= 1.0), mean(theta^* >= 1.0)) = 2 * (9 / 10000) = 0.0018.",
+      "holm_bonferroni_implementation": "Rank 2 of 12 (behind WL06). Multiplier m - k + 1 = 11. Adjusted p = 11 * 0.0018 = 0.0198.",
+      "family_of_hypotheses": "The family of 12 Ratio-of-Medians tests across all 12 benchmark workloads (m = 12).",
+      "methodological_soundness": "QUALIFIED APPROXIMATION. Inverting an uncentered percentile bootstrap distribution to compute a tail p-value is an ad-hoc heuristic; formal bootstrap hypothesis testing requires centering or pivoting under H0. However, the 95% bootstrap confidence interval [1.0224, 1.0768] strictly excludes 1.0, confirming the qualitative finding."
+    }
+  },
+  "prespecification_and_fwer_audit": {
+    "were_tests_prespecified": false,
+    "prespecification_finding": "The original Phase 5B.3.2 protocol prespecified only 95% Percentile Bootstrap Confidence Intervals on the Ratio-of-Medians. Both the permutation test on mean difference and the empirical bootstrap p-value were introduced post-hoc during Phase 5B.3.3.2 multiplicity audit.",
+    "dual_testing_fwer_implication": "Evaluating two test statistics across 12 workloads represents a total family of m = 24 tests. If treated as an unconstrained 'either test confirms' discovery rule without an intersection-union specification, the effective family-wise error rate would be inflated unless corrected across all 24 tests.",
+    "combined_24_test_correction_check": {
+      "total_hypotheses": 24,
+      "wl11_permutation_rank_in_24": 1,
+      "wl11_permutation_adj_p_in_24": 0.00696,
+      "wl11_bootstrap_rank_in_24": 4,
+      "wl11_bootstrap_adj_p_in_24": 0.0378,
+      "wl11_survives_24_test_correction": true
+    },
+    "authoritative_conclusion": "WL11 (Bilateral Filter, DIV2K) strictly survives family-wise error rate control under both the workload-specific family (m = 12, p_adj = 0.00348) and the comprehensive joint test family (m = 24, p_adj = 0.00696). The Paired Permutation Test is the methodologically authoritative test."
+  }
+}

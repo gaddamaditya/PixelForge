@@ -1,0 +1,32 @@
+{
+  "reconciliation_phase": "Phase 5B.3.3",
+  "raw_timing_values_preserved": true,
+  "svm_execution_sample_count": 360,
+  "residual_statistics": {
+    "median_residual_ms": 0.0252,
+    "mean_residual_ms": 0.033,
+    "min_residual_ms": 0.0052,
+    "max_residual_ms": 0.2235,
+    "p10_ms": 0.0109,
+    "p25_ms": 0.0166,
+    "p75_ms": 0.044,
+    "p90_ms": 0.0573,
+    "p95_ms": 0.0731,
+    "iqr_ms": 0.0274,
+    "mad_ms": 0.0121,
+    "negative_residual_count": 0
+  },
+  "residual_percentage_statistics": {
+    "median_percentage": 0.9504,
+    "mean_percentage": 0.9977,
+    "min_percentage": 0.2108,
+    "max_percentage": 5.5202,
+    "p95_percentage": 1.8432,
+    "executions_residual_le_2_pct": 346,
+    "executions_residual_gt_5_pct": 1,
+    "total_executions": 360,
+    "fraction_le_2_pct": 0.9611
+  },
+  "authoritative_timing_statement": "Median instrumentation coverage was 99.05%. Coverage varied across individual executions; 96.1% of executions had residuals no greater than 2% of E2E latency.",
+  "scientific_qualification_of_residual": "The timing residual represents unaccounted-for elapsed wall-clock time between the outer E2E timer and the sum of the 8 instrumented non-overlapping blocks. It reflects any combination of interpreter dispatch, loop control, argument marshalling, driver queue handoff latency, and system thread preemption. It must NOT be attributed exclusively to Python dispatch or C-extension overhead without micro-architectural profiling."
+}

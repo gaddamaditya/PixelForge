@@ -1,0 +1,53 @@
+{
+  "phase": "Phase 5B.3.3.4",
+  "description": "Methodological Resolution and Authoritative Correction of the WL02 vs. WL06 Contradiction",
+  "the_contradiction_in_phase_5b_3_3_3": {
+    "description": "In Phase 5B.3.3.3, the report explicitly identified the Paired Permutation Test on Mean Difference as the primary confirmatory hypothesis test, yet applied contradictory interpretation criteria between WL02 and WL06.",
+    "wl02_inconsistency": "WL02 achieved primary permutation Holm p = 0.01606 (< 0.05, statistically significant), but was dismissed as inconclusive because secondary bootstrap RoM Holm p was 0.11880.",
+    "wl06_inconsistency": "WL06 failed the primary permutation test (Holm p = 0.07947 > 0.05, not statistically significant), but was declared statistically significant based solely on the secondary bootstrap RoM tail heuristic (Holm p = 0.00960).",
+    "methodological_fallacy": "Applying a secondary metric to overturn a significant primary result (on WL02) while simultaneously using that same secondary metric to promote a non-significant primary result into significance (on WL06) constitutes selective metric cherry-picking and violates primary test prespecification."
+  },
+  "methodological_principles_established": {
+    "principle_1_primary_test_primacy": "In confirmatory inference, exactly ONE prespecified primary test governs the rejection of the null hypothesis and determination of statistical significance.",
+    "principle_2_separation_of_inferential_and_descriptive_metrics": "Ratio of Medians (RoM) and percentile bootstrap confidence intervals provide valuable descriptive effect-size estimation and sensitivity checks, but uncentered bootstrap tail heuristics cannot override formal hypothesis-test conclusions.",
+    "principle_3_symmetric_application": "The primary decision threshold (Holm p_adj < 0.05) must be applied consistently across all 12 workloads without post-hoc exceptions."
+  },
+  "authoritative_corrections": {
+    "WL02_gaussian_blur_Synthetic_256x256": {
+      "workload_id": "WL02",
+      "operation": "gaussian_blur",
+      "resolution": "Synthetic 256x256 (0.197 MB)",
+      "mean_paired_difference_ms": 0.24933,
+      "median_paired_difference_ms": 0.2977,
+      "primary_permutation_nominal_p": 0.00146,
+      "primary_permutation_holm_p": 0.01606,
+      "primary_hypothesis_verdict": "REJECT H0 (Holm p_adj = 0.01606 < 0.05)",
+      "descriptive_rom": 1.19206,
+      "supplementary_bootstrap_95_ci": [
+        1.0376,
+        1.3606
+      ],
+      "supplementary_bootstrap_holm_p": 0.1188,
+      "corrected_authoritative_status": "STATISTICALLY SIGNIFICANT UNDER PRIMARY CONFIRMATORY TEST (SVM FASTER)",
+      "qualification": "SVM achieves statistically significant lower latency under the primary confirmatory test (mean speedup +0.2493 ms, Holm p = 0.0161). Descriptively, SVM is 19.2% faster in median latency (RoM = 1.1921), with the 95% bootstrap CI [1.0376, 1.3606] strictly excluding 1.0 nominally, though losing family-wise significance under secondary bootstrap tail correction (p_adj = 0.1188)."
+    },
+    "WL06_gaussian_blur_Kodak_768x512": {
+      "workload_id": "WL06",
+      "operation": "gaussian_blur",
+      "resolution": "Kodak 768x512 (1.180 MB)",
+      "mean_paired_difference_ms": -0.39038,
+      "median_paired_difference_ms": -0.48915,
+      "primary_permutation_nominal_p": 0.00883,
+      "primary_permutation_holm_p": 0.07947,
+      "primary_hypothesis_verdict": "FAIL TO REJECT H0 (Holm p_adj = 0.07947 > 0.05)",
+      "descriptive_rom": 0.83376,
+      "supplementary_bootstrap_95_ci": [
+        0.7623,
+        0.9229
+      ],
+      "supplementary_bootstrap_holm_p": 0.0096,
+      "corrected_authoritative_status": "NOT STATISTICALLY SIGNIFICANT UNDER PRIMARY CONFIRMATORY TEST (PERSISTENT DESCRIPTIVELY FASTER, INFERENTIALLY INCONCLUSIVE AFTER FWER CONTROL)",
+      "qualification": "Persistent Buffers show descriptive superiority (RoM = 0.8338, mean paired diff -0.3904 ms, 95% bootstrap CI [0.7623, 0.9229] excluding 1.0), but fails to reach statistical significance under the primary confirmatory test after step-down Holm-Bonferroni adjustment (Holm p = 0.0795 > 0.05). Previous claims of statistical significance were based solely on secondary bootstrap tail heuristics and are formally retracted."
+    }
+  }
+}

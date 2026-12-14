@@ -1,0 +1,318 @@
+{
+  "status": "PASS",
+  "phase": "4C.4",
+  "database_provenance": {
+    "path": "C:\\Users\\gadda\\OneDrive\\Pictures\\Documents\\COA\\COA Project\\PixelForge\\backend\\pixelforge.db",
+    "size_bytes": 311296,
+    "sha256": "57cfe99f028a06a01a1b7ce552c1c88e9e1bffb9b75d2063fc3887f3cc0a5ef4",
+    "total_benchmark_records": 456,
+    "historical_phase_4b_records": 120,
+    "session_01_records": 168,
+    "session_02_records": 168,
+    "phase_4c_total_records": 336,
+    "dataset_images_row_count": 7
+  },
+  "authoritative_image_targets": [
+    {
+      "dataset": "DIV2K",
+      "image_id": "div2k_valid_0806_36720ddd",
+      "filename": "0806.png",
+      "width": 2040,
+      "height": 1356,
+      "pixels": 2766240,
+      "sha256": "36720ddd59f8b3eed28f8981e12e6e2d680bfa78b9d25f33ec4152013652c713",
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    },
+    {
+      "dataset": "DIV2K",
+      "image_id": "div2k_valid_0834_4d2621a2",
+      "filename": "0834.png",
+      "width": 2040,
+      "height": 1356,
+      "pixels": 2766240,
+      "sha256": "4d2621a246e4a771754aa0052b91d79dbebfe866d9dbd8200e3c68e038a3de88",
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    },
+    {
+      "dataset": "DIV2K",
+      "image_id": "div2k_valid_0887_a0a893c9",
+      "filename": "0887.png",
+      "width": 2040,
+      "height": 1356,
+      "pixels": 2766240,
+      "sha256": "a0a893c9417fcd04067bf254512801f92ae7c795b686e05f7389853c9fb78b11",
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    },
+    {
+      "dataset": "Kodak",
+      "image_id": "kodak_test_kodim01_a56e27cb",
+      "filename": "kodim01.png",
+      "width": 768,
+      "height": 512,
+      "pixels": 393216,
+      "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd",
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    },
+    {
+      "dataset": "Kodak",
+      "image_id": "kodak_test_kodim02_4f4b74a7",
+      "filename": "kodim02.png",
+      "width": 768,
+      "height": 512,
+      "pixels": 393216,
+      "sha256": "4f4b74a79237e311d72cad958237b5f7088d8bce1c82305ebefe1a70e3022dfd",
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    },
+    {
+      "dataset": "Kodak",
+      "image_id": "kodak_test_kodim03_e25ca1ff",
+      "filename": "kodim03.png",
+      "width": 768,
+      "height": 512,
+      "pixels": 393216,
+      "sha256": "e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db",
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    },
+    {
+      "dataset": "synthetic",
+      "image_id": null,
+      "filename": null,
+      "width": 256,
+      "height": 256,
+      "pixels": 65536,
+      "sha256": null,
+      "phase_4c_total_runs": 48,
+      "avx2_runs": 12,
+      "gpu_runs": 12,
+      "scalar_runs": 24,
+      "runs_per_session": 24
+    }
+  ],
+  "disk_files_audit": {
+    "kodak": {
+      "kodim01.png": {
+        "width": 768,
+        "height": 512,
+        "mode": "RGB",
+        "bytes": 736501,
+        "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd",
+        "present_in_db": true
+      },
+      "kodim02.png": {
+        "width": 768,
+        "height": 512,
+        "mode": "RGB",
+        "bytes": 617995,
+        "sha256": "4f4b74a79237e311d72cad958237b5f7088d8bce1c82305ebefe1a70e3022dfd",
+        "present_in_db": true
+      },
+      "kodim03.png": {
+        "width": 768,
+        "height": 512,
+        "mode": "RGB",
+        "bytes": 502888,
+        "sha256": "e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db",
+        "present_in_db": true
+      },
+      "kodim04.png": {
+        "width": 512,
+        "height": 768,
+        "mode": "RGB",
+        "bytes": 637432,
+        "sha256": "e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa",
+        "present_in_db": true
+      },
+      "kodim05.png": {
+        "width": 768,
+        "height": 512,
+        "mode": "RGB",
+        "bytes": 785610,
+        "sha256": "10349e963c5c813d327852f82c1795fa4148d69fedffc4c589bee458e3ac3d53",
+        "present_in_db": true
+      },
+      "kodim09.png": {
+        "width": 512,
+        "height": 768,
+        "mode": "RGB",
+        "bytes": 582899,
+        "sha256": "6a4361c2fc194feb4edaa9f9a4a0620fb9943e460ac7fdf037fb0f6dd6607a7d",
+        "present_in_db": true
+      },
+      "kodim10.png": {
+        "width": 512,
+        "height": 768,
+        "mode": "RGB",
+        "bytes": 593463,
+        "sha256": "9dfb70f5867c29ff9ed6313683f19b3d867849e40fbc0c4c54a4a89df341cf23",
+        "present_in_db": true
+      },
+      "kodim11.png": {
+        "width": 768,
+        "height": 512,
+        "mode": "RGB",
+        "bytes": 621023,
+        "sha256": "7936814b58b5387fce2e4e2488b4ec830dadd95fa9520f358ddb30990b50f2b6",
+        "present_in_db": true
+      }
+    },
+    "div2k": {
+      "0806.png": {
+        "width": 2040,
+        "height": 1356,
+        "mode": "RGB",
+        "bytes": 4021399,
+        "sha256": "36720ddd59f8b3eed28f8981e12e6e2d680bfa78b9d25f33ec4152013652c713",
+        "present_in_db": true
+      },
+      "0834.png": {
+        "width": 2040,
+        "height": 1356,
+        "mode": "RGB",
+        "bytes": 4244561,
+        "sha256": "4d2621a246e4a771754aa0052b91d79dbebfe866d9dbd8200e3c68e038a3de88",
+        "present_in_db": true
+      },
+      "0887.png": {
+        "width": 2040,
+        "height": 1356,
+        "mode": "RGB",
+        "bytes": 4556564,
+        "sha256": "a0a893c9417fcd04067bf254512801f92ae7c795b686e05f7389853c9fb78b11",
+        "present_in_db": true
+      },
+      "0896.png": {
+        "width": 2040,
+        "height": 1356,
+        "mode": "RGB",
+        "bytes": 3591222,
+        "sha256": "367c698aa344cea6e790239f04bae168ef204ae771f6ea05285e5255fad2f84f",
+        "present_in_db": true
+      },
+      "0897.png": {
+        "width": 2040,
+        "height": 1368,
+        "mode": "RGB",
+        "bytes": 6332880,
+        "sha256": "dca63f56dba4a2a2c6b920c4b0406c6c6459d8f7ffb0d20322f51fbbc8f14b38",
+        "present_in_db": true
+      }
+    }
+  },
+  "chronology": {
+    "sessions": [
+      {
+        "session_id": "historical_phase_4b",
+        "earliest_timestamp": "2026-11-17 11:58:45.667908",
+        "latest_timestamp": "2026-11-22 04:52:52.247118",
+        "run_count": 120
+      },
+      {
+        "session_id": "session-repeatability-01",
+        "earliest_timestamp": "2026-11-22 05:40:08.715799",
+        "latest_timestamp": "2026-11-22 05:49:02.044375",
+        "run_count": 168
+      },
+      {
+        "session_id": "session-repeatability-02",
+        "earliest_timestamp": "2026-11-22 05:49:07.165319",
+        "latest_timestamp": "2026-11-22 05:55:51.543294",
+        "run_count": 168
+      }
+    ],
+    "dataset_imports": [
+      {
+        "dataset_name": "DIV2K",
+        "imported_at_start": "2026-11-22 04:39:37.735803",
+        "imported_at_end": "2026-11-22 04:39:37.768431",
+        "image_count": 5
+      },
+      {
+        "dataset_name": "Kodak",
+        "imported_at_start": "2026-11-22 04:39:37.771244",
+        "imported_at_end": "2026-11-22 04:39:37.788617",
+        "image_count": 8
+      }
+    ]
+  },
+  "identity_comparison": {
+    "disputed_kodak_inventories": {
+      "hallucinated_prose_inventory": [
+        "kodim01",
+        "kodim04",
+        "kodim15"
+      ],
+      "authoritative_db_inventory": [
+        "kodim01",
+        "kodim02",
+        "kodim03"
+      ],
+      "findings": {
+        "kodim01": "VERIFIED (Present on disk, present in dataset_images, benchmarked in 48 Phase 4C runs).",
+        "kodim02": "VERIFIED (Present on disk, present in dataset_images, benchmarked in 48 Phase 4C runs).",
+        "kodim03": "VERIFIED (Present on disk, present in dataset_images, benchmarked in 48 Phase 4C runs).",
+        "kodim04": "CONTRADICTED FOR PHASE 4C GENERALIZATION. Physical file is 512x768 (Portrait). Filtered out by repeatability_service.py query which explicitly requires width==768 and height==512. Never benchmarked in Phase 4C.",
+        "kodim15": "CONTRADICTED / NON-EXISTENT. Does not exist on disk, does not exist in dataset_images, zero benchmark records in pixelforge.db."
+      }
+    },
+    "disputed_div2k_inventories": {
+      "hallucinated_prose_inventory": [
+        "0801",
+        "0805",
+        "0810"
+      ],
+      "authoritative_db_inventory": [
+        "0806",
+        "0834",
+        "0887"
+      ],
+      "findings": {
+        "0806": "VERIFIED (Present on disk, present in dataset_images, benchmarked in 48 Phase 4C runs).",
+        "0834": "VERIFIED (Present on disk, present in dataset_images, benchmarked in 48 Phase 4C runs).",
+        "0887": "VERIFIED (Present on disk, present in dataset_images, benchmarked in 48 Phase 4C runs).",
+        "0801": "CONTRADICTED / NON-EXISTENT. Only downloaded DIV2K images are 0806, 0834, 0887, 0896, 0897. 0801 does not exist on disk or in DB.",
+        "0805": "CONTRADICTED / NON-EXISTENT. Does not exist on disk or in DB.",
+        "0810": "CONTRADICTED / NON-EXISTENT. Does not exist on disk or in DB."
+      }
+    }
+  },
+  "code_selection_logic": {
+    "file": "PixelForge/backend/app/services/repeatability_service.py",
+    "lines": "395-408",
+    "kodak_filter": "DatasetImage.dataset_name == 'Kodak', width == 768, height == 512, order_by(filename.asc()).limit(3)",
+    "kodak_selected": [
+      "kodim01.png",
+      "kodim02.png",
+      "kodim03.png"
+    ],
+    "div2k_filter": "DatasetImage.dataset_name == 'DIV2K', width == 2040, height == 1356, order_by(filename.asc()).limit(3)",
+    "div2k_selected": [
+      "0806.png",
+      "0834.png",
+      "0887.png"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "phase": "5B.3.3.8",
+    "type": "design_matrix_rank_and_aliasing_audit",
+    "date": "2026-11-22",
+    "total_observations_per_workload": 90,
+    "architecture": "5 superblocks x 6 Williams sequences x 3 periods = 90 runs"
+  },
+  "phase_5b_3_3_7_proposed_specification_audit": {
+    "model_formula": "y_sjpk = mu + Strategy_s + Period_p + Lag1_c + Superblock_k + epsilon_sjpk",
+    "dimensions": {
+      "rows": 90,
+      "columns": 12
+    },
+    "columns": [
+      "Intercept",
+      "strat_H",
+      "strat_S",
+      "per_1",
+      "per_2",
+      "lag_P",
+      "lag_H",
+      "lag_S",
+      "sb_2",
+      "sb_3",
+      "sb_4",
+      "sb_5"
+    ],
+    "numerical_rank": 11,
+    "null_space_dimension": 1,
+    "singular_values": [
+      12.77449897714389,
+      6.015009550075456,
+      5.477225575051658,
+      4.724198850366429,
+      4.242640687119286,
+      4.242640687119285,
+      4.242640687119285,
+      3.7174803446018445,
+      3.639070836938409,
+      2.505957808429303,
+      1.7237923341466719,
+      1.1815742880801684e-15
+    ],
+    "exact_aliasing_proof": {
+      "identity": "Period_1 + Period_2 - Lag1_P - Lag1_H - Lag1_S = 0 (exact for all 90 rows)",
+      "max_numerical_discrepancy": 0.0,
+      "null_vector": {
+        "per_1": -0.4472135954999579,
+        "per_2": -0.4472135954999579,
+        "lag_P": 0.4472135954999579,
+        "lag_H": 0.4472135954999579,
+        "lag_S": 0.4472135954999579
+      },
+      "cause": "In Period 0, Lag1 is structurally 'None' (all 3 carryover dummies = 0). In Periods 1 and 2, exactly one carryover dummy is 1. Thus, the sum of all carryover dummies is identically equal to the sum of the non-zero Period dummies. You cannot separate the effect of 'having a predecessor' from 'not being in Period 0'."
+    },
+    "degrees_of_freedom_reconciliation": {
+      "phase_5b_3_3_7_claimed_model_df": 12,
+      "phase_5b_3_3_7_claimed_residual_df": 77,
+      "actual_estimable_parameters": 11,
+      "actual_model_df_excluding_intercept": 10,
+      "actual_residual_df": 79,
+      "audit_finding": "Phase 5B.3.3.7 stated model df=12 and residual df=77 based on paper addition without constructing the design matrix. The matrix is rank-deficient (rank 11); X^T X is strictly non-invertible without column dropping or regularization."
+    }
+  },
+  "phase_5b_3_3_7_interaction_model_audit": {
+    "model_formula": "y_sjpk = mu + Strategy_s + Period_p + Lag1_c + Superblock_k + (Strategy*Period)_sp + epsilon_sjpk",
+    "dimensions": {
+      "rows": 90,
+      "columns": 16
+    },
+    "numerical_rank": 15,
+    "null_space_dimension": 1,
+    "singular_values": [
+      13.012490887059904,
+      6.601523265636495,
+      6.109051323707209,
+      4.817436963099865,
+      4.2426406871192865,
+      4.242640687119284,
+      4.242640687119284,
+      3.7936602155422348,
+      3.7353848938485275,
+      3.1622776601683804,
+      2.7058028218366013,
+      1.7432422985437879,
+      1.6369153687076272,
+      1.5706018808305173,
+      0.8457313803229781,
+      5.508506895297588e-16
+    ],
+    "actual_estimable_parameters": 15,
+    "actual_model_df_excluding_intercept": 14,
+    "actual_residual_df": 75,
+    "audit_finding": "Adding Strategy x Period (4 df) does not cure the Lag1-Period aliasing; rank is 15 instead of 16."
+  },
+  "smallest_defensible_correction": {
+    "name": "Senn Carryover Parameterization (Reference Carryover among Active Treatments)",
+    "justification": "In standard crossover analysis (Senn 2002), carryover is defined only for active treatments in periods p >= 1. Let Persistent (P) be the baseline carryover state. The model includes 2 carryover parameters: Lag1_H (relative to P) and Lag1_S (relative to P). Period 0 has carryover = 0 for all treatments, cleanly absorbed by the intercept and period terms.",
+    "main_effects_specification": {
+      "dimensions": {
+        "rows": 90,
+        "columns": 11
+      },
+      "columns": [
+        "Intercept",
+        "strat_H",
+        "strat_S",
+        "per_1",
+        "per_2",
+        "lag_H_vs_P",
+        "lag_S_vs_P",
+        "sb_2",
+        "sb_3",
+        "sb_4",
+        "sb_5"
+      ],
+      "numerical_rank": 11,
+      "is_full_column_rank": true,
+      "condition_number": 7.33167399184909,
+      "singular_values": [
+        12.557554358974281,
+        6.015009550075457,
+        5.4772255750516585,
+        4.242640687119287,
+        4.242640687119285,
+        4.242640687119285,
+        4.105469455330627,
+        3.7174803446018427,
+        2.7202029092094815,
+        1.7663027226274668,
+        1.7127813338311288
+      ],
+      "model_parameters_including_intercept": 11,
+      "model_df_excluding_intercept": 10,
+      "residual_df": 79
+    },
+    "interaction_specification": {
+      "dimensions": {
+        "rows": 90,
+        "columns": 15
+      },
+      "columns": [
+        "Intercept",
+        "strat_H",
+        "strat_S",
+        "per_1",
+        "per_2",
+        "lag_H_vs_P",
+        "lag_S_vs_P",
+        "sb_2",
+        "sb_3",
+        "sb_4",
+        "sb_5",
+        "strat_H_per_1",
+        "strat_H_per_2",
+        "strat_S_per_1",
+        "strat_S_per_2"
+      ],
+      "numerical_rank": 15,
+      "is_full_column_rank": true,
+      "condition_number": 16.309625301107527,
+      "singular_values": [
+        12.78673748357635,
+        6.601523265636489,
+        6.109051323707206,
+        4.242640687119286,
+        4.242640687119285,
+        4.242640687119284,
+        4.108057100038249,
+        3.735384893848528,
+        3.2697029512870706,
+        3.1622776601683817,
+        1.8395533708935712,
+        1.7127878550386717,
+        1.6369153687076274,
+        1.5706018808305187,
+        0.7839994633541979
+      ],
+      "model_parameters_including_intercept": 15,
+      "model_df_excluding_intercept": 14,
+      "residual_df": 75
+    }
+  }
+}

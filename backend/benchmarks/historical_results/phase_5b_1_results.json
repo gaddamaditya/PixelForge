@@ -1,0 +1,1202 @@
+{
+  "phase": "Phase 5B.1",
+  "description": "Persistent Buffer Reuse Performance Evaluation",
+  "timestamp_utc": "2026-11-22T08:47:20Z",
+  "hardware": {
+    "device": "Intel(R) UHD Graphics",
+    "platform": "Intel(R) OpenCL Graphics",
+    "driver_version": "32.0.101.5542",
+    "is_integrated": true
+  },
+  "benchmark_parameters": {
+    "warmup_iterations": 5,
+    "measured_repetitions": 30,
+    "timing_components_isolated": [
+      "end_to_end_ms",
+      "buf_alloc_time_ms",
+      "reuse_lookup_time_ms",
+      "residual_ms",
+      "h2d_ms",
+      "kernel_ms",
+      "d2h_ms"
+    ]
+  },
+  "results": [
+    {
+      "kernel": "color_conversion (Synthetic 256x256)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.332,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 1.8165,
+          "mean_ms": 2.0282,
+          "stddev_ms": 0.6007,
+          "min_ms": 1.4461,
+          "max_ms": 3.6582
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.3046,
+          "mean_ms": 0.3888,
+          "stddev_ms": 0.2641,
+          "min_ms": 0.2037,
+          "max_ms": 1.4766
+        },
+        "residual_time": {
+          "median_ms": 1.7833,
+          "mean_ms": 1.998,
+          "stddev_ms": 0.5963,
+          "min_ms": 1.4162,
+          "max_ms": 3.6208
+        },
+        "h2d_time": {
+          "median_ms": 0.0146,
+          "mean_ms": 0.0154,
+          "stddev_ms": 0.0054,
+          "min_ms": 0.0084,
+          "max_ms": 0.0294
+        },
+        "kernel_time": {
+          "median_ms": 0.0101,
+          "mean_ms": 0.0103,
+          "stddev_ms": 0.0008,
+          "min_ms": 0.0093,
+          "max_ms": 0.0132
+        },
+        "d2h_time": {
+          "median_ms": 0.0044,
+          "mean_ms": 0.0045,
+          "stddev_ms": 0.0005,
+          "min_ms": 0.0037,
+          "max_ms": 0.0058
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 1.364,
+          "mean_ms": 1.8359,
+          "stddev_ms": 1.0419,
+          "min_ms": 0.9329,
+          "max_ms": 5.0557
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0227,
+          "mean_ms": 0.0267,
+          "stddev_ms": 0.0147,
+          "min_ms": 0.0128,
+          "max_ms": 0.0964
+        },
+        "residual_time": {
+          "median_ms": 1.3261,
+          "mean_ms": 1.7859,
+          "stddev_ms": 1.031,
+          "min_ms": 0.8851,
+          "max_ms": 5.0059
+        },
+        "h2d_time": {
+          "median_ms": 0.0205,
+          "mean_ms": 0.0227,
+          "stddev_ms": 0.0116,
+          "min_ms": 0.0077,
+          "max_ms": 0.0644
+        },
+        "kernel_time": {
+          "median_ms": 0.0126,
+          "mean_ms": 0.0203,
+          "stddev_ms": 0.0198,
+          "min_ms": 0.0097,
+          "max_ms": 0.1061
+        },
+        "d2h_time": {
+          "median_ms": 0.0056,
+          "mean_ms": 0.0071,
+          "stddev_ms": 0.0052,
+          "min_ms": 0.0037,
+          "max_ms": 0.0328
+        }
+      },
+      "residual_reduction_ms": 0.4572,
+      "allocation_overhead_saved_ms": 0.3046,
+      "target": "Synthetic 256x256",
+      "kernel_name": "color_conversion"
+    },
+    {
+      "kernel": "gamma_correction (Synthetic 256x256)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.072,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 1.9423,
+          "mean_ms": 2.1506,
+          "stddev_ms": 0.8037,
+          "min_ms": 1.2362,
+          "max_ms": 5.2064
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.3078,
+          "mean_ms": 0.3245,
+          "stddev_ms": 0.1173,
+          "min_ms": 0.2136,
+          "max_ms": 0.8673
+        },
+        "residual_time": {
+          "median_ms": 1.8833,
+          "mean_ms": 2.0718,
+          "stddev_ms": 0.7956,
+          "min_ms": 1.2063,
+          "max_ms": 5.1064
+        },
+        "h2d_time": {
+          "median_ms": 0.0255,
+          "mean_ms": 0.0306,
+          "stddev_ms": 0.0166,
+          "min_ms": 0.0083,
+          "max_ms": 0.0736
+        },
+        "kernel_time": {
+          "median_ms": 0.019,
+          "mean_ms": 0.0382,
+          "stddev_ms": 0.0385,
+          "min_ms": 0.0173,
+          "max_ms": 0.1884
+        },
+        "d2h_time": {
+          "median_ms": 0.0072,
+          "mean_ms": 0.01,
+          "stddev_ms": 0.0085,
+          "min_ms": 0.0036,
+          "max_ms": 0.0408
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 1.8113,
+          "mean_ms": 2.0384,
+          "stddev_ms": 0.6285,
+          "min_ms": 1.2994,
+          "max_ms": 3.6189
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0275,
+          "mean_ms": 0.0389,
+          "stddev_ms": 0.0423,
+          "min_ms": 0.0145,
+          "max_ms": 0.2335
+        },
+        "residual_time": {
+          "median_ms": 1.7683,
+          "mean_ms": 1.9643,
+          "stddev_ms": 0.6243,
+          "min_ms": 1.2565,
+          "max_ms": 3.5538
+        },
+        "h2d_time": {
+          "median_ms": 0.0175,
+          "mean_ms": 0.0238,
+          "stddev_ms": 0.0158,
+          "min_ms": 0.012,
+          "max_ms": 0.0682
+        },
+        "kernel_time": {
+          "median_ms": 0.0192,
+          "mean_ms": 0.0391,
+          "stddev_ms": 0.0466,
+          "min_ms": 0.0178,
+          "max_ms": 0.1901
+        },
+        "d2h_time": {
+          "median_ms": 0.007,
+          "mean_ms": 0.0112,
+          "stddev_ms": 0.0109,
+          "min_ms": 0.0036,
+          "max_ms": 0.0434
+        }
+      },
+      "residual_reduction_ms": 0.115,
+      "allocation_overhead_saved_ms": 0.3078,
+      "target": "Synthetic 256x256",
+      "kernel_name": "gamma_correction"
+    },
+    {
+      "kernel": "gaussian_blur (Synthetic 256x256)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.451,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 2.8489,
+          "mean_ms": 2.9962,
+          "stddev_ms": 0.6333,
+          "min_ms": 2.298,
+          "max_ms": 5.1379
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.5448,
+          "mean_ms": 0.5887,
+          "stddev_ms": 0.2051,
+          "min_ms": 0.3966,
+          "max_ms": 1.5356
+        },
+        "residual_time": {
+          "median_ms": 2.7221,
+          "mean_ms": 2.835,
+          "stddev_ms": 0.6118,
+          "min_ms": 2.2032,
+          "max_ms": 5.0271
+        },
+        "h2d_time": {
+          "median_ms": 0.0265,
+          "mean_ms": 0.0347,
+          "stddev_ms": 0.0183,
+          "min_ms": 0.0153,
+          "max_ms": 0.0765
+        },
+        "kernel_time": {
+          "median_ms": 0.0788,
+          "mean_ms": 0.1181,
+          "stddev_ms": 0.0881,
+          "min_ms": 0.0696,
+          "max_ms": 0.4032
+        },
+        "d2h_time": {
+          "median_ms": 0.0079,
+          "mean_ms": 0.0084,
+          "stddev_ms": 0.002,
+          "min_ms": 0.0066,
+          "max_ms": 0.0164
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 1.9628,
+          "mean_ms": 2.2129,
+          "stddev_ms": 0.7498,
+          "min_ms": 1.4184,
+          "max_ms": 5.3939
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0331,
+          "mean_ms": 0.0434,
+          "stddev_ms": 0.0402,
+          "min_ms": 0.0203,
+          "max_ms": 0.2069
+        },
+        "residual_time": {
+          "median_ms": 1.8194,
+          "mean_ms": 2.0742,
+          "stddev_ms": 0.7316,
+          "min_ms": 1.3325,
+          "max_ms": 5.2616
+        },
+        "h2d_time": {
+          "median_ms": 0.0182,
+          "mean_ms": 0.0237,
+          "stddev_ms": 0.0125,
+          "min_ms": 0.0131,
+          "max_ms": 0.0649
+        },
+        "kernel_time": {
+          "median_ms": 0.0731,
+          "mean_ms": 0.1084,
+          "stddev_ms": 0.059,
+          "min_ms": 0.0628,
+          "max_ms": 0.2635
+        },
+        "d2h_time": {
+          "median_ms": 0.0066,
+          "mean_ms": 0.0067,
+          "stddev_ms": 0.0037,
+          "min_ms": 0.0036,
+          "max_ms": 0.0206
+        }
+      },
+      "residual_reduction_ms": 0.9027,
+      "allocation_overhead_saved_ms": 0.5448,
+      "target": "Synthetic 256x256",
+      "kernel_name": "gaussian_blur"
+    },
+    {
+      "kernel": "bilateral_filter (Synthetic 256x256)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.094,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 2.4909,
+          "mean_ms": 2.7113,
+          "stddev_ms": 0.5657,
+          "min_ms": 1.9755,
+          "max_ms": 4.3322
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.3633,
+          "mean_ms": 0.4017,
+          "stddev_ms": 0.1262,
+          "min_ms": 0.2565,
+          "max_ms": 0.8024
+        },
+        "residual_time": {
+          "median_ms": 2.2523,
+          "mean_ms": 2.4337,
+          "stddev_ms": 0.5521,
+          "min_ms": 1.7673,
+          "max_ms": 4.1216
+        },
+        "h2d_time": {
+          "median_ms": 0.0273,
+          "mean_ms": 0.0324,
+          "stddev_ms": 0.0141,
+          "min_ms": 0.0155,
+          "max_ms": 0.0685
+        },
+        "kernel_time": {
+          "median_ms": 0.2076,
+          "mean_ms": 0.2365,
+          "stddev_ms": 0.1048,
+          "min_ms": 0.1324,
+          "max_ms": 0.5526
+        },
+        "d2h_time": {
+          "median_ms": 0.008,
+          "mean_ms": 0.0086,
+          "stddev_ms": 0.0019,
+          "min_ms": 0.0064,
+          "max_ms": 0.0136
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 2.2769,
+          "mean_ms": 2.3298,
+          "stddev_ms": 0.4483,
+          "min_ms": 1.6579,
+          "max_ms": 3.7127
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0406,
+          "mean_ms": 0.0417,
+          "stddev_ms": 0.0113,
+          "min_ms": 0.0255,
+          "max_ms": 0.0824
+        },
+        "residual_time": {
+          "median_ms": 2.0882,
+          "mean_ms": 2.0841,
+          "stddev_ms": 0.4254,
+          "min_ms": 1.4839,
+          "max_ms": 3.4716
+        },
+        "h2d_time": {
+          "median_ms": 0.0308,
+          "mean_ms": 0.0328,
+          "stddev_ms": 0.017,
+          "min_ms": 0.0135,
+          "max_ms": 0.0838
+        },
+        "kernel_time": {
+          "median_ms": 0.1488,
+          "mean_ms": 0.2069,
+          "stddev_ms": 0.0843,
+          "min_ms": 0.1453,
+          "max_ms": 0.431
+        },
+        "d2h_time": {
+          "median_ms": 0.0057,
+          "mean_ms": 0.006,
+          "stddev_ms": 0.0024,
+          "min_ms": 0.0034,
+          "max_ms": 0.0126
+        }
+      },
+      "residual_reduction_ms": 0.1641,
+      "allocation_overhead_saved_ms": 0.3633,
+      "target": "Synthetic 256x256",
+      "kernel_name": "bilateral_filter"
+    },
+    {
+      "kernel": "color_conversion (Kodak 768x512)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.407,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 2.5822,
+          "mean_ms": 2.7312,
+          "stddev_ms": 0.5473,
+          "min_ms": 1.9791,
+          "max_ms": 4.5579
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.5074,
+          "mean_ms": 0.5563,
+          "stddev_ms": 0.1728,
+          "min_ms": 0.3987,
+          "max_ms": 1.3901
+        },
+        "residual_time": {
+          "median_ms": 2.3739,
+          "mean_ms": 2.5007,
+          "stddev_ms": 0.5481,
+          "min_ms": 1.8389,
+          "max_ms": 4.4038
+        },
+        "h2d_time": {
+          "median_ms": 0.1038,
+          "mean_ms": 0.117,
+          "stddev_ms": 0.0382,
+          "min_ms": 0.0649,
+          "max_ms": 0.2071
+        },
+        "kernel_time": {
+          "median_ms": 0.0528,
+          "mean_ms": 0.0897,
+          "stddev_ms": 0.0595,
+          "min_ms": 0.0471,
+          "max_ms": 0.3318
+        },
+        "d2h_time": {
+          "median_ms": 0.0216,
+          "mean_ms": 0.0238,
+          "stddev_ms": 0.0066,
+          "min_ms": 0.0169,
+          "max_ms": 0.0415
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 1.8359,
+          "mean_ms": 1.9258,
+          "stddev_ms": 0.4118,
+          "min_ms": 1.3225,
+          "max_ms": 3.3996
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0285,
+          "mean_ms": 0.0285,
+          "stddev_ms": 0.007,
+          "min_ms": 0.0129,
+          "max_ms": 0.0438
+        },
+        "residual_time": {
+          "median_ms": 1.6377,
+          "mean_ms": 1.7014,
+          "stddev_ms": 0.4113,
+          "min_ms": 1.1938,
+          "max_ms": 3.2408
+        },
+        "h2d_time": {
+          "median_ms": 0.0931,
+          "mean_ms": 0.1027,
+          "stddev_ms": 0.0341,
+          "min_ms": 0.0634,
+          "max_ms": 0.1996
+        },
+        "kernel_time": {
+          "median_ms": 0.0491,
+          "mean_ms": 0.1003,
+          "stddev_ms": 0.075,
+          "min_ms": 0.0467,
+          "max_ms": 0.2666
+        },
+        "d2h_time": {
+          "median_ms": 0.0188,
+          "mean_ms": 0.0214,
+          "stddev_ms": 0.0071,
+          "min_ms": 0.0168,
+          "max_ms": 0.0509
+        }
+      },
+      "residual_reduction_ms": 0.7362,
+      "allocation_overhead_saved_ms": 0.5074,
+      "target": "Kodak 768x512",
+      "kernel_name": "color_conversion"
+    },
+    {
+      "kernel": "gamma_correction (Kodak 768x512)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 2.079,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 5.8868,
+          "mean_ms": 6.8089,
+          "stddev_ms": 3.2175,
+          "min_ms": 3.1535,
+          "max_ms": 13.8167
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.6368,
+          "mean_ms": 0.6754,
+          "stddev_ms": 0.2361,
+          "min_ms": 0.3875,
+          "max_ms": 1.6038
+        },
+        "residual_time": {
+          "median_ms": 5.6064,
+          "mean_ms": 6.5589,
+          "stddev_ms": 3.2444,
+          "min_ms": 2.7901,
+          "max_ms": 13.6345
+        },
+        "h2d_time": {
+          "median_ms": 0.1023,
+          "mean_ms": 0.1053,
+          "stddev_ms": 0.029,
+          "min_ms": 0.0685,
+          "max_ms": 0.1992
+        },
+        "kernel_time": {
+          "median_ms": 0.09,
+          "mean_ms": 0.1198,
+          "stddev_ms": 0.0605,
+          "min_ms": 0.0872,
+          "max_ms": 0.2985
+        },
+        "d2h_time": {
+          "median_ms": 0.0223,
+          "mean_ms": 0.0248,
+          "stddev_ms": 0.0075,
+          "min_ms": 0.0177,
+          "max_ms": 0.0501
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 2.8319,
+          "mean_ms": 3.5443,
+          "stddev_ms": 1.5534,
+          "min_ms": 2.3246,
+          "max_ms": 8.8282
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0442,
+          "mean_ms": 0.0606,
+          "stddev_ms": 0.0578,
+          "min_ms": 0.0287,
+          "max_ms": 0.3079
+        },
+        "residual_time": {
+          "median_ms": 2.569,
+          "mean_ms": 3.1798,
+          "stddev_ms": 1.2358,
+          "min_ms": 2.1447,
+          "max_ms": 6.2871
+        },
+        "h2d_time": {
+          "median_ms": 0.0859,
+          "mean_ms": 0.0989,
+          "stddev_ms": 0.0369,
+          "min_ms": 0.0629,
+          "max_ms": 0.203
+        },
+        "kernel_time": {
+          "median_ms": 0.0921,
+          "mean_ms": 0.1168,
+          "stddev_ms": 0.078,
+          "min_ms": 0.0885,
+          "max_ms": 0.4793
+        },
+        "d2h_time": {
+          "median_ms": 0.02,
+          "mean_ms": 0.1487,
+          "stddev_ms": 0.6795,
+          "min_ms": 0.0175,
+          "max_ms": 3.8075
+        }
+      },
+      "residual_reduction_ms": 3.0374,
+      "allocation_overhead_saved_ms": 0.6368,
+      "target": "Kodak 768x512",
+      "kernel_name": "gamma_correction"
+    },
+    {
+      "kernel": "gaussian_blur (Kodak 768x512)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.227,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 6.4661,
+          "mean_ms": 7.1703,
+          "stddev_ms": 2.0199,
+          "min_ms": 4.8899,
+          "max_ms": 13.1481
+        },
+        "buffer_alloc_time": {
+          "median_ms": 1.5299,
+          "mean_ms": 1.8386,
+          "stddev_ms": 1.152,
+          "min_ms": 0.562,
+          "max_ms": 7.072
+        },
+        "residual_time": {
+          "median_ms": 5.847,
+          "mean_ms": 6.6033,
+          "stddev_ms": 2.0144,
+          "min_ms": 4.3526,
+          "max_ms": 12.5917
+        },
+        "h2d_time": {
+          "median_ms": 0.1095,
+          "mean_ms": 0.1142,
+          "stddev_ms": 0.0291,
+          "min_ms": 0.0683,
+          "max_ms": 0.1919
+        },
+        "kernel_time": {
+          "median_ms": 0.4024,
+          "mean_ms": 0.4258,
+          "stddev_ms": 0.0534,
+          "min_ms": 0.3726,
+          "max_ms": 0.5911
+        },
+        "d2h_time": {
+          "median_ms": 0.0255,
+          "mean_ms": 0.0269,
+          "stddev_ms": 0.0062,
+          "min_ms": 0.0198,
+          "max_ms": 0.048
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 5.2681,
+          "mean_ms": 5.5834,
+          "stddev_ms": 1.4661,
+          "min_ms": 3.6686,
+          "max_ms": 9.0508
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0593,
+          "mean_ms": 0.076,
+          "stddev_ms": 0.0917,
+          "min_ms": 0.039,
+          "max_ms": 0.5666
+        },
+        "residual_time": {
+          "median_ms": 4.6674,
+          "mean_ms": 5.0122,
+          "stddev_ms": 1.4679,
+          "min_ms": 3.0799,
+          "max_ms": 8.5734
+        },
+        "h2d_time": {
+          "median_ms": 0.111,
+          "mean_ms": 0.1191,
+          "stddev_ms": 0.0365,
+          "min_ms": 0.0723,
+          "max_ms": 0.221
+        },
+        "kernel_time": {
+          "median_ms": 0.4019,
+          "mean_ms": 0.4248,
+          "stddev_ms": 0.0644,
+          "min_ms": 0.3583,
+          "max_ms": 0.6092
+        },
+        "d2h_time": {
+          "median_ms": 0.0272,
+          "mean_ms": 0.0273,
+          "stddev_ms": 0.0048,
+          "min_ms": 0.0178,
+          "max_ms": 0.0357
+        }
+      },
+      "residual_reduction_ms": 1.1796,
+      "allocation_overhead_saved_ms": 1.5299,
+      "target": "Kodak 768x512",
+      "kernel_name": "gaussian_blur"
+    },
+    {
+      "kernel": "bilateral_filter (Kodak 768x512)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.101,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 5.0863,
+          "mean_ms": 5.9007,
+          "stddev_ms": 1.9156,
+          "min_ms": 3.8141,
+          "max_ms": 11.0192
+        },
+        "buffer_alloc_time": {
+          "median_ms": 0.6997,
+          "mean_ms": 0.9687,
+          "stddev_ms": 0.9233,
+          "min_ms": 0.4746,
+          "max_ms": 5.578
+        },
+        "residual_time": {
+          "median_ms": 4.1295,
+          "mean_ms": 4.7801,
+          "stddev_ms": 1.824,
+          "min_ms": 2.8599,
+          "max_ms": 10.1332
+        },
+        "h2d_time": {
+          "median_ms": 0.0966,
+          "mean_ms": 0.1067,
+          "stddev_ms": 0.0357,
+          "min_ms": 0.0638,
+          "max_ms": 0.1942
+        },
+        "kernel_time": {
+          "median_ms": 0.8199,
+          "mean_ms": 0.9899,
+          "stddev_ms": 0.6329,
+          "min_ms": 0.7572,
+          "max_ms": 3.4078
+        },
+        "d2h_time": {
+          "median_ms": 0.0216,
+          "mean_ms": 0.024,
+          "stddev_ms": 0.0111,
+          "min_ms": 0.0146,
+          "max_ms": 0.0653
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 4.6181,
+          "mean_ms": 6.1095,
+          "stddev_ms": 3.3316,
+          "min_ms": 3.4888,
+          "max_ms": 15.4388
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0605,
+          "mean_ms": 0.0695,
+          "stddev_ms": 0.0328,
+          "min_ms": 0.0371,
+          "max_ms": 0.1967
+        },
+        "residual_time": {
+          "median_ms": 3.6623,
+          "mean_ms": 5.1764,
+          "stddev_ms": 3.33,
+          "min_ms": 2.5952,
+          "max_ms": 14.4822
+        },
+        "h2d_time": {
+          "median_ms": 0.0985,
+          "mean_ms": 0.1005,
+          "stddev_ms": 0.0246,
+          "min_ms": 0.0643,
+          "max_ms": 0.1623
+        },
+        "kernel_time": {
+          "median_ms": 0.7702,
+          "mean_ms": 0.8099,
+          "stddev_ms": 0.0844,
+          "min_ms": 0.7655,
+          "max_ms": 1.0694
+        },
+        "d2h_time": {
+          "median_ms": 0.021,
+          "mean_ms": 0.0227,
+          "stddev_ms": 0.0056,
+          "min_ms": 0.0176,
+          "max_ms": 0.0467
+        }
+      },
+      "residual_reduction_ms": 0.4672,
+      "allocation_overhead_saved_ms": 0.6997,
+      "target": "Kodak 768x512",
+      "kernel_name": "bilateral_filter"
+    },
+    {
+      "kernel": "color_conversion (DIV2K 2040x1356)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.319,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 8.1334,
+          "mean_ms": 8.3217,
+          "stddev_ms": 1.005,
+          "min_ms": 7.0494,
+          "max_ms": 11.9845
+        },
+        "buffer_alloc_time": {
+          "median_ms": 2.3906,
+          "mean_ms": 2.4649,
+          "stddev_ms": 0.5003,
+          "min_ms": 1.4468,
+          "max_ms": 3.8804
+        },
+        "residual_time": {
+          "median_ms": 6.1934,
+          "mean_ms": 6.3707,
+          "stddev_ms": 0.9765,
+          "min_ms": 5.213,
+          "max_ms": 10.3267
+        },
+        "h2d_time": {
+          "median_ms": 0.7843,
+          "mean_ms": 0.8064,
+          "stddev_ms": 0.1372,
+          "min_ms": 0.6005,
+          "max_ms": 1.0751
+        },
+        "kernel_time": {
+          "median_ms": 0.9163,
+          "mean_ms": 0.9823,
+          "stddev_ms": 0.2202,
+          "min_ms": 0.7214,
+          "max_ms": 1.6876
+        },
+        "d2h_time": {
+          "median_ms": 0.1452,
+          "mean_ms": 0.1623,
+          "stddev_ms": 0.0682,
+          "min_ms": 0.1027,
+          "max_ms": 0.4735
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 6.1655,
+          "mean_ms": 6.2033,
+          "stddev_ms": 0.695,
+          "min_ms": 4.4637,
+          "max_ms": 7.2102
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0484,
+          "mean_ms": 0.059,
+          "stddev_ms": 0.0458,
+          "min_ms": 0.0285,
+          "max_ms": 0.2898
+        },
+        "residual_time": {
+          "median_ms": 4.0511,
+          "mean_ms": 4.1096,
+          "stddev_ms": 0.5198,
+          "min_ms": 2.8578,
+          "max_ms": 5.5165
+        },
+        "h2d_time": {
+          "median_ms": 0.8873,
+          "mean_ms": 0.8664,
+          "stddev_ms": 0.148,
+          "min_ms": 0.6143,
+          "max_ms": 1.1511
+        },
+        "kernel_time": {
+          "median_ms": 1.036,
+          "mean_ms": 1.0604,
+          "stddev_ms": 0.2095,
+          "min_ms": 0.7298,
+          "max_ms": 1.581
+        },
+        "d2h_time": {
+          "median_ms": 0.1613,
+          "mean_ms": 0.1668,
+          "stddev_ms": 0.0383,
+          "min_ms": 0.109,
+          "max_ms": 0.2343
+        }
+      },
+      "residual_reduction_ms": 2.1423,
+      "allocation_overhead_saved_ms": 2.3906,
+      "target": "DIV2K 2040x1356",
+      "kernel_name": "color_conversion"
+    },
+    {
+      "kernel": "gamma_correction (DIV2K 2040x1356)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 0.84,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 15.3716,
+          "mean_ms": 15.7973,
+          "stddev_ms": 1.9865,
+          "min_ms": 12.5597,
+          "max_ms": 22.5431
+        },
+        "buffer_alloc_time": {
+          "median_ms": 3.111,
+          "mean_ms": 3.3623,
+          "stddev_ms": 0.7736,
+          "min_ms": 2.2487,
+          "max_ms": 5.6771
+        },
+        "residual_time": {
+          "median_ms": 12.1253,
+          "mean_ms": 12.3212,
+          "stddev_ms": 1.7976,
+          "min_ms": 10.0491,
+          "max_ms": 19.1731
+        },
+        "h2d_time": {
+          "median_ms": 0.8781,
+          "mean_ms": 0.861,
+          "stddev_ms": 0.1403,
+          "min_ms": 0.587,
+          "max_ms": 1.1517
+        },
+        "kernel_time": {
+          "median_ms": 1.4234,
+          "mean_ms": 1.4487,
+          "stddev_ms": 0.269,
+          "min_ms": 0.9581,
+          "max_ms": 2.2808
+        },
+        "d2h_time": {
+          "median_ms": 1.207,
+          "mean_ms": 1.1664,
+          "stddev_ms": 0.1863,
+          "min_ms": 0.7934,
+          "max_ms": 1.4254
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 18.2955,
+          "mean_ms": 18.7335,
+          "stddev_ms": 4.4579,
+          "min_ms": 12.6809,
+          "max_ms": 31.558
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0634,
+          "mean_ms": 0.1167,
+          "stddev_ms": 0.2562,
+          "min_ms": 0.0356,
+          "max_ms": 1.4875
+        },
+        "residual_time": {
+          "median_ms": 15.1583,
+          "mean_ms": 15.1677,
+          "stddev_ms": 4.3464,
+          "min_ms": 8.6766,
+          "max_ms": 27.3581
+        },
+        "h2d_time": {
+          "median_ms": 0.9514,
+          "mean_ms": 0.9216,
+          "stddev_ms": 0.1703,
+          "min_ms": 0.5915,
+          "max_ms": 1.3844
+        },
+        "kernel_time": {
+          "median_ms": 1.4591,
+          "mean_ms": 1.4644,
+          "stddev_ms": 0.2913,
+          "min_ms": 1.0229,
+          "max_ms": 2.1457
+        },
+        "d2h_time": {
+          "median_ms": 1.2416,
+          "mean_ms": 1.1798,
+          "stddev_ms": 0.1995,
+          "min_ms": 0.8127,
+          "max_ms": 1.4985
+        }
+      },
+      "residual_reduction_ms": -3.033,
+      "allocation_overhead_saved_ms": 3.111,
+      "target": "DIV2K 2040x1356",
+      "kernel_name": "gamma_correction"
+    },
+    {
+      "kernel": "gaussian_blur (DIV2K 2040x1356)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.76,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 28.4981,
+          "mean_ms": 28.6288,
+          "stddev_ms": 3.3174,
+          "min_ms": 22.6106,
+          "max_ms": 36.6629
+        },
+        "buffer_alloc_time": {
+          "median_ms": 8.511,
+          "mean_ms": 8.6174,
+          "stddev_ms": 1.9369,
+          "min_ms": 2.5954,
+          "max_ms": 13.4072
+        },
+        "residual_time": {
+          "median_ms": 18.0457,
+          "mean_ms": 18.4203,
+          "stddev_ms": 2.5299,
+          "min_ms": 14.4594,
+          "max_ms": 24.4965
+        },
+        "h2d_time": {
+          "median_ms": 0.8595,
+          "mean_ms": 0.8318,
+          "stddev_ms": 0.1508,
+          "min_ms": 0.5484,
+          "max_ms": 1.1493
+        },
+        "kernel_time": {
+          "median_ms": 9.1985,
+          "mean_ms": 8.5536,
+          "stddev_ms": 1.4655,
+          "min_ms": 6.2368,
+          "max_ms": 10.6896
+        },
+        "d2h_time": {
+          "median_ms": 0.7882,
+          "mean_ms": 0.8231,
+          "stddev_ms": 0.1707,
+          "min_ms": 0.6038,
+          "max_ms": 1.5198
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 16.1962,
+          "mean_ms": 16.6855,
+          "stddev_ms": 1.7244,
+          "min_ms": 14.2651,
+          "max_ms": 21.3179
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0684,
+          "mean_ms": 0.0993,
+          "stddev_ms": 0.1315,
+          "min_ms": 0.0478,
+          "max_ms": 0.7978
+        },
+        "residual_time": {
+          "median_ms": 7.6966,
+          "mean_ms": 7.8423,
+          "stddev_ms": 0.7759,
+          "min_ms": 6.5555,
+          "max_ms": 9.6945
+        },
+        "h2d_time": {
+          "median_ms": 0.6657,
+          "mean_ms": 0.7033,
+          "stddev_ms": 0.1479,
+          "min_ms": 0.5365,
+          "max_ms": 1.0737
+        },
+        "kernel_time": {
+          "median_ms": 7.0491,
+          "mean_ms": 7.3528,
+          "stddev_ms": 1.1284,
+          "min_ms": 6.0966,
+          "max_ms": 10.2871
+        },
+        "d2h_time": {
+          "median_ms": 0.7886,
+          "mean_ms": 0.7872,
+          "stddev_ms": 0.0951,
+          "min_ms": 0.648,
+          "max_ms": 1.0884
+        }
+      },
+      "residual_reduction_ms": 10.3491,
+      "allocation_overhead_saved_ms": 8.511,
+      "target": "DIV2K 2040x1356",
+      "kernel_name": "gaussian_blur"
+    },
+    {
+      "kernel": "bilateral_filter (DIV2K 2040x1356)",
+      "repetitions": 30,
+      "warmups": 5,
+      "speedup_e2e_median": 1.255,
+      "conventional": {
+        "end_to_end": {
+          "median_ms": 21.0967,
+          "mean_ms": 20.8662,
+          "stddev_ms": 1.4303,
+          "min_ms": 18.037,
+          "max_ms": 23.3641
+        },
+        "buffer_alloc_time": {
+          "median_ms": 3.1183,
+          "mean_ms": 3.186,
+          "stddev_ms": 0.4756,
+          "min_ms": 2.0765,
+          "max_ms": 4.2205
+        },
+        "residual_time": {
+          "median_ms": 11.4972,
+          "mean_ms": 11.499,
+          "stddev_ms": 1.3598,
+          "min_ms": 8.9665,
+          "max_ms": 13.9406
+        },
+        "h2d_time": {
+          "median_ms": 0.8722,
+          "mean_ms": 0.868,
+          "stddev_ms": 0.1423,
+          "min_ms": 0.5463,
+          "max_ms": 1.1478
+        },
+        "kernel_time": {
+          "median_ms": 7.3822,
+          "mean_ms": 7.5694,
+          "stddev_ms": 0.4013,
+          "min_ms": 7.2642,
+          "max_ms": 8.7144
+        },
+        "d2h_time": {
+          "median_ms": 0.9572,
+          "mean_ms": 0.9297,
+          "stddev_ms": 0.1861,
+          "min_ms": 0.6305,
+          "max_ms": 1.3042
+        }
+      },
+      "persistent": {
+        "end_to_end": {
+          "median_ms": 16.8155,
+          "mean_ms": 17.4772,
+          "stddev_ms": 2.9102,
+          "min_ms": 14.5619,
+          "max_ms": 31.1308
+        },
+        "reuse_lookup_time": {
+          "median_ms": 0.0618,
+          "mean_ms": 0.1133,
+          "stddev_ms": 0.2281,
+          "min_ms": 0.0396,
+          "max_ms": 1.3187
+        },
+        "residual_time": {
+          "median_ms": 7.7796,
+          "mean_ms": 8.3604,
+          "stddev_ms": 2.8432,
+          "min_ms": 5.7919,
+          "max_ms": 22.3316
+        },
+        "h2d_time": {
+          "median_ms": 0.7326,
+          "mean_ms": 0.863,
+          "stddev_ms": 0.4597,
+          "min_ms": 0.6248,
+          "max_ms": 3.2057
+        },
+        "kernel_time": {
+          "median_ms": 7.2489,
+          "mean_ms": 7.4055,
+          "stddev_ms": 0.4914,
+          "min_ms": 7.1734,
+          "max_ms": 9.4207
+        },
+        "d2h_time": {
+          "median_ms": 0.796,
+          "mean_ms": 0.8484,
+          "stddev_ms": 0.1813,
+          "min_ms": 0.6049,
+          "max_ms": 1.4013
+        }
+      },
+      "residual_reduction_ms": 3.7176,
+      "allocation_overhead_saved_ms": 3.1183,
+      "target": "DIV2K 2040x1356",
+      "kernel_name": "bilateral_filter"
+    }
+  ]
+}

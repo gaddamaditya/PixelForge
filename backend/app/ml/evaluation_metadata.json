@@ -1,0 +1,282 @@
+{
+  "training_source": "pixelforge_ml_training_expanded",
+  "total_usable_records": 611,
+  "distinct_workloads": 79,
+  "train_workload_count": 67,
+  "held_out_test_workload_count": 12,
+  "resolution_range": "128x128 to 7680x4320",
+  "selected_model": "Log-Ridge Regression",
+  "models_compared": {
+    "Empirical Nearest-Neighbor": {
+      "mae_ms": 1135.469,
+      "rmse_ms": 4840.727,
+      "mape_pct": 183.7,
+      "selection_accuracy": 0.9166666666666666,
+      "selection_accuracy_pct": 91.7,
+      "mean_regret_ms": 0.0016,
+      "correct_count": 11,
+      "test_count": 12,
+      "per_backend_mae": {
+        "cpu_scalar": 340.607,
+        "cpu_avx2": 2932.152,
+        "gpu_opencl": 1.17
+      }
+    },
+    "Log-Ridge Regression": {
+      "mae_ms": 1058.927,
+      "rmse_ms": 4817.495,
+      "mape_pct": 67.9,
+      "selection_accuracy": 0.9166666666666666,
+      "selection_accuracy_pct": 91.7,
+      "mean_regret_ms": 0.0016,
+      "correct_count": 11,
+      "test_count": 12,
+      "per_backend_mae": {
+        "cpu_scalar": 341.484,
+        "cpu_avx2": 2708.624,
+        "gpu_opencl": 7.099
+      }
+    },
+    "Random Forest Regressor": {
+      "mae_ms": 1165.954,
+      "rmse_ms": 4850.722,
+      "mape_pct": 154.4,
+      "selection_accuracy": 0.9166666666666666,
+      "selection_accuracy_pct": 91.7,
+      "mean_regret_ms": 0.1003,
+      "correct_count": 11,
+      "test_count": 12,
+      "per_backend_mae": {
+        "cpu_scalar": 624.534,
+        "cpu_avx2": 2771.642,
+        "gpu_opencl": 11.448
+      }
+    },
+    "Gradient Boosting Regressor": {
+      "mae_ms": 1206.898,
+      "rmse_ms": 4851.131,
+      "mape_pct": 202.8,
+      "selection_accuracy": 0.9166666666666666,
+      "selection_accuracy_pct": 91.7,
+      "mean_regret_ms": 0.1003,
+      "correct_count": 11,
+      "test_count": 12,
+      "per_backend_mae": {
+        "cpu_scalar": 728.881,
+        "cpu_avx2": 2801.675,
+        "gpu_opencl": 10.468
+      }
+    }
+  },
+  "per_kernel_evaluation": {
+    "color_conversion": {
+      "test_workloads": 2,
+      "accuracy_pct": 50.0,
+      "mae_ms": 3.832
+    },
+    "gamma_correction": {
+      "test_workloads": 2,
+      "accuracy_pct": 100.0,
+      "mae_ms": 124.991
+    },
+    "convolution": {
+      "test_workloads": 2,
+      "accuracy_pct": 100.0,
+      "mae_ms": 76.146
+    },
+    "bilateral_filter": {
+      "test_workloads": 2,
+      "accuracy_pct": 100.0,
+      "mae_ms": 1874.466
+    },
+    "ciede2000": {
+      "test_workloads": 2,
+      "accuracy_pct": 100.0,
+      "mae_ms": 723.904
+    },
+    "gamut_mapping": {
+      "test_workloads": 2,
+      "accuracy_pct": 100.0,
+      "mae_ms": 27.521
+    }
+  },
+  "feature_names": [
+    "log10_pixels",
+    "aspect_ratio",
+    "channel_count",
+    "log10_flops",
+    "log10_memory_bytes",
+    "arithmetic_intensity",
+    "kernel_size",
+    "sigma_spatial",
+    "sigma_range",
+    "gamma",
+    "is_blur",
+    "is_sharpen",
+    "is_chroma_compression",
+    "is_clip",
+    "has_gpu",
+    "k_color_conversion",
+    "k_gamma_correction",
+    "k_convolution",
+    "k_bilateral_filter",
+    "k_ciede2000",
+    "k_gamut_mapping"
+  ],
+  "test_workloads": [
+    {
+      "kernel": "color_conversion",
+      "width": 768,
+      "height": 512,
+      "parameters": {},
+      "actual_medians": {
+        "cpu_scalar": 0.24555000000000002,
+        "cpu_avx2": 0.2648,
+        "gpu_opencl": 1.4486
+      }
+    },
+    {
+      "kernel": "gamma_correction",
+      "width": 768,
+      "height": 512,
+      "parameters": {
+        "gamma": 2.2
+      },
+      "actual_medians": {
+        "cpu_scalar": 19.89705,
+        "cpu_avx2": 3.3695,
+        "gpu_opencl": 2.0873
+      }
+    },
+    {
+      "kernel": "bilateral_filter",
+      "width": 768,
+      "height": 512,
+      "parameters": {
+        "kernel_size": 5,
+        "sigma_spatial": 3.0,
+        "sigma_range": 0.1
+      },
+      "actual_medians": {
+        "cpu_scalar": 238.77300000000002,
+        "cpu_avx2": 330.7418,
+        "gpu_opencl": 3.2285
+      }
+    },
+    {
+      "kernel": "color_conversion",
+      "width": 7680,
+      "height": 4320,
+      "parameters": {},
+      "actual_medians": {
+        "cpu_scalar": 100.364,
+        "cpu_avx2": 50.969,
+        "gpu_opencl": 27.032
+      }
+    },
+    {
+      "kernel": "gamma_correction",
+      "width": 7680,
+      "height": 4320,
+      "parameters": {
+        "gamma": 2.2
+      },
+      "actual_medians": {
+        "cpu_scalar": 4159.044,
+        "cpu_avx2": 1040.129,
+        "gpu_opencl": 38.294
+      }
+    },
+    {
+      "kernel": "convolution",
+      "width": 512,
+      "height": 512,
+      "parameters": {
+        "filter_type": "sharpen",
+        "type": "sharpen"
+      },
+      "actual_medians": {
+        "cpu_scalar": 10.31,
+        "cpu_avx2": 1.798,
+        "gpu_opencl": 0.191
+      }
+    },
+    {
+      "kernel": "convolution",
+      "width": 7680,
+      "height": 4320,
+      "parameters": {
+        "filter_type": "sharpen",
+        "type": "sharpen"
+      },
+      "actual_medians": {
+        "cpu_scalar": 1423.381,
+        "cpu_avx2": 244.284,
+        "gpu_opencl": 44.162
+      }
+    },
+    {
+      "kernel": "bilateral_filter",
+      "width": 5120,
+      "height": 2880,
+      "parameters": {
+        "kernel_size": 5,
+        "sigma_spatial": 3.0,
+        "sigma_range": 0.1
+      },
+      "actual_medians": {
+        "cpu_scalar": null,
+        "cpu_avx2": 29084.771,
+        "gpu_opencl": 41.658
+      }
+    },
+    {
+      "kernel": "ciede2000",
+      "width": 1280,
+      "height": 720,
+      "parameters": {},
+      "actual_medians": {
+        "cpu_scalar": 1362.131,
+        "cpu_avx2": 642.301,
+        "gpu_opencl": 1.465
+      }
+    },
+    {
+      "kernel": "ciede2000",
+      "width": 5120,
+      "height": 2880,
+      "parameters": {},
+      "actual_medians": {
+        "cpu_scalar": null,
+        "cpu_avx2": 5297.043,
+        "gpu_opencl": 33.118
+      }
+    },
+    {
+      "kernel": "gamut_mapping",
+      "width": 1280,
+      "height": 720,
+      "parameters": {
+        "method": "chroma_compression"
+      },
+      "actual_medians": {
+        "cpu_scalar": 592.509,
+        "cpu_avx2": 485.019,
+        "gpu_opencl": 0.816
+      }
+    },
+    {
+      "kernel": "gamut_mapping",
+      "width": 7680,
+      "height": 4320,
+      "parameters": {
+        "method": "clip"
+      },
+      "actual_medians": {
+        "cpu_scalar": 47.206,
+        "cpu_avx2": 60.329,
+        "gpu_opencl": 42.104
+      }
+    }
+  ]
+}

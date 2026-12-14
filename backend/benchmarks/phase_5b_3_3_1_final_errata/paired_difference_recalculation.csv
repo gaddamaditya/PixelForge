@@ -1,0 +1,13 @@
+workload_idx,workload_name,target_resolution,input_bytes,valid_pairs_count,persistent_median_ms,svm_median_ms,ratio_of_medians_pers_vs_svm,median_of_paired_ratios_pers_vs_svm,median_paired_diff_pers_minus_svm_ms,mean_paired_diff_pers_minus_svm_ms,min_paired_diff_ms,max_paired_diff_ms,std_paired_diff_ms,phase_5b_3_3_reported_mean_diff_ms,arithmetic_match_status,discrepancy_explanation
+0,color_conversion,Synthetic 256x256,196608,30,0.6905,0.7035,0.9814,1.0429,0.0298,0.0652,-0.2342,0.5446,0.1896,0.0652,EXACT_MATCH,Mean and median paired differences align in sign.
+1,gamma_correction,Synthetic 256x256,196608,30,1.2224,1.2517,0.9766,0.9672,-0.0471,-0.0240,-0.6883,1.0298,0.3535,-0.0240,EXACT_MATCH,Mean and median paired differences align in sign.
+2,gaussian_blur,Synthetic 256x256,196608,30,1.6358,1.3722,1.1921,1.2047,0.2977,0.2493,-0.6150,1.0076,0.3771,0.2493,EXACT_MATCH,Mean and median paired differences align in sign.
+3,bilateral_filter,Synthetic 256x256,196608,30,1.4845,1.6725,0.8876,1.0117,0.0173,-0.0808,-0.9085,0.6595,0.3788,-0.0808,EXACT_MATCH,Sign divergence between mean and median paired diff reflects tail distribution skew.
+4,color_conversion,Kodak 768x512,1179648,30,1.4120,1.6901,0.8354,0.8486,-0.2503,-0.2430,-1.1115,0.6215,0.3910,-0.2430,EXACT_MATCH,Mean and median paired differences align in sign.
+5,gamma_correction,Kodak 768x512,1179648,30,2.0838,2.4290,0.8579,0.8687,-0.3205,0.6642,-1.3055,27.7056,5.1359,0.6642,EXACT_MATCH,Positive mean diff (+0.6642 ms) conflicts with median (-0.3205 ms) due to persistent rep 13 OS outlier (30.1298 ms).
+6,gaussian_blur,Kodak 768x512,1179648,30,2.6639,3.1951,0.8338,0.8644,-0.4891,-0.3904,-1.7221,1.5134,0.7518,-0.3904,EXACT_MATCH,Mean and median paired differences align in sign.
+7,bilateral_filter,Kodak 768x512,1179648,30,3.2352,3.5385,0.9143,0.9536,-0.1692,-0.3235,-4.6831,1.0887,1.0320,-0.3235,EXACT_MATCH,Mean and median paired differences align in sign.
+8,color_conversion,DIV2K 2040x1356,8298720,30,4.7614,4.6174,1.0312,0.9724,-0.1015,-0.5745,-10.8995,1.6457,2.2986,-0.5745,EXACT_MATCH,Negative mean diff (-0.5745 ms) conflicts with median (-0.1015 ms) due to SVM rep 7 OS outlier (17.3688 ms).
+9,gamma_correction,DIV2K 2040x1356,8298720,30,6.9464,6.8138,1.0195,1.0061,0.0399,0.2292,-2.6596,3.3475,1.1923,0.2292,EXACT_MATCH,Mean and median paired differences align in sign.
+10,gaussian_blur,DIV2K 2040x1356,8298720,30,11.9305,11.4723,1.0399,1.0256,0.2999,0.0045,-8.6137,2.5033,2.0033,0.0045,EXACT_MATCH,Mean and median paired differences align in sign.
+11,bilateral_filter,DIV2K 2040x1356,8298720,30,14.0971,13.5091,1.0435,1.0423,0.5999,0.7293,-2.1086,3.5115,1.0188,0.7293,EXACT_MATCH,Mean and median paired differences align in sign.
